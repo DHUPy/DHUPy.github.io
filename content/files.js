@@ -149,15 +149,15 @@
       },
       {
         "kind": "choice",
-        "prompt": "在 Windows 上打开一个 UTF-8 编码的文本文件，却出现 UnicodeDecodeError，最可能的原因是：",
+        "prompt": "要以二进制方式读取一张图片文件 photo.png，正确的 open 模式是：",
         "options": [
-          "文件路径写错了",
-          "打开时没有指定 encoding='utf-8'，程序用了系统默认编码",
-          "文件被别的程序占用",
-          "文件太大，内存不够"
+          "\"r\"",
+          "\"rb\"",
+          "\"w\"",
+          "\"a\""
         ],
         "answer": 1,
-        "explain": "解码错误的根源是“用错编码去解”。显式写 encoding='utf-8' 就能解决。路径错会报 FileNotFoundError，占用会报 PermissionError。"
+        "explain": "二进制读取使用 \"rb\"，读出的内容是字节串而不是字符串；\"r\" 是文本读取，直接读图片没有意义。"
       }
     ]
   },
@@ -279,15 +279,16 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "在 Python 文件操作中，若想以“追加”模式写入文件，应使用的模式字符是：",
+        "prompt": "关于下面的代码，下列说法正确的是：",
+        "code": "with open(\"log.txt\", \"r\", encoding=\"utf-8\") as f:\n    data = f.read()\nprint(len(data))",
         "options": [
-          "'r'",
-          "'w'",
-          "'a'",
-          "'x'"
+          "with 代码块结束后会自动关闭文件",
+          "必须再写 f.close()，否则文件不会关闭",
+          "f.read() 每次只能读取一行",
+          "encoding=\"utf-8\" 可以省略，中文不会出问题"
         ],
-        "answer": 2,
-        "explain": "'a' 是追加写，保留原内容并在末尾继续写；'w' 会先清空；'r' 只读；'x' 只在文件不存在时新建。"
+        "answer": 0,
+        "explain": "with 语句在代码块结束时会自动关闭文件，即使中途出现异常也会关闭；read() 一次读出全部内容；处理中文文本通常要写 encoding=\"utf-8\"。"
       },
       {
         "kind": "choice",
@@ -554,7 +555,7 @@
           "空格分隔（成绩单、日志）：split() 后按位置取，字段数固定。逗号分隔（csv）：split(\",\") 后按位置取，注意有的字段本身带空格，要再 strip。",
           "如果字段里有逗号（比如地址），简单 split 就会错位。这种情况课程里不深究，知道“真实 CSV 要用 csv 模块”即可。"
         ],
-        "code": "row1 = \"90 85 77\"\nscores = [int(x) for x in row1.split()]\nprint(scores, sum(scores))\n\nrow2 = \"苹果,500,8.5\"\nname, num, price = row2.split(\",\")\nprint(name, int(num) * float(price))"
+        "code": "row1 = \"90 85 77\"\nscores = [int(x) for x in row1.split()]\nprint(scores, sum(scores))\n\nrow2 = \"笔记本,120,6.5\"\nname, num, price = row2.split(\",\")\nprint(name, int(num) * float(price))"
       },
       {
         "h": "三、跳过空行与表头",
@@ -562,9 +563,9 @@
           "文件末尾常有空行，直接 split 会得到 ['']，转 int 就报错。判断一下 if not line: continue 就能跳过。",
           "带表头的文件（第一行是字段名），要么用 lines[1:] 从第二行开始，要么在循环里判断是不是表头。前者更简洁，但要求确实只有一行表头。"
         ],
-        "code": "with open(\"fruit_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nfor line in lines[1:]:           # 跳过表头\n    line = line.strip()\n    if not line:\n        continue\n    name, num, price = line.split(\",\")\n    total += int(num) * float(price)\n\nprint(\"总销售额：{:.1f}\".format(total))",
+        "code": "with open(\"campus_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nfor line in lines[1:]:           # 跳过表头\n    line = line.strip()\n    if not line:\n        continue\n    name, num, price = line.split(\",\")\n    total += int(num) * float(price)\n\nprint(\"总销售额：{:.1f}\".format(total))",
         "files": {
-          "fruit_sales.txt": "水果名称,销售数量,单价\n苹果,500,8.5\n芒果,300,10\n香蕉,1000,4\n火龙果,200,7\n草莓,800,20\n"
+          "campus_sales.txt": "学习用品,销售数量,单价\n笔记本,120,6.5\n中性笔,400,2.5\n文件夹,80,9\n订书机,50,18\n台灯,30,45\n"
         }
       },
       {
@@ -573,7 +574,7 @@
           "有的文件用“元”“个”这类单位，或者用中文逗号。可以先用 replace 把干扰字符换掉，再 split。",
           "更稳妥的写法是用 strip 去掉指定字符：字段.strip(\"元\")。但要注意 strip 的参数是字符集合，不是子串，上一章已经强调过。"
         ],
-        "code": "line = \"苹果，500，8.5元\"\nclean = line.replace(\"，\", \",\").replace(\"元\", \"\")\nname, num, price = clean.split(\",\")\nprint(name, float(num) * float(price))"
+        "code": "line = \"笔记本，120，6.5元\"\nclean = line.replace(\"，\", \",\").replace(\"元\", \"\")\nname, num, price = clean.split(\",\")\nprint(name, float(num) * float(price))"
       },
       {
         "h": "五、CSV 的两种解析写法",
@@ -650,29 +651,29 @@
       },
       {
         "kind": "output",
-        "prompt": "运行下面的程序，输出什么？（fruit_sales.txt 第一行是表头）",
-        "code": "with open(\"fruit_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\nprint(len(lines))\nprint(lines[1].strip().split(\",\")[0])",
+        "prompt": "运行下面的程序，输出什么？（campus_sales.txt 第一行是表头）",
+        "code": "with open(\"campus_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\nprint(len(lines))\nprint(lines[1].strip().split(\",\")[0])",
         "files": {
-          "fruit_sales.txt": "水果名称,销售数量,单价\n苹果,500,8.5\n芒果,300,10\n香蕉,1000,4\n火龙果,200,7\n草莓,800,20\n"
+          "campus_sales.txt": "学习用品,销售数量,单价\n笔记本,120,6.5\n中性笔,400,2.5\n文件夹,80,9\n订书机,50,18\n台灯,30,45\n"
         },
-        "expected": "6\n苹果",
-        "explain": "文件共 6 行（含表头）；lines[1] 是第二条数据“苹果,500,8.5”，切分后第一个字段是“苹果”。"
+        "expected": "6\n笔记本",
+        "explain": "文件共 6 行（含表头）；lines[1] 是第二条数据“笔记本,120,6.5”，切分后第一个字段是“笔记本”。"
       },
       {
         "kind": "coding",
-        "prompt": "读取 fruit_sales.txt，计算每种水果的销售额（数量 × 单价），打印销售额超过 300 元的水果名与金额，最后打印总销售额。",
-        "code": "# 第一行是表头，格式：水果名称,销售数量,单价\nwith open(\"fruit_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    pass\n",
+        "prompt": "读取 campus_sales.txt，计算每种学习用品的销售额（数量 × 单价），打印销售额超过 800 元的用品名与金额，最后打印总销售额。",
+        "code": "# 第一行是表头，格式：学习用品,销售数量,单价\nwith open(\"campus_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    pass\n",
         "files": {
-          "fruit_sales.txt": "水果名称,销售数量,单价\n苹果,500,8.5\n芒果,300,10\n香蕉,1000,4\n火龙果,200,7\n草莓,800,20\n"
+          "campus_sales.txt": "学习用品,销售数量,单价\n笔记本,120,6.5\n中性笔,400,2.5\n文件夹,80,9\n订书机,50,18\n台灯,30,45\n"
         },
-        "reference": "with open(\"fruit_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nfor line in lines[1:]:\n    line = line.strip()\n    if not line:\n        continue\n    name, num, price = line.split(\",\")\n    amount = int(num) * float(price)\n    total += amount\n    if amount > 300:\n        print(\"{}：{:.1f} 元\".format(name, amount))\n\nprint(\"总销售额：{:.1f} 元\".format(total))",
+        "reference": "with open(\"campus_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nfor line in lines[1:]:\n    line = line.strip()\n    if not line:\n        continue\n    name, num, price = line.split(\",\")\n    amount = int(num) * float(price)\n    total += amount\n    if amount > 800:\n        print(\"{}：{:.1f} 元\".format(name, amount))\n\nprint(\"总销售额：{:.1f} 元\".format(total))",
         "checklist": [
           "lines[1:] 跳过表头",
           "strip 后判空",
           "int(num) * float(price) 计算销售额",
           "总销售额在循环外累加，最后打印"
         ],
-        "explain": "各水果销售额：苹果 4250、芒果 3000、香蕉 4000、火龙果 1400、草莓 16000，全部超过 300，总计 28650。这道题是模拟卷的改编版，考的就是“逐行解析 + 条件输出 + 累计”。"
+        "explain": "各用品销售额：笔记本 780、中性笔 1000、文件夹 720、订书机 900、台灯 1350。超过 800 元的是中性笔、订书机和台灯，总计 4750 元。这道题考“逐行解析 + 条件输出 + 累计”。"
       },
       {
         "kind": "output",

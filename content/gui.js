@@ -791,16 +791,16 @@
       },
       {
         "kind": "coding",
-        "prompt": "做一个点餐计算器：单选主食（米饭 3 元 / 面条 6 元 / 饺子 12 元），复选加料（鸡蛋 2 元、牛肉 8 元），输入份数，点击后显示总价。",
-        "code": "from tkinter import *\n# 单选主食 + 复选加料 + 数量输入 + 计算按钮 + 结果标签\n",
-        "reference": "from tkinter import *\nroot = Tk()\nroot.title(\"点餐计算器\")\nroot.geometry(\"320x380\")\n\nLabel(root, text=\"选择主食：\").pack(pady=5)\n\nmain_var = IntVar()\nmain_var.set(3)\nRadiobutton(root, text=\"米饭 3 元\", variable=main_var, value=3).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"面条 6 元\", variable=main_var, value=6).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"饺子 12 元\", variable=main_var, value=12).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"加料：\").pack(pady=5)\n\negg_var = IntVar()\nbeef_var = IntVar()\nCheckbutton(root, text=\"鸡蛋 +2 元\", variable=egg_var, onvalue=2, offvalue=0).pack(anchor=\"w\", padx=40)\nCheckbutton(root, text=\"牛肉 +8 元\", variable=beef_var, onvalue=8, offvalue=0).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"份数：\").pack(pady=5)\nnum = Entry(root, width=10)\nnum.pack()\nnum.insert(0, \"1\")\n\nresult = Label(root, text=\"\", fg=\"blue\")\nresult.pack(pady=10)\n\ndef calc():\n    try:\n        n = int(num.get())\n    except ValueError:\n        result.configure(text=\"请输入整数份数\")\n        return\n    if n <= 0:\n        result.configure(text=\"份数必须大于 0\")\n        return\n\n    unit = main_var.get() + egg_var.get() + beef_var.get()\n    result.configure(text=\"单价 {} 元\\n共 {} 份\\n合计 {} 元\".format(unit, n, unit * n))\n\nButton(root, text=\"结算\", command=calc).pack()\n\nroot.mainloop()",
+        "prompt": "做一个自习室打印计费器：单选打印类型（黑白打印 1 元 / 彩色打印 3 元 / 照片打印 8 元），复选附加服务（装订 2 元、塑封 5 元），输入打印份数，点击后显示总价。",
+        "code": "from tkinter import *\n# 单选打印类型 + 复选附加服务 + 数量输入 + 计算按钮 + 结果标签\n",
+        "reference": "from tkinter import *\nroot = Tk()\nroot.title(\"打印计费器\")\nroot.geometry(\"340x400\")\n\nLabel(root, text=\"选择打印类型：\").pack(pady=5)\n\nmain_var = IntVar()\nmain_var.set(1)\nRadiobutton(root, text=\"黑白打印 1 元\", variable=main_var, value=1).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"彩色打印 3 元\", variable=main_var, value=3).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"照片打印 8 元\", variable=main_var, value=8).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"附加服务：\").pack(pady=5)\n\nbind_var = IntVar()\nseal_var = IntVar()\nCheckbutton(root, text=\"装订 +2 元\", variable=bind_var, onvalue=2, offvalue=0).pack(anchor=\"w\", padx=40)\nCheckbutton(root, text=\"塑封 +5 元\", variable=seal_var, onvalue=5, offvalue=0).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"份数：\").pack(pady=5)\nnum = Entry(root, width=10)\nnum.pack()\nnum.insert(0, \"1\")\n\nresult = Label(root, text=\"\", fg=\"navy\")\nresult.pack(pady=10)\n\ndef calc():\n    try:\n        n = int(num.get())\n    except ValueError:\n        result.configure(text=\"请输入整数份数\")\n        return\n    if n <= 0:\n        result.configure(text=\"份数必须大于 0\")\n        return\n\n    unit = main_var.get() + bind_var.get() + seal_var.get()\n    result.configure(text=\"单价 {} 元\\n共 {} 份\\n合计 {} 元\".format(unit, n, unit * n))\n\nButton(root, text=\"计算\", command=calc).pack()\n\nroot.mainloop()",
         "checklist": [
-          "主食三个单选共享 main_var",
-          "加料两个复选各自独立变量",
+          "打印类型三个单选共享 main_var",
+          "附加服务两个复选各自独立变量",
           "数量转换失败要 return，避免继续执行",
           "结果用 \\n 分行显示"
         ],
-        "explain": "结构与售票系统完全一致：单选定基础价、复选定附加价、数量做乘法。把这道题背下来，同类题只需换数值与文案。"
+        "explain": "结构与售票类题目一致：单选定基础价、复选定附加价、数量做乘法。把这道题掌握后，同类题只需换数值与文案。"
       },
       {
         "kind": "choice",

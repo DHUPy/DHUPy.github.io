@@ -1,4 +1,4 @@
-/* 模拟练习：4 套整卷，结构对齐期末考试（选择 20 分 / 填空 45 分 / 编程 35 分）。 */
+/* 模拟练习：4 套整卷，按期末考试题型与风格原创编写（选择 20 分 / 填空 45 分 / 编程 35 分）。 */
 window.PY_PAPERS = [
   {
     id: "A",
@@ -13,91 +13,101 @@ window.PY_PAPERS = [
         score: 2,
         items: [
           {
-            q: "在计算思维中，忽略次要细节、抓住问题的主要特征并建立模型，这种思想属于：",
-            options: ["分解", "抽象", "算法设计", "模式识别"],
+            q: "下列关于计算思维的说法，正确的是：",
+            options: [
+              "计算思维只适用于编写程序，与日常生活无关",
+              "计算思维的核心包括分解、抽象、模式识别和算法设计",
+              "使用计算思维解决问题时不需要验证结果",
+              "计算思维就是用计算机替代人的全部思考",
+            ],
             answer: 1,
-            explain: "分解是把复杂问题拆成小问题；抽象是忽略细节、提取关键特征形成模型；算法设计是设计清晰有序的步骤；模式识别是寻找相似规律。",
+            explain: "计算思维是一类解决问题的方法，核心包括分解、抽象、模式识别和算法设计等；它不局限于编程，也不能替代人的思考，方案还需要验证。",
           },
           {
             q: "执行下面代码，输出结果是：",
             code: `print("东华"[1])`,
             options: ["东", "华", "东华", "报错"],
             answer: 1,
-            explain: "字符串索引从 0 开始，[0] 是“东”，[1] 是“华”。print 输出的是内容本身，不会带引号。",
+            explain: "字符串索引从 0 开始，[0] 是“东”，[1] 是“华”。print 输出内容本身，不会带引号。",
           },
           {
-            q: "执行下面代码，输出结果依次是：",
-            code: `a = 3
-b = 3.0
-print(a == b)
-print(a is b)
-print("3" == 3)
-print([3] == (3,))`,
+            q: "执行下面代码，输出结果是：",
+            code: `x = 7
+y = 2
+print(x // y, x % y)`,
+            options: ["3.5 1", "3 1", "3 0", "4 1"],
+            answer: 1,
+            explain: "// 是整除，7 // 2 取商的整数部分得到 3；% 是取余，7 % 2 得到 1。",
+          },
+          {
+            q: "执行下面代码，输出结果是：",
+            code: `nums = [12, 24, 36]
+nums.insert(1, 18)
+print(nums)`,
             options: [
-              "True、True、False、False",
-              "True、False、False、False",
-              "False、False、True、False",
-              "True、False、True、True",
+              "[18, 12, 24, 36]",
+              "[12, 18, 24, 36]",
+              "[12, 24, 18, 36]",
+              "[12, 24, 36, 18]",
             ],
             answer: 1,
-            explain: "== 比较值是否相等，3 和 3.0 数值相等；is 比较对象身份，整数和浮点数不是同一个对象；字符串和整数类型不同，不能相等；列表和元组类型不同，也不相等。",
+            explain: "insert(1, 18) 表示在下标 1 的位置插入 18，原来下标 1 及后面的元素依次后移，因此结果是 [12, 18, 24, 36]。",
           },
           {
-            q: "下面的循环共执行多少次？",
-            code: `i = 0
-while i < 5:
-    i += 2`,
-            options: ["2 次", "3 次", "5 次", "无限次"],
+            q: "执行下面代码，输出结果是：",
+            code: `total = 0
+for i in range(1, 6, 2):
+    total += i
+print(total)`,
+            options: ["6", "9", "15", "1 3 5"],
             answer: 1,
-            explain: "i 依次为 0、2、4 时条件成立，共执行 3 轮；i 变为 6 后条件不成立，循环结束。",
+            explain: "range(1, 6, 2) 生成 1、3、5，循环把它们累加，total = 1 + 3 + 5 = 9。",
           },
           {
-            q: "已知字典 d，执行下面代码，输出是：",
-            code: `d = {"a": 1, "b": 2}
-print("c" in d)`,
-            options: ["True", "False", "报错 KeyError", "None"],
-            answer: 1,
-            explain: "in 用于判断某个对象是否作为字典的键存在。c 不是字典的键，返回 False，不会报错。",
+            q: "执行下面代码，输出结果是：",
+            code: `def calc(x):
+    x = x + 2
+    return x * 3
+
+n = 4
+print(calc(n), n)`,
+            options: ["18 4", "18 6", "12 4", "14 4"],
+            answer: 0,
+            explain: "调用 calc(n) 时把 4 传给形参 x，函数内算出 (4 + 2) × 3 = 18；函数内修改形参不会改变外面的变量 n，所以第二项仍是 4。",
           },
           {
-            q: "下列函数定义中，语法正确的是：",
-            options: [
-              "def f(a=1, b): pass",
-              "def f(a, b=1): pass",
-              "def f(a=1, b, c=2): pass",
-              "def f(a, b=1, c): pass",
-            ],
-            answer: 1,
-            explain: "带默认值的参数必须放在所有没有默认值的参数之后，只有 def f(a, b=1): pass 符合这一规则。",
-          },
-          {
-            q: "读取文件时，返回“每行作为一个元素的列表”的方法是：",
-            options: ["read()", "readline()", "readlines()", "write()"],
+            q: "要打开一个已有的文本文件，并在原内容末尾继续添加新内容，应使用的模式是：",
+            options: ["r", "w", "a", "x"],
             answer: 2,
-            explain: "readlines() 返回列表；read() 返回整个字符串；readline() 只读一行；write() 是写入方法。",
+            explain: "r 只读；w 写入并清空原内容；a 是追加模式，保留原内容并在末尾继续写；x 用于新建文件，文件已存在会报错。",
           },
           {
-            q: "要在程序中使用 math 模块里的 sqrt 函数，正确的导入语句是：",
-            options: ["import math", "include math", "using math", "math import"],
-            answer: 0,
-            explain: "Python 使用 import 语句导入模块，导入后可写成 math.sqrt()；也可以写 from math import sqrt。",
-          },
-          {
-            q: "把无标签的用户消费数据按相似性自动分成若干群体，这种任务属于：",
-            options: ["监督学习中的分类", "无监督学习中的聚类", "监督学习中的回归", "强化学习"],
-            answer: 1,
-            explain: "数据没有标签，目标是按相似性自动分组，属于无监督学习中的聚类；分类和回归通常需要带标签的数据。",
-          },
-          {
-            q: "在生成式人工智能应用中，提示工程（Prompt Engineering）的主要作用是：",
+            q: "用带“垃圾邮件 / 正常邮件”标记的历史邮件训练模型，再让它判断新邮件类别。这种学习方式属于：",
             options: [
-              "通过设计清晰、合适的提示词，引导模型输出更符合需求的结果",
-              "把模型的参数全部重新训练一遍",
-              "把大语言模型改造成传统数据库",
-              "保证模型生成的每条信息都绝对正确",
+              "无监督学习中的聚类",
+              "监督学习中的分类",
+              "监督学习中的回归",
+              "强化学习中的自动决策",
             ],
+            answer: 1,
+            explain: "历史数据有明确标签，目标是判断新样本属于哪个类别，因此是监督学习中的分类任务。",
+          },
+          {
+            q: "关于使用大语言模型时的提示词，下列说法正确的是：",
+            options: [
+              "提示词越短越好，不需要说明任务",
+              "清晰说明任务、背景和要求，通常更有助于得到合适的回答",
+              "大模型生成的内容一定真实准确，可以直接使用",
+              "大模型只能回答简单问题，不能生成完整文本",
+            ],
+            answer: 1,
+            explain: "提示词应清晰、具体地表达任务与要求；大模型可能产生不准确内容，需要核验；它也可以生成完整文本。",
+          },
+          {
+            q: "下列 Python 库中，常用于中文分词的是：",
+            options: ["jieba", "math", "turtle", "random"],
             answer: 0,
-            explain: "提示工程研究如何组织和表达提示词，使模型更准确地理解任务并给出符合要求的回答；它不能替代训练，也不能保证输出一定正确。",
+            explain: "jieba 是常用的中文分词库；math 用于数学计算，turtle 用于绘图，random 用于生成随机数。",
           },
         ],
       },
@@ -108,125 +118,137 @@ print("c" in d)`,
         score: 3,
         items: [
           {
-            q: "随机生成 12 个 [10, 30] 之间的整数存入集合（自动去重），再将集合转换为列表并升序排列，最后输出列表、长度和最大值。",
+            q: "随机生成 10 个 [5, 50] 之间的整数存入列表，求其中 3 的倍数之和、平均值，并输出列表的最大值和最小值。",
             code: `import random
 
-nums_set = 【1】
-while len(nums_set) < 12:
-    n = random.randint(【2】)
-    nums_set.add(n)
+nums = []
+for i in range(10):
+    nums.append(random.randint(5, 50))
 
-print("集合内容:", nums_set)
-nums_list = 【3】(nums_set)
-nums_list.sort()
-print("排序后的列表:", nums_list)
-print("列表长度:", 【4】)
-print("最大值:", 【5】)`,
+total = 【1】
+count = 0
+for n in nums:
+    if 【2】:
+        total += n
+        count += 1
+
+print("列表:", nums)
+print("3的倍数之和:", total)
+if count > 0:
+    print("3的倍数平均值:", round(【3】, 2))
+else:
+    print("没有3的倍数")
+print("最大值:", 【4】)
+print("最小值:", 【5】)`,
             blanks: [
-              { answers: ["set()"], display: "set()", hint: "创建空集合" },
-              { answers: ["10, 30", "10,30"], display: "10, 30", hint: "随机数的两个端点" },
-              { answers: ["list"], display: "list", hint: "转换为列表" },
-              { answers: ["len(nums_list)"], display: "len(nums_list)", hint: "列表长度" },
-              { answers: ["max(nums_list)", "nums_list[-1]"], display: "max(nums_list)", hint: "最大值" },
+              { answers: ["0"], display: "0", hint: "累加器初值" },
+              { answers: ["n % 3 == 0", "n%3==0"], display: "n % 3 == 0", hint: "3 的倍数判断" },
+              { answers: ["total / count", "total/count"], display: "total / count", hint: "总和除以个数" },
+              { answers: ["max(nums)"], display: "max(nums)", hint: "列表最大值" },
+              { answers: ["min(nums)"], display: "min(nums)", hint: "列表最小值" },
             ],
             full: `import random
 
-nums_set = set()
-while len(nums_set) < 12:
-    n = random.randint(10, 30)
-    nums_set.add(n)
+nums = []
+for i in range(10):
+    nums.append(random.randint(5, 50))
 
-print("集合内容:", nums_set)
-nums_list = list(nums_set)
-nums_list.sort()
-print("排序后的列表:", nums_list)
-print("列表长度:", len(nums_list))
-print("最大值:", max(nums_list))`,
-            explain: "空集合必须写成 set()，{} 创建的是空字典；randint(10, 30) 包含两个端点；集合自动去重，所以循环一直进行到集合中有 12 个不同元素为止；list() 转列表后 sort() 默认升序；最大值也可以用 nums_list[-1]。",
+total = 0
+count = 0
+for n in nums:
+    if n % 3 == 0:
+        total += n
+        count += 1
+
+print("列表:", nums)
+print("3的倍数之和:", total)
+if count > 0:
+    print("3的倍数平均值:", round(total / count, 2))
+else:
+    print("没有3的倍数")
+print("最大值:", max(nums))
+print("最小值:", min(nums))`,
+            explain: "累加器 total 初值写 0；n % 3 == 0 判断 3 的倍数；平均值等于总和除以个数；max() 和 min() 可直接求列表最值。",
           },
           {
-            q: "输入一句英文，删除其中的逗号、句号和感叹号，转换为小写并按空格分词，统计每个单词出现的次数，同时输出重复出现的单词。",
+            q: "输入一句英文，把每个单词首字母大写后用空格拼接，同时找出最长的单词。",
             code: `sentence = input("请输入一句英文：")
+words = sentence.【1】()
 
-for p in [",", ".", "!"]:
-    sentence = 【1】(p, "")
+result = ""
+longest = words[0]
+for w in words:
+    result += 【2】(w) + " "
+    if 【3】:
+        longest = w
 
-words = 【2】
-word_count = {}
-for word in 【3】:
-    word_count[word] = 【4】 + 1
-
-print("单词统计结果：")
-for word, count in word_count.items():
-    print("{}:{}".format(word, count))
-
-print("重复出现的单词：")
-for word in word_count:
-    if 【5】 >= 2:
-        print(word)`,
+print("处理后句子:", 【4】)
+print("单词数:", len(words))
+print("最长单词:", 【5】)`,
             blanks: [
-              { answers: ["sentence.replace"], display: "sentence.replace", hint: "替换字符串内容" },
-              {
-                answers: ["sentence.lower().split()", "sentence.lower().split(\" \")", "sentence.lower().split(' ')"],
-                display: "sentence.lower().split()",
-                hint: "转小写后按空白分词",
-              },
-              { answers: ["words"], display: "words", hint: "遍历单词列表" },
-              { answers: ["word_count.get(word, 0)", "word_count.get(word,0)"], display: "word_count.get(word, 0)", hint: "取旧次数，不存在时取 0" },
-              { answers: ["word_count[word]", "word_count.get(word, 0)"], display: "word_count[word]", hint: "该单词出现的次数" },
+              { answers: ["split"], display: "split", hint: "按空格切分" },
+              { answers: ["capitalize", "title"], display: "capitalize", hint: "首字母大写" },
+              { answers: ["len(w) > len(longest)", "len(w)>len(longest)"], display: "len(w) > len(longest)", hint: "比较单词长度" },
+              { answers: ["result.strip()"], display: "result.strip()", hint: "去掉末尾多余空格" },
+              { answers: ["longest"], display: "longest", hint: "最长单词变量" },
             ],
             full: `sentence = input("请输入一句英文：")
+words = sentence.split()
 
-for p in [",", ".", "!"]:
-    sentence = sentence.replace(p, "")
+result = ""
+longest = words[0]
+for w in words:
+    result += w.capitalize() + " "
+    if len(w) > len(longest):
+        longest = w
 
-words = sentence.lower().split()
-word_count = {}
-for word in words:
-    word_count[word] = word_count.get(word, 0) + 1
-
-print("单词统计结果：")
-for word, count in word_count.items():
-    print("{}:{}".format(word, count))
-
-print("重复出现的单词：")
-for word in word_count:
-    if word_count[word] >= 2:
-        print(word)`,
-            explain: "replace() 返回替换后的新字符串，必须重新赋值给 sentence；lower() 统一大小写，split() 按空白切分成列表；统计词频的经典写法是 word_count.get(word, 0) + 1；遍历字典时 word 是键，因此用 word_count[word] 取次数。",
+print("处理后句子:", result.strip())
+print("单词数:", len(words))
+print("最长单词:", longest)`,
+            explain: "split() 按空白把句子切成单词列表；capitalize() 把单词首字母变成大写；用 len(w) > len(longest) 更新最长单词；拼接后可能多一个空格，用 strip() 去掉。",
           },
           {
-            q: "使用 math 库编写函数，根据半径计算圆的面积和周长（面积保留两位小数输出）。",
-            code: `【1】 math
+            q: "定义函数计算梯形面积，在主程序中输入上底、下底和高，调用函数并输出结果。",
+            code: `def trapezoid_area(a, b, h):
+    area = 【1】
+    return area
 
-def circle(r):
-    area = math.pi * r ** 2
-    perimeter = 【2】
-    return 【3】
-
-r = float(input("请输入半径："))
-result = 【4】
-print("面积：{:.2f}".format(result[0]))
-print("周长：{:.2f}".format(【5】))`,
+x = float(input("请输入上底："))
+y = float(input("请输入下底："))
+h = float(input("请输入高："))
+result = 【2】
+print("梯形面积：{:.2f}".format(【3】))
+print("结果类型：", type(【4】))
+if result > 100:
+    print("大梯形")
+else:
+    print(【5】)`,
             blanks: [
-              { answers: ["import"], display: "import", hint: "导入模块" },
-              { answers: ["2 * math.pi * r", "2*math.pi*r", "math.pi * 2 * r", "2 * r * math.pi"], display: "2 * math.pi * r", hint: "圆周长公式" },
-              { answers: ["area, perimeter", "area,perimeter"], display: "area, perimeter", hint: "返回两个值" },
-              { answers: ["circle(r)"], display: "circle(r)", hint: "调用函数" },
-              { answers: ["result[1]"], display: "result[1]", hint: "元组第二个元素" },
+              {
+                answers: ["(a + b) * h / 2", "(a+b)*h/2", "h * (a + b) / 2", "h*(a+b)/2"],
+                display: "(a + b) * h / 2",
+                hint: "梯形面积公式",
+              },
+              { answers: ["trapezoid_area(x, y, h)", "trapezoid_area(x,y,h)"], display: "trapezoid_area(x, y, h)", hint: "调用函数" },
+              { answers: ["result"], display: "result", hint: "保存结果的变量" },
+              { answers: ["result"], display: "result", hint: "查看结果类型" },
+              { answers: ["\"小梯形\"", "'小梯形'"], display: "\"小梯形\"", hint: "输出文字" },
             ],
-            full: `import math
+            full: `def trapezoid_area(a, b, h):
+    area = (a + b) * h / 2
+    return area
 
-def circle(r):
-    area = math.pi * r ** 2
-    perimeter = 2 * math.pi * r
-    return area, perimeter
-
-r = float(input("请输入半径："))
-result = circle(r)
-print("面积：{:.2f}".format(result[0]))
-print("周长：{:.2f}".format(result[1]))`,
-            explain: "import math 后通过 math.pi 使用圆周率；return area, perimeter 会返回一个元组；result[0] 是面积，result[1] 是周长；{:.2f} 表示保留两位小数。",
+x = float(input("请输入上底："))
+y = float(input("请输入下底："))
+h = float(input("请输入高："))
+result = trapezoid_area(x, y, h)
+print("梯形面积：{:.2f}".format(result))
+print("结果类型：", type(result))
+if result > 100:
+    print("大梯形")
+else:
+    print("小梯形")`,
+            explain: "梯形面积 =（上底 + 下底）× 高 ÷ 2；函数返回 area，主程序把返回值保存到 result；type(result) 可以查看结果类型；{:.2f} 控制保留两位小数。",
           },
         ],
       },
@@ -236,55 +258,55 @@ print("周长：{:.2f}".format(result[1]))`,
         type: "coding",
         items: [
           {
-            q: "用 tkinter 编写一个校园文具店购物结算系统（20 分）。",
+            q: "用 tkinter 编写一个校园咖啡店点单计费系统（20 分）。",
             req: [
-              "商品类型（单选）：笔记本 8 元/本；签字笔 3 元/支；文件夹 12 元/个。",
-              "附加服务（多选）：精美包装每件加收 4 元；刻字服务每件加收 6 元。",
-              "输入框输入购买数量，点击“计算”按钮后，在标签中显示商品类型、数量和总金额。",
-              "计算公式：总金额 =（商品单价 + 选中的附加服务费）× 数量。",
+              "咖啡类型（单选）：美式 12 元/杯；拿铁 18 元/杯；摩卡 22 元/杯。",
+              "加料（多选）：加浓咖啡每杯加收 3 元；燕麦奶每杯加收 4 元。",
+              "输入框输入杯数，点击“计算”按钮后，在标签中显示咖啡名称、杯数和总费用。",
+              "计算公式：总费用 =（咖啡单价 + 选中的加料费）× 杯数。",
             ],
             score: 20,
-            hint: "步骤：建窗口 → 用 IntVar 配合单选按钮和复选按钮 → Entry 输入数量 → 写回调函数读取变量并计算 → 用 configure 更新结果标签 → 按钮绑定 mainloop。",
+            hint: "步骤：建窗口 → 用 IntVar 绑定单选按钮和复选按钮 → Entry 输入杯数 → 写回调函数读取变量并计算 → configure 更新结果标签 → Button 绑定 command → mainloop。",
             reference: `from tkinter import *
 
 def calculate():
-    item_type = v.get()
-    if item_type == 1:
-        price = 8
-        name = "笔记本"
-    elif item_type == 2:
-        price = 3
-        name = "签字笔"
-    else:
+    coffee_type = v.get()
+    if coffee_type == 1:
         price = 12
-        name = "文件夹"
+        name = "美式"
+    elif coffee_type == 2:
+        price = 18
+        name = "拿铁"
+    else:
+        price = 22
+        name = "摩卡"
 
     extra = 0
-    if pack.get() == 1:
+    if strong.get() == 1:
+        extra += 3
+    if oat.get() == 1:
         extra += 4
-    if engrave.get() == 1:
-        extra += 6
 
     num = int(en.get())
     total = (price + extra) * num
-    result = "商品类型: {}\\n数量: {}\\n总金额: {}元".format(name, num, total)
+    result = "咖啡: {}\\n杯数: {}杯\\n总费用: {}元".format(name, num, total)
     lb2.configure(text=result)
 
 root = Tk()
-root.title("文具店购物结算系统")
-root.geometry("340x430")
+root.title("咖啡店点单计费系统")
+root.geometry("350x430")
 
 v = IntVar()
-Radiobutton(root, text="笔记本（8元/本）", variable=v, value=1).pack()
-Radiobutton(root, text="签字笔（3元/支）", variable=v, value=2).pack()
-Radiobutton(root, text="文件夹（12元/个）", variable=v, value=3).pack()
+Radiobutton(root, text="美式（12元/杯）", variable=v, value=1).pack()
+Radiobutton(root, text="拿铁（18元/杯）", variable=v, value=2).pack()
+Radiobutton(root, text="摩卡（22元/杯）", variable=v, value=3).pack()
 
-pack = IntVar()
-engrave = IntVar()
-Checkbutton(root, text="精美包装（+4元/件）", variable=pack, onvalue=1, offvalue=0).pack()
-Checkbutton(root, text="刻字服务（+6元/件）", variable=engrave, onvalue=1, offvalue=0).pack()
+strong = IntVar()
+oat = IntVar()
+Checkbutton(root, text="加浓咖啡（+3元/杯）", variable=strong, onvalue=1, offvalue=0).pack()
+Checkbutton(root, text="燕麦奶（+4元/杯）", variable=oat, onvalue=1, offvalue=0).pack()
 
-Label(root, text="购买数量:").pack()
+Label(root, text="购买杯数:").pack()
 en = Entry(root)
 en.pack()
 
@@ -294,23 +316,23 @@ lb2 = Label(root, text="等待计算...")
 lb2.pack()
 
 root.mainloop()`,
-            explain: "评分点：窗口与布局 5 分、单选和各复选按钮 6 分、输入与取值 3 分、计价与结果更新 4 分、按钮绑定和 mainloop 2 分。command=calculate 不加括号，变量使用 get() 取值。",
+            explain: "评分点：窗口与布局 5 分、单选和复选控件 6 分、输入与取值 3 分、计价与结果更新 4 分、按钮绑定与 mainloop 2 分。command=calculate 不加括号。",
           },
           {
-            q: "读取 sales.txt，计算每种商品的销售额，打印销售额超过 300 元的商品，并统计总销售额（15 分）。",
+            q: "读取 inventory.txt，计算每本书的库存金额，打印库存金额达到 600 元的图书，并输出库存总金额（15 分）。",
             req: [
-              "sales.txt 每行格式：商品名称,数量,单价，例如“笔记本,60,8”。",
-              "计算每种商品的销售额（数量 × 单价）。",
-              "打印销售额超过 300 元的商品名称和金额（金额保留两位小数）。",
-              "打印所有商品的总销售额，处理空行并关闭文件。",
+              "inventory.txt 每行格式：书名,库存数量,单价，例如“Python编程,40,59”。",
+              "计算每本书的库存金额（库存数量 × 单价）。",
+              "打印库存金额达到 600 元的书名和金额（金额保留两位小数）。",
+              "打印全部图书的库存总金额，处理空行并关闭文件。",
             ],
             files: {
-              "sales.txt": "笔记本,60,8\n签字笔,120,3\n文件夹,20,12\n",
+              "inventory.txt": "Python编程,40,59\n算法导论,12,88\n人工智能导论,25,45\n数据结构,8,36\n",
             },
             score: 15,
-            hint: "用 strip() 去空白，split(\",\") 拆分字段，数量转 int、单价转 float，再用累加器统计总额。",
-            reference: `f = open("sales.txt", "r", encoding="utf-8")
-total_sales = 0
+            hint: "按行读取后用 strip() 去空白、split(\",\") 拆分字段；数量用 int()、单价用 float() 转换，再计算并累加。",
+            reference: `f = open("inventory.txt", "r", encoding="utf-8")
+total_value = 0
 
 for line in f:
     line = line.strip()
@@ -318,13 +340,13 @@ for line in f:
         continue
     name, qty, price = line.split(",")
     amount = int(qty) * float(price)
-    total_sales += amount
-    if amount > 300:
+    total_value += amount
+    if amount >= 600:
         print("{}: {:.2f}元".format(name, amount))
 
 f.close()
-print("总销售额: {:.2f}元".format(total_sales))`,
-            explain: "注意 split 的结果是字符串，必须把数量和单价转换成数值再相乘；print 中的 {:.2f} 控制小数位；读完后要 close()。",
+print("库存总金额: {:.2f}元".format(total_value))`,
+            explain: "split 得到的都是字符串，需要转换成 int 或 float 才能相乘；累计前先算单本书金额；最后关闭文件并保留两位小数输出。",
           },
         ],
       },
@@ -344,81 +366,92 @@ print("总销售额: {:.2f}元".format(total_sales))`,
         score: 2,
         items: [
           {
-            q: "在计算思维中，把一个复杂问题拆解成若干更容易解决的小问题，这种思想是：",
-            options: ["抽象", "分解", "模式识别", "算法设计"],
-            answer: 1,
-            explain: "分解强调把大问题拆成小问题分别处理；抽象强调提取关键特征；模式识别强调寻找规律或相似性；算法设计强调设计有序步骤。",
+            q: "在计算思维中，发现两个不同问题具有相似的解决规律并借用已有方法，主要体现了：",
+            options: ["分解", "抽象", "模式识别", "自动化"],
+            answer: 2,
+            explain: "模式识别强调在问题中寻找相似性、规律或模式，从而借助已知方法解决新问题；分解是拆小问题，抽象是提取关键特征。",
+          },
+          {
+            q: "下列变量名中，合法的是：",
+            options: ["for", "2nd_score", "total_1", "user-name"],
+            answer: 2,
+            explain: "变量名不能是关键字，不能以数字开头，也不能包含减号；total_1 由字母、数字和下划线组成且不以数字开头，合法。",
           },
           {
             q: "执行下面代码，输出结果是：",
-            code: `print("{:.2f}".format(3.14159))`,
-            options: ["3.14159", "3.14", "3.15", "3.1"],
+            code: `name = "Python"
+version = 3
+print("{} {}".format(name, version))`,
+            options: ["Python3", "Python 3", "{name} 3", "报错"],
             answer: 1,
-            explain: "{:.2f} 表示保留两位小数，按四舍五入截取到小数点后两位，因此输出 3.14。",
-          },
-          {
-            q: "关于 Python 元组（Tuple），下列说法错误的是：",
-            options: [
-              "元组使用小括号 () 表示",
-              "元组中的元素一旦定义，不能修改",
-              "元组中不能包含列表作为元素",
-              "只有一个元素的元组需要在元素后加逗号，如 (1,)",
-            ],
-            answer: 2,
-            explain: "元组本身不可变，但元组的元素可以是列表等可变对象，例如 ([1, 2], 3) 是合法元组，所以“不能包含列表”说法错误。",
+            explain: "format 会按顺序把 name 和 version 填入两个花括号，中间的空格会原样输出，因此结果是 Python 3。",
           },
           {
             q: "执行下面代码，输出结果是：",
-            code: `print([1, 2] + [3] == [1, 2, 3], (1, 2, 3) == [1, 2, 3])`,
-            options: ["True True", "True False", "False True", "False False"],
+            code: `t = (1, 2, 3)
+print(t[1], t[-1])`,
+            options: ["1 3", "2 3", "2 2", "报错"],
             answer: 1,
-            explain: "[1, 2] + [3] 得到列表 [1, 2, 3]，两边同为列表且元素相同，因此为 True；元组和列表是不同类型，永远不会相等，因此为 False。",
+            explain: "元组也支持下标索引，t[1] 是第二个元素 2，t[-1] 是最后一个元素 3。",
           },
           {
-            q: "要在命令行安装第三方 Python 库 pandas，正确的命令是：",
-            options: ["import pandas", "pip install pandas", "python pandas", "setup pandas"],
-            answer: 1,
-            explain: "pip 是 Python 的包管理工具，安装第三方库常用 pip install 库名；import 是在代码中导入已安装的库。",
-          },
-          {
-            q: "在 Python 文件操作中，若想以“追加”方式写入文件，应使用的模式字符是：",
-            options: ["r", "w", "a", "x"],
+            q: "执行下面代码，输出结果是：",
+            code: `d = {"x": 10, "y": 20}
+d["z"] = d.get("x", 0) + 5
+print(d["z"])`,
+            options: ["5", "10", "15", "20"],
             answer: 2,
-            explain: "r 是只读；w 是写入且覆盖原内容；a 是追加写入，写在文件末尾；x 是新建并写入，文件已存在会报错。",
+            explain: "d.get(\"x\", 0) 取出键 x 的值 10，再加 5 得 15，并把它作为键 z 的值存入字典。",
           },
           {
-            q: "下列关于 Python 函数的描述，正确的是：",
-            options: [
-              "函数内部定义的局部变量在函数外部也可以直接使用",
-              "def 关键字用于调用函数",
-              "函数的参数可以设置默认值，设置默认值的参数必须放在形参列表的最后",
-              "一个函数只能有一条 return 语句",
-            ],
+            q: "执行下面代码，输出结果是：",
+            code: `n = 10
+while n > 0:
+    n -= 3
+print(n)`,
+            options: ["1", "0", "-2", "-3"],
             answer: 2,
-            explain: "局部变量只在函数内部有效；def 用于定义函数，调用时写函数名加括号；默认参数必须放在非默认参数之后；一个函数可以有多条 return，落在不同分支中。",
+            explain: "n 依次变为 7、4、1、-2；当 n 为 -2 时条件 n > 0 不成立，循环结束并输出 -2。",
           },
           {
-            q: "下列哪个 Python 库最适合用于处理表格数据（如 Excel 文件、CSV 文件）？",
-            options: ["math", "pandas", "turtle", "time"],
-            answer: 1,
-            explain: "pandas 常用于表格数据的读取、筛选、统计和处理；math 用于数学计算，turtle 用于绘图，time 用于时间相关功能。",
-          },
-          {
-            q: "给模型提供大量带标签的数据（如猫和狗的图片及对应名称）进行训练，这种学习方式属于：",
-            options: ["监督学习", "无监督学习", "强化学习", "生成式对抗网络"],
+            q: "执行下面代码，输出结果是：",
+            code: `def add_item(lst, x):
+    lst.append(x)
+    return len(lst)
+
+items = [1, 2]
+print(add_item(items, 3), items)`,
+            options: ["3 [1, 2, 3]", "3 [1, 2]", "2 [1, 2, 3]", "报错"],
             answer: 0,
-            explain: "训练数据带有正确标签，模型学习从输入到标签的映射，属于监督学习；无监督学习的数据没有标签。",
+            explain: "列表是可变对象，传入函数后在末尾添加了 3，items 变为 [1, 2, 3]；len(lst) 返回 3。",
           },
           {
-            q: "关于生成式人工智能（AIGC）和提示工程，下列说法错误的是：",
+            q: "要在命令行安装第三方库 requests，正确的命令是：",
+            options: ["import requests", "pip install requests", "python install requests", "requests install"],
+            answer: 1,
+            explain: "pip 是 Python 包管理工具，安装第三方库常用 pip install 库名；import 用于在代码中导入已经安装的库。",
+          },
+          {
+            q: "把没有主题标签的新闻，按照内容相似性自动归成若干类，这种任务属于：",
             options: [
-              "提示词的质量会直接影响大模型的输出结果",
-              "角色设定是优化提示词的常见技巧之一",
-              "大语言模型不仅能生成文本，还能理解上下文",
-              "大模型生成的知识永远准确，不需要人工核验",
+              "监督学习的分类",
+              "无监督学习的聚类",
+              "监督学习的回归",
+              "强化学习的决策",
             ],
-            answer: 3,
-            explain: "大模型可能产生看似合理但不准确的内容，因此生成结果需要人工核验，不能认为它永远准确。",
+            answer: 1,
+            explain: "数据没有标签，目标是根据相似性自动分组，属于无监督学习中的聚类。",
+          },
+          {
+            q: "关于大语言模型中的 Token 和提示词，下列说法正确的是：",
+            options: [
+              "一个 Token 一定等于一个英文单词",
+              "Token 是模型处理文本的基本单位，提示词质量会影响输出",
+              "提示词越短，模型就越无法理解",
+              "大语言模型不需要上下文信息",
+            ],
+            answer: 1,
+            explain: "Token 是模型处理文本的基本单位，可能对应字、词、词根或标点等；提示词的组织方式会影响输出；模型需要利用上下文。",
           },
         ],
       },
@@ -429,151 +462,119 @@ print("总销售额: {:.2f}元".format(total_sales))`,
         score: 3,
         items: [
           {
-            q: "生成 20 个 [10, 50] 之间的随机整数存入列表，计算并输出其中所有奇数的和以及列表中的最大值。",
+            q: "随机生成 12 个 [20, 80] 之间的整数存入列表，筛选出其中能被 5 整除的数，并输出这些数的个数与总和。",
             code: `import random
 
 nums = []
-for i in range(20):
-    nums.append(random.randint(【1】))
+for i in range(12):
+    nums.append(【1】)
 
-print("生成的列表:", nums)
-odd_sum = 【2】
-max_val = nums[0]
+selected = 【2】
 for n in nums:
     if 【3】:
-        odd_sum += n
-    if 【4】:
-        max_val = n
+        selected.append(n)
 
-print("所有奇数之和:", odd_sum)
-print("列表中的最大值:", 【5】)`,
+print("原列表:", nums)
+print("能被5整除的数:", selected)
+print("个数:", 【4】)
+print("它们的和:", 【5】)`,
             blanks: [
-              { answers: ["10, 50", "10,50"], display: "10, 50", hint: "随机整数范围" },
-              { answers: ["0"], display: "0", hint: "累加器初值" },
-              { answers: ["n % 2 == 1", "n % 2 != 0"], display: "n % 2 == 1", hint: "奇数判断" },
-              { answers: ["n > max_val"], display: "n > max_val", hint: "更新最大值" },
-              { answers: ["max_val"], display: "max_val", hint: "最大值变量" },
+              { answers: ["random.randint(20, 80)", "random.randint(20,80)"], display: "random.randint(20, 80)", hint: "生成指定范围整数" },
+              { answers: ["[]"], display: "[]", hint: "创建空列表" },
+              { answers: ["n % 5 == 0", "n%5==0"], display: "n % 5 == 0", hint: "能被 5 整除" },
+              { answers: ["len(selected)"], display: "len(selected)", hint: "列表元素个数" },
+              { answers: ["sum(selected)"], display: "sum(selected)", hint: "列表元素总和" },
             ],
             full: `import random
 
 nums = []
-for i in range(20):
-    nums.append(random.randint(10, 50))
+for i in range(12):
+    nums.append(random.randint(20, 80))
 
-print("生成的列表:", nums)
-odd_sum = 0
-max_val = nums[0]
+selected = []
 for n in nums:
-    if n % 2 == 1:
-        odd_sum += n
-    if n > max_val:
-        max_val = n
+    if n % 5 == 0:
+        selected.append(n)
 
-print("所有奇数之和:", odd_sum)
-print("列表中的最大值:", max_val)`,
-            explain: "randint(10, 50) 包含端点 10 和 50；奇数条件 n % 2 == 1 也可以写成 n % 2 != 0；求最大值前先把 max_val 设为列表的第一个元素，再逐个比较更新。",
+print("原列表:", nums)
+print("能被5整除的数:", selected)
+print("个数:", len(selected))
+print("它们的和:", sum(selected))`,
+            explain: "randint(20, 80) 两端都包含；空列表用 []；n % 5 == 0 判断能否被 5 整除；len() 统计个数，sum() 求和。",
           },
           {
-            q: "模拟一个简单的英汉字典查询功能：输入英文单词查询释义，输入 q 退出，如果单词不存在则提示并允许添加。",
-            code: `dictionary = {
-    "python": "蟒蛇",
-    "coding": "编程",
-    "student": "学生"
-}
+            q: "输入一句英文，把每个单词及其长度存入字典，并输出长度大于 4 的单词。",
+            code: `sentence = input("请输入一句英文：")
+words = sentence.lower().split()
+length_map = {}
 
-while True:
-    word = 【1】("请输入要查询的英文单词(输入 q 退出): ").strip()
-    if word == "q":
-        【2】
-    if word in 【3】:
-        print("{} 的意思是: {}".format(word, dictionary[word]))
-    else:
-        print("字典中未找到该单词。")
-        add_new = input("是否添加该单词? (y/n): ")
-        if add_new == "y":
-            meaning = input("请输入中文释义: ")
-            【4】 = meaning
-            print("添加成功!")
+for w in words:
+    length_map[w] = 【1】
 
-print("当前词库数量:", 【5】)`,
+print("单词长度字典：", length_map)
+for w, length in length_map.【2】():
+    if 【3】:
+        print(w, length)
+
+print("不同单词数:", 【4】)
+print("总单词数:", 【5】)`,
             blanks: [
-              { answers: ["input"], display: "input", hint: "键盘输入" },
-              { answers: ["break"], display: "break", hint: "退出循环" },
-              { answers: ["dictionary"], display: "dictionary", hint: "字典名" },
-              { answers: ["dictionary[word]"], display: "dictionary[word]", hint: "以 word 为键添加" },
-              { answers: ["len(dictionary)"], display: "len(dictionary)", hint: "键值对数量" },
+              { answers: ["len(w)"], display: "len(w)", hint: "单词长度" },
+              { answers: ["items"], display: "items", hint: "遍历键值对" },
+              { answers: ["length > 4"], display: "length > 4", hint: "长度大于 4" },
+              { answers: ["len(length_map)"], display: "len(length_map)", hint: "字典键值对个数" },
+              { answers: ["len(words)"], display: "len(words)", hint: "单词列表长度" },
             ],
-            full: `dictionary = {
-    "python": "蟒蛇",
-    "coding": "编程",
-    "student": "学生"
-}
+            full: `sentence = input("请输入一句英文：")
+words = sentence.lower().split()
+length_map = {}
 
-while True:
-    word = input("请输入要查询的英文单词(输入 q 退出): ").strip()
-    if word == "q":
-        break
-    if word in dictionary:
-        print("{} 的意思是: {}".format(word, dictionary[word]))
-    else:
-        print("字典中未找到该单词。")
-        add_new = input("是否添加该单词? (y/n): ")
-        if add_new == "y":
-            meaning = input("请输入中文释义: ")
-            dictionary[word] = meaning
-            print("添加成功!")
+for w in words:
+    length_map[w] = len(w)
 
-print("当前词库数量:", len(dictionary))`,
-            explain: "input() 读取键盘输入；break 立即结束 while 循环；in 判断键是否存在；dictionary[word] = meaning 为字典新增或修改键值对；len(dictionary) 返回键值对个数。",
+print("单词长度字典：", length_map)
+for w, length in length_map.items():
+    if length > 4:
+        print(w, length)
+
+print("不同单词数:", len(length_map))
+print("总单词数:", len(words))`,
+            explain: "len(w) 得到单词长度并存入字典；items() 可同时遍历键和值；length > 4 筛选长单词；len(dict) 是不同单词数，len(words) 是总单词数。",
           },
           {
-            q: "使用函数计算一个整数列表中所有元素的阶乘之和，例如 [2, 3] 的结果为 2! + 3! = 8。",
-            code: `def factorial(n):
-    res = 1
-    for i in range(1, 【1】):
-        【2】
-    return res
+            q: "定义函数统计列表中达到分数线的人数比例，并在主程序中调用输出百分比。",
+            code: `def pass_rate(scores, line):
+    count = 0
+    for s in scores:
+        if 【1】:
+            count += 1
+    rate = count / 【2】
+    return 【3】
 
-def sum_factorials(lst):
-    total = 0
-    for num in lst:
-        total += 【3】
-    return total
-
-user_input = input("请输入一组整数（空格分隔）：")
-num_list = []
-for x in user_input.【4】():
-    num_list.append(int(x))
-
-result = sum_factorials(【5】)
-print("阶乘之和为:", result)`,
+scores = [58, 72, 85, 91, 64, 47]
+line = 60
+result = 【4】
+print("达标率：{:.2%}".format(【5】))`,
             blanks: [
-              { answers: ["n + 1", "n+1"], display: "n + 1", hint: "range 不包含终点" },
-              { answers: ["res *= i", "res = res * i", "res=res*i"], display: "res *= i", hint: "累乘" },
-              { answers: ["factorial(num)", "factorial(num) "], display: "factorial(num)", hint: "调用阶乘函数" },
-              { answers: ["split"], display: "split", hint: "按空格切分" },
-              { answers: ["num_list"], display: "num_list", hint: "传入整数列表" },
+              { answers: ["s >= line", "s>=line"], display: "s >= line", hint: "达到分数线" },
+              { answers: ["len(scores)"], display: "len(scores)", hint: "总人数" },
+              { answers: ["rate"], display: "rate", hint: "返回比例" },
+              { answers: ["pass_rate(scores, line)", "pass_rate(scores,line)"], display: "pass_rate(scores, line)", hint: "调用函数" },
+              { answers: ["result"], display: "result", hint: "函数返回值" },
             ],
-            full: `def factorial(n):
-    res = 1
-    for i in range(1, n + 1):
-        res *= i
-    return res
+            full: `def pass_rate(scores, line):
+    count = 0
+    for s in scores:
+        if s >= line:
+            count += 1
+    rate = count / len(scores)
+    return rate
 
-def sum_factorials(lst):
-    total = 0
-    for num in lst:
-        total += factorial(num)
-    return total
-
-user_input = input("请输入一组整数（空格分隔）：")
-num_list = []
-for x in user_input.split():
-    num_list.append(int(x))
-
-result = sum_factorials(num_list)
-print("阶乘之和为:", result)`,
-            explain: "range(1, n + 1) 才能取到 n；res *= i 表示累乘；sum_factorials 中调用 factorial(num)；split() 把输入字符串按空白分割成列表；最后把 num_list 传给函数。",
+scores = [58, 72, 85, 91, 64, 47]
+line = 60
+result = pass_rate(scores, line)
+print("达标率：{:.2%}".format(result))`,
+            explain: "函数先统计达线人数，再除以列表长度得到比例并返回；调用时把成绩列表和分数线传进去；{:.2%} 会按百分数形式显示。",
           },
         ],
       },
@@ -583,55 +584,55 @@ print("阶乘之和为:", result)`,
         type: "coding",
         items: [
           {
-            q: "用 tkinter 编写一个电影院购票计费系统（20 分）。",
+            q: "用 tkinter 编写一个共享自习室座位计费系统（20 分）。",
             req: [
-              "票种（单选）：普通厅 45 元/张；IMAX 厅 70 元/张；情侣座 110 元/张。",
-              "附加服务（多选）：爆米花套餐每张加收 20 元；3D 眼镜每张加收 10 元。",
-              "输入框输入购票数量，点击“计算”按钮后，在标签中显示票种、总张数和总费用。",
-              "计算公式：总费用 =（票价 + 选中的附加服务费）× 数量。",
+              "座位类型（单选）：普通座 6 元/小时；靠窗座 8 元/小时；独立卡座 12 元/小时。",
+              "增值服务（多选）：台灯每小时加收 2 元；茶水套餐每小时加收 4 元。",
+              "输入框输入使用小时数，点击“计算”按钮后，在标签中显示座位类型、小时数和总费用。",
+              "计算公式：总费用 =（座位单价 + 选中的服务费）× 小时数。",
             ],
             score: 20,
-            hint: "步骤：建窗口 → Radiobutton 绑定 IntVar → Checkbutton 绑定 IntVar → Entry 输入数量 → 写回调计算并更新 Label → Button 绑定 command → mainloop。",
+            hint: "先创建窗口和变量，再放置单选、复选、输入框、按钮和结果标签；回调中读取选项与小时数，计算后更新标签。",
             reference: `from tkinter import *
 
 def calculate():
-    ticket_type = v.get()
-    if ticket_type == 1:
-        price = 45
-        name = "普通厅"
-    elif ticket_type == 2:
-        price = 70
-        name = "IMAX厅"
+    seat_type = v.get()
+    if seat_type == 1:
+        price = 6
+        name = "普通座"
+    elif seat_type == 2:
+        price = 8
+        name = "靠窗座"
     else:
-        price = 110
-        name = "情侣座"
+        price = 12
+        name = "独立卡座"
 
     extra = 0
-    if popcorn.get() == 1:
-        extra += 20
-    if glasses.get() == 1:
-        extra += 10
+    if lamp.get() == 1:
+        extra += 2
+    if tea.get() == 1:
+        extra += 4
 
-    num = int(en.get())
-    total = (price + extra) * num
-    result = "票种: {}\\n总张数: {}张\\n总费用: {}元".format(name, num, total)
+    hours = int(en.get())
+    total = (price + extra) * hours
+    result = "座位类型: {}\\n使用时长: {}小时\\n总费用: {}元".format(name, hours, total)
     lb2.configure(text=result)
 
 root = Tk()
-root.title("电影院购票计费系统")
+root.title("自习室座位计费系统")
 root.geometry("350x430")
 
 v = IntVar()
-Radiobutton(root, text="普通厅（45元/张）", variable=v, value=1).pack()
-Radiobutton(root, text="IMAX厅（70元/张）", variable=v, value=2).pack()
-Radiobutton(root, text="情侣座（110元/张）", variable=v, value=3).pack()
+Radiobutton(root, text="普通座（6元/小时）", variable=v, value=1).pack()
+Radiobutton(root, text="靠窗座（8元/小时）", variable=v, value=2).pack()
+Radiobutton(root, text="独立卡座（12元/小时）", variable=v, value=3).pack()
 
-popcorn = IntVar()
-glasses = IntVar()
-Checkbutton(root, text="爆米花套餐（+20元/张）", variable=popcorn, onvalue=1, offvalue=0).pack()
-Checkbutton(root, text="3D眼镜（+10元/张）", variable=glasses, onvalue=1, offvalue=0).pack()
+lamp = IntVar()
+tea = IntVar()
+Checkbutton(root, text="台灯（+2元/小时）", variable=lamp, onvalue=1, offvalue=0).pack()
+Checkbutton(root, text="茶水套餐（+4元/小时）", variable=tea, onvalue=1, offvalue=0).pack()
 
-Label(root, text="购票数量:").pack()
+Label(root, text="使用小时数:").pack()
 en = Entry(root)
 en.pack()
 
@@ -641,39 +642,39 @@ lb2 = Label(root, text="等待计算...")
 lb2.pack()
 
 root.mainloop()`,
-            explain: "评分点：窗口与布局 5 分、单选和复选控件 6 分、输入与类型转换 3 分、计算逻辑 4 分、按钮与结果显示 2 分。注意用 IntVar 的 get() 读取选项值。",
+            explain: "评分点：窗口骨架与布局 5 分、单选和复选控件 6 分、输入与类型转换 3 分、计价计算 4 分、更新标签和主循环 2 分。",
           },
           {
-            q: "读取 books.txt，计算每种书的销售额，将销售额超过 400 元的书名和金额写入 high_sales.txt，并打印总销售额（15 分）。",
+            q: "读取 funds.txt，计算各社团活动经费，将总费用达到 800 元的社团写入 funds_report.txt，并打印全部社团的经费总额（15 分）。",
             req: [
-              "books.txt 每行格式：书名,销量,单价，例如“Python入门,80,45”。",
-              "计算每种书的销售额（销量 × 单价）。",
-              "把销售额超过 400 元的书名和金额（保留两位小数）逐行写入 high_sales.txt。",
-              "在屏幕打印所有书籍的总销售额，关闭文件。",
+              "funds.txt 每行格式：社团名称,人数,人均费用，例如“摄影社,40,25”。",
+              "计算各社团总费用（人数 × 人均费用）。",
+              "把总费用达到 800 元的社团按“社团名称:总费用”逐行写入 funds_report.txt，费用保留两位小数。",
+              "在屏幕打印全部社团的经费总额，并关闭文件。",
             ],
             files: {
-              "books.txt": "Python入门,80,45\n算法图解,20,59\n数据处理,10,78\n",
+              "funds.txt": "摄影社,40,25\n篮球社,30,20\n文学社,50,12\n志愿者协会,25,28\n",
             },
             score: 15,
-            hint: "读文件用 encoding=\"utf-8\"；写入文件用 \"w\" 模式；write() 不会自动换行，需要自己在字符串末尾加 \\n。",
-            reference: `fin = open("books.txt", "r", encoding="utf-8")
-fout = open("high_sales.txt", "w", encoding="utf-8")
-total = 0
+            hint: "读文件用 encoding=\"utf-8\"；写文件用 \"w\"；write() 不会自动换行，需要在字符串末尾加 \\n。",
+            reference: `fin = open("funds.txt", "r", encoding="utf-8")
+fout = open("funds_report.txt", "w", encoding="utf-8")
+all_total = 0
 
 for line in fin:
     line = line.strip()
     if not line:
         continue
-    name, qty, price = line.split(",")
-    amount = int(qty) * float(price)
-    total += amount
-    if amount > 400:
-        fout.write("{}:{:.2f}\\n".format(name, amount))
+    name, people, fee = line.split(",")
+    total = int(people) * float(fee)
+    all_total += total
+    if total >= 800:
+        fout.write("{}:{:.2f}\\n".format(name, total))
 
 fin.close()
 fout.close()
-print("总销售额: {:.2f}".format(total))`,
-            explain: "字符串字段需要先转 int 或 float 才能计算；满足条件时写入文件，write 的参数要自行加换行符；读、写两个文件对象都要关闭。",
+print("全部社团经费总额: {:.2f}元".format(all_total))`,
+            explain: "人数转 int、人均费用转 float；计算出的 total 既用于判断是否写入文件，也累加到总额中；write 要自己加换行符。",
           },
         ],
       },
@@ -693,94 +694,105 @@ print("总销售额: {:.2f}".format(total))`,
         score: 2,
         items: [
           {
-            q: "利用计算思维解决实际问题时，比较合理的做法是：",
+            q: "下列关于计算思维与程序设计关系的说法，合理的是：",
             options: [
-              "先直接写代码，遇到问题再分析",
-              "只依靠计算机自动完成，不需要人的思考",
-              "先抽象并分解问题，再设计算法，最后编程实现并验证",
-              "复杂问题不需要建立模型，凭经验猜测即可",
-            ],
-            answer: 2,
-            explain: "计算思维解决问题通常包括问题抽象与分解、设计算法、编程实现、验证和改进等环节，人的思考和工具使用是配合关系。",
-          },
-          {
-            q: "在 Python 中，以下哪个是合法的浮点数表示？",
-            options: ["30", "'5'", "2e3.5", "5e-2"],
-            answer: 3,
-            explain: "30 是整数；带引号的 '5' 是字符串；科学计数法的指数部分必须是整数，2e3.5 不合法；5e-2 表示 5×10⁻²，是合法浮点数。",
-          },
-          {
-            q: "关于 Python 中的条件语句，以下说法正确的是：",
-            options: [
-              "if-elif-else 结构中必须有 else 部分",
-              "条件表达式只能使用比较运算符",
-              "多个条件判断可以使用逻辑运算符 and、or 和 not 来组合",
-              "条件语句不能嵌套使用",
-            ],
-            answer: 2,
-            explain: "else 可以省略；条件表达式可以使用比较运算符、逻辑运算符，甚至任意能判断真假的对象；条件语句可以嵌套，所以 C 正确。",
-          },
-          {
-            q: "关于 Python 列表的描述，错误的是：",
-            options: [
-              "列表中的元素可以是不同的数据类型",
-              "可以使用切片操作获取列表的子列表",
-              "列表的长度是固定的，不能动态改变",
-              "可以使用 append() 方法向列表末尾添加元素",
-            ],
-            answer: 2,
-            explain: "列表是可变序列，可以通过 append()、extend()、del 等动态增加或删除元素，因此长度不是固定的，C 错误。",
-          },
-          {
-            q: "在 Python 文件操作中，哪种打开模式可以同时进行读取和写入操作？",
-            options: ["r", "w", "a", "r+"],
-            answer: 3,
-            explain: "r 只读；w 只写并覆盖；a 追加写入；r+ 以读写模式打开文件，可同时读取和写入。",
-          },
-          {
-            q: "以下关于 Python 函数的描述中，错误的是：",
-            options: [
-              "函数可以返回多个值，调用者可以用一个变量接收这个元组",
-              "函数名可以包含字母、数字和下划线",
-              "函数可以没有参数，也可以有多个参数",
-              "函数必须有 return 语句并返回一个值",
-            ],
-            answer: 3,
-            explain: "函数可以没有 return 语句，此时默认返回 None，因此“必须有 return 语句”错误；其他选项描述正确。",
-          },
-          {
-            q: "以下哪个 Python 库常用于数据可视化？",
-            options: ["Pandas", "Matplotlib", "TensorFlow", "PyTorch"],
-            answer: 1,
-            explain: "Matplotlib 是常用的绘图和可视化库；Pandas 主要用于表格数据处理，TensorFlow 和 PyTorch 主要用于深度学习。",
-          },
-          {
-            q: "在 Python 中处理字符串时，哪个方法可以查找子串第一次出现的位置？",
-            options: ["find()", "replace()", "split()", "join()"],
-            answer: 0,
-            explain: "find() 返回子串第一次出现的下标，找不到时返回 -1；replace() 是替换，split() 是切分，join() 是拼接。",
-          },
-          {
-            q: "关于人工智能、机器学习和深度学习之间的关系，描述正确的是：",
-            options: [
-              "人工智能包含机器学习，机器学习又包含深度学习",
-              "机器学习只包含深度学习，不包含其他方法",
-              "深度学习与人工智能没有关系",
-              "人工智能只指大语言模型",
-            ],
-            answer: 0,
-            explain: "人工智能是较大的领域，机器学习是实现人工智能的一类方法，深度学习是机器学习中的一类方法，因此是包含关系。",
-          },
-          {
-            q: "关于大模型原理和应用，下列说法错误的是：",
-            options: [
-              "提示工程通过设计合适的提示，让模型理解任务需求",
-              "提示词越长越好，不需要关注内容和结构",
-              "预训练是使用大量无标注数据训练语言模型的过程",
-              "AIGC 是 Artificial Intelligence Generated Content 的缩写",
+              "计算思维只能在编程时使用",
+              "编程只是实现计算思维的一种手段，解决问题前还要先分析和抽象",
+              "有了计算机就不需要设计算法",
+              "计算思维就是记住更多 Python 语法",
             ],
             answer: 1,
-            explain: "提示词并非越长越好，关键是清晰、具体并符合任务需要；冗余或含糊的提示反而可能干扰模型。",
+            explain: "计算思维关注问题分解、抽象、算法设计等思考过程，编程是实现想法的工具；先想清楚再编程，语法只是表达手段。",
+          },
+          {
+            q: "执行下面代码，输出结果是：",
+            code: `print(10 / 4, 10 // 4)`,
+            options: ["2.5 2", "2 2", "2.5 2.0", "2.5 2.5"],
+            answer: 0,
+            explain: "/ 是普通除法，结果是浮点数 2.5；// 是整除，取商的整数部分，结果是 2。",
+          },
+          {
+            q: "执行下面代码，输出结果是：",
+            code: `a = 5
+b = 8
+print(a < b and b < 10, not (a == b))`,
+            options: ["True True", "True False", "False True", "False False"],
+            answer: 0,
+            explain: "5 < 8 为 True，8 < 10 为 True，and 连接后仍为 True；a == b 为 False，not False 得到 True。",
+          },
+          {
+            q: "执行下面代码，输出结果是：",
+            code: `nums = [10, 20, 30, 40, 50]
+print(nums[1:4], nums[::-1][:2])`,
+            options: [
+              "[20, 30, 40] [50, 40]",
+              "[10, 20, 30] [10, 20]",
+              "[20, 30, 40, 50] [40, 50]",
+              "[20, 30, 40] [40, 50]",
+            ],
+            answer: 0,
+            explain: "切片 [1:4] 取下标 1、2、3 的元素；[::-1] 得到反转列表 [50, 40, 30, 20, 10]，再取前两个是 [50, 40]。",
+          },
+          {
+            q: "执行下面代码，输出结果是：",
+            code: `text = "python2026"
+print(text[:6].upper())`,
+            options: ["python", "PYTHON", "PYTHON2026", "2026"],
+            answer: 1,
+            explain: "text[:6] 取出前 6 个字符 python，upper() 把它转成大写 PYTHON。",
+          },
+          {
+            q: "执行下面代码，输出结果是：",
+            code: `score = 75
+if score >= 85:
+    level = "A"
+elif score >= 70:
+    level = "B"
+else:
+    level = "C"
+print(level)`,
+            options: ["A", "B", "C", "报错"],
+            answer: 1,
+            explain: "75 不满足 score >= 85，继续判断 score >= 70 成立，执行 level = \"B\"，后面的 else 不再执行。",
+          },
+          {
+            q: "执行下面代码，输出结果是：",
+            code: `def f(a, b=3, c=1):
+    return a * b + c
+
+print(f(2), f(2, 5))`,
+            options: ["7 11", "6 11", "7 10", "报错"],
+            answer: 0,
+            explain: "f(2) 中 b 用默认值 3、c 用默认值 1，2 × 3 + 1 = 7；f(2, 5) 把 b 设为 5，c 仍是 1，2 × 5 + 1 = 11。",
+          },
+          {
+            q: "执行下面代码时，如果 out.txt 已经存在且里面有内容，会发生什么？",
+            code: `f = open("out.txt", "w", encoding="utf-8")`,
+            options: [
+              "打开失败并报错",
+              "保留原内容并在末尾追加",
+              "清空原内容，准备从头写入",
+              "以只读方式打开文件",
+            ],
+            answer: 2,
+            explain: "w 是覆盖写模式：文件存在时会清空原有内容，再从头写入；要保留原内容应使用 a 模式。",
+          },
+          {
+            q: "在机器学习中，用来评估模型对未见过的新数据表现如何的数据集通常是：",
+            options: ["训练集", "测试集", "特征表", "参数字典"],
+            answer: 1,
+            explain: "训练集用于训练模型，测试集不参与训练，用来评估模型在新数据上的表现。",
+          },
+          {
+            q: "关于大语言模型生成内容的特点，下列说法正确的是：",
+            options: [
+              "生成结果具有一定随机性，重要事实需要人工核验",
+              "只要给出提示词，输出就一定完全符合事实",
+              "大语言模型只能处理英文",
+              "大语言模型不会受上下文影响",
+            ],
+            answer: 0,
+            explain: "大语言模型按概率生成内容，可能出现不准确表述，重要信息需要核验；它可以处理多种语言，也会利用上下文。",
           },
         ],
       },
@@ -791,127 +803,109 @@ print("总销售额: {:.2f}".format(total))`,
         score: 3,
         items: [
           {
-            q: "随机生成 8 个 [1, 50] 之间的整数存入列表，计算并输出这些数据的均值和标准差。",
-            code: `【1】
-import math
+            q: "随机生成 8 个 [10, 99] 之间的整数存入列表，输出升序、降序、最大值、最小值和极差。",
+            code: `import random
 
-data = []
-for i in range(8):
-    【2】 (random.randint(1, 50))
-
-avg = 【3】
-var = sum((x - avg) ** 2 for x in data) / len(data)
-std_dev = 【4】
-
-print("数据列表：", data)
-print("均值：", avg)
-print("标准差：", 【5】)`,
+nums = [random.randint(10, 99) for i in range(8)]
+print("原列表:", nums)
+nums_sorted = 【1】(nums)
+print("升序:", nums_sorted)
+print("降序:", nums_sorted【2】)
+print("最大值:", 【3】)
+print("最小值:", 【4】)
+print("极差:", 【5】)`,
             blanks: [
-              { answers: ["import random"], display: "import random", hint: "导入随机模块" },
-              { answers: ["data.append"], display: "data.append", hint: "向列表添加元素" },
-              {
-                answers: ["sum(data) / len(data)", "sum(data)/len(data)", "sum(data) / 8", "sum(data)/8"],
-                display: "sum(data) / len(data)",
-                hint: "总和除以个数",
-              },
-              { answers: ["math.sqrt(var)"], display: "math.sqrt(var)", hint: "开平方函数" },
-              { answers: ["std_dev"], display: "std_dev", hint: "标准差变量" },
+              { answers: ["sorted"], display: "sorted", hint: "返回排序后的新列表" },
+              { answers: ["[::-1]"], display: "[::-1]", hint: "切片反转" },
+              { answers: ["max(nums)"], display: "max(nums)", hint: "最大值" },
+              { answers: ["min(nums)"], display: "min(nums)", hint: "最小值" },
+              { answers: ["max(nums) - min(nums)", "max(nums)-min(nums)"], display: "max(nums) - min(nums)", hint: "最大值减最小值" },
             ],
             full: `import random
-import math
 
-data = []
-for i in range(8):
-    data.append(random.randint(1, 50))
-
-avg = sum(data) / len(data)
-var = sum((x - avg) ** 2 for x in data) / len(data)
-std_dev = math.sqrt(var)
-
-print("数据列表：", data)
-print("均值：", avg)
-print("标准差：", std_dev)`,
-            explain: "random 和 math 都需要先导入；append 把随机数加入列表；均值是总和除以个数；标准差是方差的平方根，用 math.sqrt() 计算。",
+nums = [random.randint(10, 99) for i in range(8)]
+print("原列表:", nums)
+nums_sorted = sorted(nums)
+print("升序:", nums_sorted)
+print("降序:", nums_sorted[::-1])
+print("最大值:", max(nums))
+print("最小值:", min(nums))
+print("极差:", max(nums) - min(nums))`,
+            explain: "sorted(nums) 返回升序新列表，原列表不变；[::-1] 得到反转列表；极差是最大值与最小值之差。",
           },
           {
-            q: "输入一个字符串，统计其中出现次数最多的字符及其出现次数（不统计空格）。",
-            code: `text = input("请输入一个字符串：")
-freq = {}
-
-for ch in text:
-    if ch != " ":
-        freq[ch] = 【1】
-
-max_ch = ""
-max_count = 0
-for ch, count in 【2】:
-    if 【3】:
-        max_ch = ch
-        max_count = count
-
-print("出现次数最多的字符：", 【4】)
-print("出现次数：", 【5】)`,
+            q: "输入一个字符串，删除其中的空格后判断它是否为回文，并输出去空格后的字符串、反转结果与长度。",
+            code: `s = input("请输入一个字符串：")
+clean = s.【1】(" ", "")
+rev = clean【2】
+print("去空格后:", clean)
+print("反转后:", rev)
+if 【3】:
+    print("是回文")
+else:
+    print("不是回文")
+print("原字符串长度:", 【4】)
+print("去空格后长度:", 【5】)`,
             blanks: [
-              {
-                answers: ["freq.get(ch, 0) + 1", "freq.get(ch,0) + 1", "freq.get(ch,0)+1", "freq.get(ch, 0)+1"],
-                display: "freq.get(ch, 0) + 1",
-                hint: "在原次数上加 1",
-              },
-              { answers: ["freq.items()"], display: "freq.items()", hint: "同时取出键和值" },
-              { answers: ["count > max_count"], display: "count > max_count", hint: "更新最大次数" },
-              { answers: ["max_ch"], display: "max_ch", hint: "出现最多的字符" },
-              { answers: ["max_count"], display: "max_count", hint: "最大次数变量" },
+              { answers: ["replace"], display: "replace", hint: "替换字符" },
+              { answers: ["[::-1]"], display: "[::-1]", hint: "字符串反转" },
+              { answers: ["clean == rev", "clean==rev"], display: "clean == rev", hint: "原串与反转串比较" },
+              { answers: ["len(s)"], display: "len(s)", hint: "原字符串长度" },
+              { answers: ["len(clean)"], display: "len(clean)", hint: "去空格后长度" },
             ],
-            full: `text = input("请输入一个字符串：")
-freq = {}
-
-for ch in text:
-    if ch != " ":
-        freq[ch] = freq.get(ch, 0) + 1
-
-max_ch = ""
-max_count = 0
-for ch, count in freq.items():
-    if count > max_count:
-        max_ch = ch
-        max_count = count
-
-print("出现次数最多的字符：", max_ch)
-print("出现次数：", max_count)`,
-            explain: "freq.get(ch, 0) 在字符第一次出现时返回默认值 0，再加 1 后存入字典；items() 返回键值对，可以同时用两个变量接收；遍历过程中记录出现次数最多的字符和次数。",
+            full: `s = input("请输入一个字符串：")
+clean = s.replace(" ", "")
+rev = clean[::-1]
+print("去空格后:", clean)
+print("反转后:", rev)
+if clean == rev:
+    print("是回文")
+else:
+    print("不是回文")
+print("原字符串长度:", len(s))
+print("去空格后长度:", len(clean))`,
+            explain: "replace(\" \", \"\") 删除所有空格并返回新字符串；[::-1] 反转字符串；回文判断就是比较正序和反转是否相同；len() 计算长度。",
           },
           {
-            q: "使用函数统计一个整数列表中偶数的个数。",
-            code: `def count_even(【1】):
-    count = 0
-    for x in numbers:
-        if 【2】:
-            count += 1
-    return 【3】
+            q: "使用 math 库编写函数计算直角三角形的斜边长度，并判断斜边是否为整数。",
+            code: `import math
 
-user_input = input("请输入一组整数（用空格分隔）：")
-number_list = [【4】 for num in user_input.split()]
-result = 【5】
-print("偶数个数:", result)`,
+def hypotenuse(a, b):
+    c = math.sqrt(【1】)
+    return c
+
+x = float(input("请输入直角边a："))
+y = float(input("请输入直角边b："))
+hz = 【2】(x, y)
+print("斜边长度：{:.2f}".format(【3】))
+if hz == int(hz):
+    print("斜边是整数")
+else:
+    print(【4】)
+print("输入的较大值：", 【5】)`,
             blanks: [
-              { answers: ["numbers"], display: "numbers", hint: "函数形参名" },
-              { answers: ["x % 2 == 0", "x%2==0"], display: "x % 2 == 0", hint: "偶数判断" },
-              { answers: ["count"], display: "count", hint: "返回统计结果" },
-              { answers: ["int(num)"], display: "int(num)", hint: "把单个字符串转成整数" },
-              { answers: ["count_even(number_list)"], display: "count_even(number_list)", hint: "调用函数" },
+              { answers: ["a ** 2 + b ** 2", "a**2+b**2", "a * a + b * b", "a*a+b*b"], display: "a ** 2 + b ** 2", hint: "勾股定理" },
+              { answers: ["hypotenuse"], display: "hypotenuse", hint: "调用函数" },
+              { answers: ["hz"], display: "hz", hint: "斜边变量" },
+              { answers: ["\"斜边不是整数\"", "'斜边不是整数'"], display: "\"斜边不是整数\"", hint: "否则输出文字" },
+              { answers: ["max(x, y)"], display: "max(x, y)", hint: "取两个数较大值" },
             ],
-            full: `def count_even(numbers):
-    count = 0
-    for x in numbers:
-        if x % 2 == 0:
-            count += 1
-    return count
+            full: `import math
 
-user_input = input("请输入一组整数（用空格分隔）：")
-number_list = [int(num) for num in user_input.split()]
-result = count_even(number_list)
-print("偶数个数:", result)`,
-            explain: "函数形参列表要与函数体中的变量名一致；x % 2 == 0 判断偶数；函数用 return 返回 count；列表推导式中把每个字符串元素用 int() 转换。",
+def hypotenuse(a, b):
+    c = math.sqrt(a ** 2 + b ** 2)
+    return c
+
+x = float(input("请输入直角边a："))
+y = float(input("请输入直角边b："))
+hz = hypotenuse(x, y)
+print("斜边长度：{:.2f}".format(hz))
+if hz == int(hz):
+    print("斜边是整数")
+else:
+    print("斜边不是整数")
+print("输入的较大值：", max(x, y))`,
+            explain: "勾股定理 c = √(a² + b²)，用 math.sqrt() 开平方；函数返回 c 后保存到 hz；hz == int(hz) 可判断浮点数是否为整数值；max(x, y) 取较大值。",
           },
         ],
       },
@@ -921,55 +915,55 @@ print("偶数个数:", result)`,
         type: "coding",
         items: [
           {
-            q: "用 tkinter 编写一个打印店装订计费系统（20 分）。",
+            q: "用 tkinter 编写一个宠物洗护套餐计费系统（20 分）。",
             req: [
-              "装订类型（单选）：胶装 12 元/本；圈装 8 元/本；精装 25 元/本。",
-              "附加服务（多选）：封面覆膜每本加收 3 元；加急制作每本加收 5 元。",
-              "输入框输入本数，点击“计算”按钮后，在标签中显示装订类型、本数和总费用。",
-              "计算公式：总费用 =（装订单价 + 选中的附加服务费）× 本数。",
+              "宠物类型（单选）：小型犬 60 元/次；中型犬 90 元/次；大型犬 130 元/次。",
+              "附加服务（多选）：剪指甲每次加收 10 元；造型修剪每次加收 40 元。",
+              "输入框输入宠物数量，点击“计算”按钮后，在标签中显示宠物类型、数量和总费用。",
+              "计算公式：总费用 =（基础套餐价 + 选中的附加服务费）× 数量。",
             ],
             score: 20,
-            hint: "使用 from tkinter import *，用 IntVar 绑定单选/复选按钮；回调函数中用 get() 取值，计算结果后用 configure 更新标签。",
+            hint: "用 IntVar 绑定单选/复选按钮；回调函数中 get() 读取选项和数量，计算后使用 configure 更新结果标签。",
             reference: `from tkinter import *
 
 def calculate():
-    bind_type = v.get()
-    if bind_type == 1:
-        price = 12
-        name = "胶装"
-    elif bind_type == 2:
-        price = 8
-        name = "圈装"
+    pet_type = v.get()
+    if pet_type == 1:
+        price = 60
+        name = "小型犬"
+    elif pet_type == 2:
+        price = 90
+        name = "中型犬"
     else:
-        price = 25
-        name = "精装"
+        price = 130
+        name = "大型犬"
 
     extra = 0
-    if film.get() == 1:
-        extra += 3
-    if urgent.get() == 1:
-        extra += 5
+    if nail.get() == 1:
+        extra += 10
+    if trim.get() == 1:
+        extra += 40
 
     num = int(en.get())
     total = (price + extra) * num
-    result = "装订类型: {}\\n本数: {}本\\n总费用: {}元".format(name, num, total)
+    result = "宠物类型: {}\\n数量: {}只\\n总费用: {}元".format(name, num, total)
     lb2.configure(text=result)
 
 root = Tk()
-root.title("打印店装订计费系统")
-root.geometry("360x430")
+root.title("宠物洗护计费系统")
+root.geometry("350x430")
 
 v = IntVar()
-Radiobutton(root, text="胶装（12元/本）", variable=v, value=1).pack()
-Radiobutton(root, text="圈装（8元/本）", variable=v, value=2).pack()
-Radiobutton(root, text="精装（25元/本）", variable=v, value=3).pack()
+Radiobutton(root, text="小型犬（60元/次）", variable=v, value=1).pack()
+Radiobutton(root, text="中型犬（90元/次）", variable=v, value=2).pack()
+Radiobutton(root, text="大型犬（130元/次）", variable=v, value=3).pack()
 
-film = IntVar()
-urgent = IntVar()
-Checkbutton(root, text="封面覆膜（+3元/本）", variable=film, onvalue=1, offvalue=0).pack()
-Checkbutton(root, text="加急制作（+5元/本）", variable=urgent, onvalue=1, offvalue=0).pack()
+nail = IntVar()
+trim = IntVar()
+Checkbutton(root, text="剪指甲（+10元/次）", variable=nail, onvalue=1, offvalue=0).pack()
+Checkbutton(root, text="造型修剪（+40元/次）", variable=trim, onvalue=1, offvalue=0).pack()
 
-Label(root, text="装订本数:").pack()
+Label(root, text="宠物数量:").pack()
 en = Entry(root)
 en.pack()
 
@@ -979,40 +973,37 @@ lb2 = Label(root, text="等待计算...")
 lb2.pack()
 
 root.mainloop()`,
-            explain: "评分点：窗口骨架 5 分、单选和复选控件 6 分、数量输入与转换 3 分、费用计算 4 分、按钮绑定和标签更新 2 分。注意使用 IntVar 变量名与 get()。",
+            explain: "评分点：窗口和布局 5 分、单选与复选控件 6 分、输入和类型转换 3 分、费用计算 4 分、标签更新与主循环 2 分。",
           },
           {
-            q: "读取 sports.txt，每行格式为“姓名:项目1,项目2,...”，输出参加项目数超过 3 项的人物信息，并统计所有项目去重后的总数（15 分）。",
+            q: "读取 medals.txt，按规则统计各班级运动会积分，打印积分达到 25 分的班级和积分，并输出班级总数（15 分）。",
             req: [
-              "sports.txt 每行格式：姓名:项目1,项目2,...，姓名与项目列表之间用英文冒号分隔，项目之间用英文逗号分隔。",
-              "输出参加项目数超过 3 项的人物姓名和项目数量。",
-              "统计并输出所有人参加过的不重复项目总数。",
-              "处理空行并关闭文件。",
+              "medals.txt 每行格式：班级,金牌数,银牌数,铜牌数，例如“能环2301,4,2,3”。",
+              "积分规则：金牌每枚 5 分，银牌每枚 3 分，铜牌每枚 1 分。",
+              "打印积分达到 25 分的班级及其总积分。",
+              "打印参与统计的班级总数，处理空行并关闭文件。",
             ],
             files: {
-              "sports.txt": "张三:篮球,跑步,游泳,羽毛球\n李四:篮球,乒乓球\n王五:跑步,游泳,跳绳,篮球\n",
+              "medals.txt": "能环2301,4,2,3\n能环2302,3,3,2\n计算机2301,2,1,4\n材料2301,5,0,1\n",
             },
             score: 15,
-            hint: "先按冒号拆出姓名和项目字符串，再按逗号拆分项目列表；用一个列表保存不重复项目，再用 len() 统计总数。",
-            reference: `f = open("sports.txt", "r", encoding="utf-8")
-all_events = []
+            hint: "每行用 split(\",\") 拆成四项，三个奖牌数都要转成 int，再按 5、3、1 的权重计算总分。",
+            reference: `f = open("medals.txt", "r", encoding="utf-8")
+count = 0
 
 for line in f:
     line = line.strip()
     if not line:
         continue
-    name, events = line.split(":")
-    event_list = events.split(",")
-    count = len(event_list)
-    for event in event_list:
-        if event not in all_events:
-            all_events.append(event)
-    if count > 3:
-        print("{}, 项目数量: {}".format(name, count))
+    cls, gold, silver, bronze = line.split(",")
+    score = int(gold) * 5 + int(silver) * 3 + int(bronze) * 1
+    count += 1
+    if score >= 25:
+        print("{}: {}分".format(cls, score))
 
 f.close()
-print("项目总数: {}".format(len(all_events)))`,
-            explain: "split(\":\") 和 split(\",\") 分别拆分姓名与项目；用 not in 判断并去重；条件 count > 3 表示超过 3 项，不包含正好 3 项；最后 len() 得到不重复项目数。",
+print("班级总数: {}".format(count))`,
+            explain: "split 后数量字段是字符串，需要 int() 转换；按金牌 5 分、银牌 3 分、铜牌 1 分加权求和；count 统计有效数据行数。",
           },
         ],
       },
@@ -1032,89 +1023,101 @@ print("项目总数: {}".format(len(all_events)))`,
         score: 2,
         items: [
           {
-            q: "计算思维的核心特征不包括以下哪一项？",
-            options: ["抽象", "自动化", "分解", "制造"],
-            answer: 3,
-            explain: "计算思维常包括分解、抽象、模式识别、算法设计等特征；“制造”不是计算思维的核心特征。",
-          },
-          {
-            q: "下列哪个标识符在 Python 中是合法的？",
-            options: ["2024_year", "if", "My_Name", "student-id"],
+            q: "下列问题中，最能体现计算思维中“算法设计”的是：",
+            options: [
+              "把选课流程拆成几个相互独立的小任务",
+              "从学生信息中忽略无关内容，只保留姓名和成绩",
+              "给出一套清晰、可重复执行的步骤来完成成绩排序",
+              "发现两类问题具有相似的解决规律",
+            ],
             answer: 2,
-            explain: "标识符不能以数字开头，不能是关键字，也不能包含减号；My_Name 由字母和下划线组成，合法。",
+            explain: "算法设计强调设计清晰、有序、可重复执行的步骤；A 偏向分解，B 偏向抽象，D 偏向模式识别。",
           },
           {
             q: "执行下面代码，输出结果是：",
-            code: `print([1, 2, 3] * 3)`,
-            options: [
-              "[3, 6, 9]",
-              "[1, 2, 3, 1, 2, 3, 1, 2, 3]",
-              "[[1, 2, 3], [1, 2, 3], [1, 2, 3]]",
-              "报错，列表不支持乘法",
-            ],
+            code: `print(int("12") + 3)`,
+            options: ["123", "15", "12.3", "报错"],
             answer: 1,
-            explain: "列表乘以整数 n 表示把列表元素重复 n 次拼接成一个新列表，因此结果是 [1, 2, 3, 1, 2, 3, 1, 2, 3]，不是每个元素乘 3。",
-          },
-          {
-            q: "下列关于字符串方法的描述，错误的是：",
-            options: [
-              "strip() 用于去除字符串两端的空白字符",
-              "upper() 会把字符串中的字母转成小写",
-              "replace() 可以替换字符串中的指定内容",
-              "字符串是不可变对象，不能直接修改其中某个下标的字符",
-            ],
-            answer: 1,
-            explain: "upper() 把字母转成大写，lower() 才是转成小写，所以 B 错误；字符串确实不可变，strip、replace 等都返回新字符串。",
-          },
-          {
-            q: "想要定义一个空集合，应该使用以下哪种方式？",
-            options: ["s = {}", "s = []", "s = set()", "s = (,)"],
-            answer: 2,
-            explain: "{} 创建空字典，[] 创建空列表，set() 创建空集合；(,) 不是合法的 Python 表达式。",
-          },
-          {
-            q: "在文件操作中，若想打开文件进行写入，且如果文件不存在则创建、存在则覆盖原内容，应使用哪个模式？",
-            options: ["r", "w", "a", "x"],
-            answer: 1,
-            explain: "w 模式用于写入：文件不存在会创建，文件存在会清空原内容再写入；a 是在末尾追加，不会覆盖原内容。",
+            explain: "int(\"12\") 把字符串转成整数 12，再与 3 相加得到 15。",
           },
           {
             q: "执行下面代码，输出结果是：",
-            code: `def func(a, b=10):
-    return a + b
+            code: `nums = [1, 2, 3, 4]
+result = [x * 2 for x in nums if x % 2 == 0]
+print(result)`,
+            options: ["[2, 4, 6, 8]", "[4, 8]", "[2, 4]", "[8]"],
+            answer: 1,
+            explain: "列表推导式先筛选偶数 2、4，再把它们乘以 2，得到 [4, 8]。",
+          },
+          {
+            q: "执行下面代码，输出结果是：",
+            code: `a = {1, 2, 3}
+b = {2, 3, 4}
+print(a & b)`,
+            options: ["{1, 4}", "{2, 3}", "{1, 2, 3, 4}", "{1}"],
+            answer: 1,
+            explain: "& 是集合交集运算，返回同时存在于 a 和 b 中的元素，即 {2, 3}。",
+          },
+          {
+            q: "执行下面代码，输出结果是：",
+            code: `d = {"a": 1, "b": 2}
+for k in d:
+    print(k, end="")`,
+            options: ["a 1 b 2", "ab", "1 2", "报错"],
+            answer: 1,
+            explain: "直接遍历字典时，遍历到的是字典的键；end=\"\" 表示输出后不换行，因此依次输出 ab。",
+          },
+          {
+            q: "执行下面代码，输出结果是：",
+            code: `for i in range(5):
+    if i == 2:
+        continue
+    if i == 4:
+        break
+    print(i, end=" ")`,
+            options: ["0 1 2 3", "0 1 3", "0 1", "0 1 3 4"],
+            answer: 1,
+            explain: "i 为 2 时执行 continue 跳过本次输出；i 为 4 时执行 break 直接结束循环，因此输出 0 1 3。",
+          },
+          {
+            q: "执行下面代码，输出结果是：",
+            code: `def fact(n):
+    if n == 1:
+        return 1
+    return n * fact(n - 1)
 
-print(func(5))`,
-            options: ["5", "10", "15", "报错"],
+print(fact(4))`,
+            options: ["4", "10", "24", "120"],
             answer: 2,
-            explain: "调用 func(5) 时只给 a 传了 5，b 使用默认值 10，因此返回 5 + 10 = 15。",
+            explain: "fact(4) = 4 × fact(3) = 4 × 3 × fact(2) = 4 × 3 × 2 × fact(1) = 24。",
           },
           {
-            q: "在 Python 数据分析中，常用于生成词云图的库是：",
-            options: ["pandas", "jieba", "wordcloud", "requests"],
-            answer: 2,
-            explain: "wordcloud 用于生成词云图；jieba 常用于中文分词，pandas 用于表格数据处理，requests 用于网络请求。",
+            q: "使用 readlines() 读取文件后，返回的数据类型是：",
+            options: ["字符串", "列表", "字典", "整数"],
+            answer: 1,
+            explain: "readlines() 把文件的每一行作为一个元素存入列表返回；read() 返回字符串，readline() 返回一行字符串。",
           },
           {
-            q: "关于“过拟合”（Overfitting）现象，以下描述正确的是：",
+            q: "下列任务中，属于监督学习的是：",
             options: [
-              "模型在训练集上表现很差，测试集上也很差",
-              "模型在训练集上表现很好，但在测试集或新数据上表现很差",
-              "模型能很好地泛化到未知数据",
-              "通常是因为训练数据太少或模型太简单导致的",
+              "把无标签客户按消费相似度自动分组",
+              "根据带标签的历史邮件判断新邮件是否为垃圾邮件",
+              "让智能体在环境中反复试错以获得奖励",
+              "对无标签图像进行降维展示",
             ],
             answer: 1,
-            explain: "过拟合是模型过度记住训练数据的细节和噪声，导致训练集表现很好但泛化能力差；通常与模型过于复杂或训练数据不足、缺乏多样性有关。",
+            explain: "历史邮件带有明确标签，模型学习输入与标签的对应关系来判断新邮件，属于监督学习；聚类和降维通常属于无监督学习。",
           },
           {
-            q: "大型语言模型中，“Token”指的是：",
+            q: "关于提示工程中的角色设定，下列说法正确的是：",
             options: [
-              "模型的 API 密钥",
-              "文本处理的基本单位，可以是字、词或子词",
-              "模型的训练时间单位",
-              "神经网络的层数",
+              "角色设定能让回答风格和关注点更贴近任务需要",
+              "角色设定会永久改变模型参数",
+              "角色设定只对绘图模型有效",
+              "角色设定可以保证模型输出绝对无误",
             ],
-            answer: 1,
-            explain: "Token 是模型处理文本时的基本单位，不完全等同于“单词”，可以对应字、词、词根或标点等。",
+            answer: 0,
+            explain: "角色设定属于提示词技巧，用来引导模型以适合的身份和风格回答；它不会改变模型参数，也不能保证完全正确。",
           },
         ],
       },
@@ -1125,129 +1128,129 @@ print(func(5))`,
         score: 3,
         items: [
           {
-            q: "随机生成 10 个 [1, 20] 之间的整数存入列表，输出列表、其中所有偶数之和以及整个列表的平均值（保留两位小数）。",
+            q: "模拟掷骰子 30 次，统计 1~6 点各出现多少次，并输出出现次数最多的点数及其次数。",
             code: `import random
 
-nums = []
-for i in range(10):
-    【1】(random.randint(1, 20))
+counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}
+for i in range(30):
+    point = random.randint(【1】)
+    counts[point] = 【2】
 
-even_sum = 【2】
-for n in nums:
+print("各点数次数:", counts)
+most_point = 1
+for p in counts:
     if 【3】:
-        even_sum += n
+        most_point = p
 
-avg = 【4】
-print("列表:", nums)
-print("偶数之和: {}, 平均值: {:.2f}".format(even_sum, 【5】))`,
+print("出现最多的点数:", 【4】)
+print("它的次数:", 【5】)`,
             blanks: [
-              { answers: ["nums.append"], display: "nums.append", hint: "向列表添加随机数" },
-              { answers: ["0"], display: "0", hint: "累加初值" },
-              { answers: ["n % 2 == 0", "n%2==0"], display: "n % 2 == 0", hint: "偶数判断" },
+              { answers: ["1, 6", "1,6"], display: "1, 6", hint: "骰子点数范围" },
+              { answers: ["counts[point] + 1", "counts[point]+1"], display: "counts[point] + 1", hint: "对应点数次数加 1" },
               {
-                answers: ["sum(nums) / len(nums)", "sum(nums)/len(nums)", "sum(nums) / 10", "sum(nums)/10"],
-                display: "sum(nums) / len(nums)",
-                hint: "总和除以个数",
+                answers: ["counts[p] > counts[most_point]", "counts[p]>counts[most_point]"],
+                display: "counts[p] > counts[most_point]",
+                hint: "找到次数更多的点数",
               },
-              { answers: ["avg"], display: "avg", hint: "平均值变量" },
+              { answers: ["most_point"], display: "most_point", hint: "出现最多的点数字变量" },
+              { answers: ["counts[most_point]"], display: "counts[most_point]", hint: "根据点数取次数" },
             ],
             full: `import random
 
-nums = []
-for i in range(10):
-    nums.append(random.randint(1, 20))
+counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}
+for i in range(30):
+    point = random.randint(1, 6)
+    counts[point] = counts[point] + 1
 
-even_sum = 0
-for n in nums:
-    if n % 2 == 0:
-        even_sum += n
+print("各点数次数:", counts)
+most_point = 1
+for p in counts:
+    if counts[p] > counts[most_point]:
+        most_point = p
 
-avg = sum(nums) / len(nums)
-print("列表:", nums)
-print("偶数之和: {}, 平均值: {:.2f}".format(even_sum, avg))`,
-            explain: "append() 向列表末尾添加元素；偶数条件为 n % 2 == 0；avg 计算整个列表的平均值，用 sum(nums) / len(nums) 最稳妥，不必把 10 写死。",
+print("出现最多的点数:", most_point)
+print("它的次数:", counts[most_point])`,
+            explain: "randint(1, 6) 模拟一次掷骰子；用字典记录 1 到 6 点次数，对应键的值加 1；遍历字典键时比较 counts[p] 与当前最大次数；最后按点数取次数。",
           },
           {
-            q: "从键盘输入一个字符串，统计其中数字字符和大写字母的个数。",
-            code: `text = 【1】("请输入一句内容：")
-digit_count = 0
-upper_count = 0
+            q: "输入一串用英文逗号分隔的姓名，去除重复姓名并按原顺序保存，再找出最长姓名。",
+            code: `names = input("请输入姓名（用逗号分隔）：").split(",")
+unique_names = []
 
-for char in 【2】:
-    if char.isdigit():
-        digit_count += 1
-    【3】 char >= "A" 【4】 char <= "Z":
-        upper_count += 1
+for name in names:
+    name = name.strip()
+    if name not in 【1】:
+        unique_names.【2】(name)
 
-print("数字个数:", 【5】)
-print("大写字母个数:", upper_count)`,
+print("去重后的姓名:", unique_names)
+longest = unique_names[0]
+for name in unique_names:
+    if 【3】:
+        longest = name
+
+print("人数:", 【4】)
+print("最长姓名:", 【5】)`,
             blanks: [
-              { answers: ["input"], display: "input", hint: "键盘输入" },
-              { answers: ["text"], display: "text", hint: "遍历字符串" },
-              { answers: ["elif"], display: "elif", hint: "多分支判断" },
-              { answers: ["and"], display: "and", hint: "同时满足两个条件" },
-              { answers: ["digit_count"], display: "digit_count", hint: "数字字符计数变量" },
+              { answers: ["unique_names"], display: "unique_names", hint: "判断是否已存在" },
+              { answers: ["append"], display: "append", hint: "添加到列表末尾" },
+              { answers: ["len(name) > len(longest)", "len(name)>len(longest)"], display: "len(name) > len(longest)", hint: "比较姓名长度" },
+              { answers: ["len(unique_names)"], display: "len(unique_names)", hint: "去重后人数" },
+              { answers: ["longest"], display: "longest", hint: "最长姓名变量" },
             ],
-            full: `text = input("请输入一句内容：")
-digit_count = 0
-upper_count = 0
+            full: `names = input("请输入姓名（用逗号分隔）：").split(",")
+unique_names = []
 
-for char in text:
-    if char.isdigit():
-        digit_count += 1
-    elif char >= "A" and char <= "Z":
-        upper_count += 1
+for name in names:
+    name = name.strip()
+    if name not in unique_names:
+        unique_names.append(name)
 
-print("数字个数:", digit_count)
-print("大写字母个数:", upper_count)`,
-            explain: "isdigit() 判断数字字符；大写字母判断要同时满足大于等于 A 和小于等于 Z，用 and 连接；前面的 if 已处理数字，所以这里用 elif 连接即可。",
+print("去重后的姓名:", unique_names)
+longest = unique_names[0]
+for name in unique_names:
+    if len(name) > len(longest):
+        longest = name
+
+print("人数:", len(unique_names))
+print("最长姓名:", longest)`,
+            explain: "split(\",\") 按逗号拆分姓名；strip() 去掉姓名两侧空格；用 not in 判断是否重复；append() 加入新列表；len() 比较姓名长度。",
           },
           {
-            q: "使用函数计算斐波那契数列的第 n 项。规则：F(1)=1，F(2)=1，F(n)=F(n-1)+F(n-2)。",
-            code: `def fib(n):
-    if n == 1 or n == 2:
-        【1】
-    a, b = 1, 1
-    for i in range(3, n + 1):
-        a, b = 【2】
-    return b
+            q: "定义函数统计目标字母在文本中出现的次数，不区分大小写。",
+            code: `def count_char(text, target):
+    text = text.lower()
+    target = target.lower()
+    count = 0
+    for ch in 【1】:
+        if 【2】:
+            count += 1
+    return 【3】
 
-def main():
-    num = 【3】(input("请输入项数 n: "))
-    if num <= 0:
-        print("请输入正整数")
-    else:
-        result = 【4】
-        print("第 {} 项斐波那契数是: {}".format(num, result))
-
-if __name__ == "__main__":
-    【5】`,
+sentence = input("请输入一句话：")
+target = input("请输入要统计的字母：")
+result = 【4】
+print("出现次数:", 【5】)`,
             blanks: [
-              { answers: ["return 1"], display: "return 1", hint: "前两项返回 1" },
-              { answers: ["b, a + b", "b,a+b"], display: "b, a + b", hint: "同时更新两个变量" },
-              { answers: ["int", "eval"], display: "int", hint: "把输入转换为整数" },
-              { answers: ["fib(num)"], display: "fib(num)", hint: "调用斐波那契函数" },
-              { answers: ["main()"], display: "main()", hint: "调用主函数" },
+              { answers: ["text"], display: "text", hint: "遍历文本" },
+              { answers: ["ch == target", "ch==target"], display: "ch == target", hint: "字符匹配" },
+              { answers: ["count"], display: "count", hint: "返回计数结果" },
+              { answers: ["count_char(sentence, target)", "count_char(sentence,target)"], display: "count_char(sentence, target)", hint: "调用函数" },
+              { answers: ["result"], display: "result", hint: "函数返回值" },
             ],
-            full: `def fib(n):
-    if n == 1 or n == 2:
-        return 1
-    a, b = 1, 1
-    for i in range(3, n + 1):
-        a, b = b, a + b
-    return b
+            full: `def count_char(text, target):
+    text = text.lower()
+    target = target.lower()
+    count = 0
+    for ch in text:
+        if ch == target:
+            count += 1
+    return count
 
-def main():
-    num = int(input("请输入项数 n: "))
-    if num <= 0:
-        print("请输入正整数")
-    else:
-        result = fib(num)
-        print("第 {} 项斐波那契数是: {}".format(num, result))
-
-if __name__ == "__main__":
-    main()`,
-            explain: "a, b = b, a + b 会先计算右边的值再同时赋值，这是斐波那契迭代的常见写法；int() 把输入字符串转为整数；if __name__ == \"__main__\" 表示程序作为主程序运行时执行 main()。",
+sentence = input("请输入一句话：")
+target = input("请输入要统计的字母：")
+result = count_char(sentence, target)
+print("出现次数:", result)`,
+            explain: "lower() 把文本和目标都转小写，实现不区分大小写比较；循环逐个字符判断是否等于目标字符；count 统计次数并由 return 返回。",
           },
         ],
       },
@@ -1257,55 +1260,55 @@ if __name__ == "__main__":
         type: "coding",
         items: [
           {
-            q: "用 tkinter 编写一个快递寄件计费系统（20 分）。",
+            q: "用 tkinter 编写一个体育馆场地预约计费系统（20 分）。",
             req: [
-              "快递类型（单选）：普通件 8 元/件；加急件 15 元/件；冷链件 25 元/件。",
-              "附加服务（多选）：保价服务每件加收 5 元；送货上门每件加收 3 元。",
-              "输入框输入寄件数量，点击“计算”按钮后，在标签中显示快递类型、数量和总费用。",
-              "计算公式：总费用 =（快递单价 + 选中的附加服务费）× 数量。",
+              "场地类型（单选）：羽毛球场 30 元/小时；篮球场 60 元/小时；网球场 80 元/小时。",
+              "附加服务（多选）：器材租用每小时加收 10 元；灯光服务每小时加收 15 元。",
+              "输入框输入预约小时数，点击“计算”按钮后，在标签中显示场地类型、小时数和总费用。",
+              "计算公式：总费用 =（场地单价 + 选中的服务费）× 小时数。",
             ],
             score: 20,
-            hint: "步骤：建窗口 → 创建 IntVar 绑定单选/复选按钮 → Entry 输入数量 → 回调函数计算并 configure 更新结果标签 → Button 绑定 command → mainloop。",
+            hint: "创建窗口后，用 IntVar 管理单选和复选选项；回调函数中读取选项与小时数，算出总费用后用 configure 更新标签。",
             reference: `from tkinter import *
 
 def calculate():
-    express_type = v.get()
-    if express_type == 1:
-        price = 8
-        name = "普通件"
-    elif express_type == 2:
-        price = 15
-        name = "加急件"
+    court_type = v.get()
+    if court_type == 1:
+        price = 30
+        name = "羽毛球场"
+    elif court_type == 2:
+        price = 60
+        name = "篮球场"
     else:
-        price = 25
-        name = "冷链件"
+        price = 80
+        name = "网球场"
 
     extra = 0
-    if insurance.get() == 1:
-        extra += 5
-    if home.get() == 1:
-        extra += 3
+    if equipment.get() == 1:
+        extra += 10
+    if light.get() == 1:
+        extra += 15
 
-    num = int(en.get())
-    total = (price + extra) * num
-    result = "快递类型: {}\\n数量: {}件\\n总费用: {}元".format(name, num, total)
+    hours = int(en.get())
+    total = (price + extra) * hours
+    result = "场地类型: {}\\n预约时长: {}小时\\n总费用: {}元".format(name, hours, total)
     lb2.configure(text=result)
 
 root = Tk()
-root.title("快递寄件计费系统")
+root.title("体育馆场地预约计费系统")
 root.geometry("350x430")
 
 v = IntVar()
-Radiobutton(root, text="普通件（8元/件）", variable=v, value=1).pack()
-Radiobutton(root, text="加急件（15元/件）", variable=v, value=2).pack()
-Radiobutton(root, text="冷链件（25元/件）", variable=v, value=3).pack()
+Radiobutton(root, text="羽毛球场（30元/小时）", variable=v, value=1).pack()
+Radiobutton(root, text="篮球场（60元/小时）", variable=v, value=2).pack()
+Radiobutton(root, text="网球场（80元/小时）", variable=v, value=3).pack()
 
-insurance = IntVar()
-home = IntVar()
-Checkbutton(root, text="保价服务（+5元/件）", variable=insurance, onvalue=1, offvalue=0).pack()
-Checkbutton(root, text="送货上门（+3元/件）", variable=home, onvalue=1, offvalue=0).pack()
+equipment = IntVar()
+light = IntVar()
+Checkbutton(root, text="器材租用（+10元/小时）", variable=equipment, onvalue=1, offvalue=0).pack()
+Checkbutton(root, text="灯光服务（+15元/小时）", variable=light, onvalue=1, offvalue=0).pack()
 
-Label(root, text="寄件数量:").pack()
+Label(root, text="预约小时数:").pack()
 en = Entry(root)
 en.pack()
 
@@ -1315,38 +1318,40 @@ lb2 = Label(root, text="等待计算...")
 lb2.pack()
 
 root.mainloop()`,
-            explain: "评分点：窗口与控件布局 5 分、单选和复选控件 6 分、输入与类型转换 3 分、计价计算 4 分、结果显示与主循环 2 分。",
+            explain: "评分点：窗口与布局 5 分、单选和复选控件 6 分、输入与类型转换 3 分、计价逻辑 4 分、标签更新和 mainloop 2 分。",
           },
           {
-            q: "读取 scores_raw.txt，计算每位学生的总评成绩，并把结果写入 final_report.txt，同时输出处理人数（15 分）。",
+            q: "读取 shopping.txt，计算每位顾客的应付金额，把结果写入 receipt.txt，并统计享受九折优惠的人数（15 分）。",
             req: [
-              "scores_raw.txt 每行格式：姓名,平时成绩,期末成绩，例如“张三,80,90”。",
-              "总评成绩 = 平时成绩 × 0.4 + 期末成绩 × 0.6。",
-              "将“姓名:总评”逐行写入 final_report.txt，总评保留一位小数。",
-              "在屏幕输出“处理完成，共处理了 X 名学生数据”，并关闭文件。",
+              "shopping.txt 每行格式：顾客姓名,购买数量,商品单价，例如“张明,4,45”。",
+              "原价 = 购买数量 × 商品单价；若原价达到 200 元，则按九折计算，否则按原价。",
+              "把“姓名:应付金额”逐行写入 receipt.txt，金额保留两位小数。",
+              "在屏幕输出享受优惠的人数，并关闭文件。",
             ],
             files: {
-              "scores_raw.txt": "张三,80,90\n李四,70,65\n王五,92,88\n",
+              "shopping.txt": "张明,4,45\n李华,3,80\n王芳,5,50\n赵强,2,60\n",
             },
             score: 15,
-            hint: "读文件用 encoding=\"utf-8\"；写文件用 \"w\"；split(\",\") 后把成绩转 int 或 float；write 中要自己加换行符。",
-            reference: `fin = open("scores_raw.txt", "r", encoding="utf-8")
-fout = open("final_report.txt", "w", encoding="utf-8")
-count = 0
+            hint: "读文件用 encoding=\"utf-8\"；写文件用 \"w\"；split(\",\") 拆分后用 int() 和 float() 转换；write 中要自己加换行符。",
+            reference: `fin = open("shopping.txt", "r", encoding="utf-8")
+fout = open("receipt.txt", "w", encoding="utf-8")
+discount_count = 0
 
 for line in fin:
     line = line.strip()
     if not line:
         continue
-    name, usual, final = line.split(",")
-    total = int(usual) * 0.4 + int(final) * 0.6
-    fout.write("{}:{:.1f}\\n".format(name, total))
-    count += 1
+    name, qty, price = line.split(",")
+    total = int(qty) * float(price)
+    if total >= 200:
+        total = total * 0.9
+        discount_count += 1
+    fout.write("{}:{:.2f}\\n".format(name, total))
 
 fin.close()
 fout.close()
-print("处理完成，共处理了 {} 名学生数据".format(count))`,
-            explain: "文件读出的内容都是字符串，计算前要转换类型；{:.1f} 保留一位小数；写文件时用 \\n 换行；处理完要关闭两个文件对象。",
+print("享受优惠的人数:", discount_count)`,
+            explain: "原价满 200 元时乘 0.9，并把优惠人数加 1；每条记录都需要写入小票文件；write 后自己拼接换行符；最后关闭读写文件。",
           },
         ],
       },

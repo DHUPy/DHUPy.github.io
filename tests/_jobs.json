@@ -939,12 +939,22 @@
     "optional": true
   },
   {
+    "kind": "compile",
+    "name": "types[5] 元组与序列通用操作 练习1",
+    "code": "t = (2, 4, 6)\nt2 = t + (8,)\nprint(t2, t2[-1])"
+  },
+  {
     "kind": "run",
     "name": "types[5] 元组与序列通用操作 练习3",
     "code": "t = (3, 1, 4, 1, 5)\nprint(len(t), t.count(1), t.index(4))\nprint(max(t), min(t), sum(t))\nprint(t[1:4])",
     "stdin": "",
     "expected": "5 2 2\n5 1 14\n(1, 4, 1)",
     "files": {}
+  },
+  {
+    "kind": "compile",
+    "name": "types[5] 元组与序列通用操作 练习5",
+    "code": "t = (1, 2, 3, 4)\nprint(t[1:], len(t))"
   },
   {
     "kind": "compile",
@@ -1008,6 +1018,11 @@
     "code": "A = {1, 2, 3}\nB = {2, 3, 4}\nA - B\nA ^ B"
   },
   {
+    "kind": "compile",
+    "name": "types[6] 集合：去重与关系运算 练习2",
+    "code": "s = {3, 1, 3, 2, 2}\ns.add(1)\nprint(len(s), sorted(s))"
+  },
+  {
     "kind": "run",
     "name": "types[6] 集合：去重与关系运算 练习3",
     "code": "a = {1, 2, 3, 4}\nb = {3, 4, 5}\nprint(len(a & b), len(a | b), len(a - b))\nprint(a.isdisjoint({7, 8}))",
@@ -1022,6 +1037,11 @@
     "stdin": "",
     "files": {},
     "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[6] 集合：去重与关系运算 练习5",
+    "code": "a = {1, 2, 3}\nb = {2, 3, 4}\nprint(a.issubset(b), a.isdisjoint({5, 6}))"
   },
   {
     "kind": "compile",
@@ -1233,6 +1253,11 @@
     "expected": null,
     "files": {},
     "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[1] 关系运算与逻辑运算 练习1",
+    "code": "a = True\nb = False\nprint(not (a and b), (not a) or (not b))"
   },
   {
     "kind": "compile",
@@ -1724,6 +1749,11 @@
     "optional": true
   },
   {
+    "kind": "compile",
+    "name": "functions[0] 函数：给逻辑一个名字 练习2",
+    "code": "def double(x):\n    return x * 2\n\nprint(double(3) + double(4))"
+  },
+  {
     "kind": "run",
     "name": "functions[0] 函数：给逻辑一个名字 练习3",
     "code": "def show(x):\n    print(\"执行\", x)\n\nprint(\"开始\")\nshow(1)\nshow(2)\nprint(\"结束\")",
@@ -1808,6 +1838,11 @@
     "expected": null,
     "files": {},
     "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[1] 参数：形参与实参 练习1",
+    "code": "def book(title, days=7, floor=\"3楼\"):\n    print(title, days, floor)\n\nbook(\"Python入门\", floor=\"5楼\")"
   },
   {
     "kind": "compile",
@@ -2023,9 +2058,9 @@
   {
     "kind": "run",
     "name": "functions[3] 递归：函数调用自己 练习5",
-    "code": "def f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)\n\nprint(f(4))",
+    "code": "def power(base, n):\n    if n == 0:\n        return 1\n    return base * power(base, n - 1)\n\nprint(power(2, 3))",
     "stdin": "",
-    "expected": "24",
+    "expected": "8",
     "files": {}
   },
   {
@@ -2158,6 +2193,11 @@
     "expected": null,
     "files": {},
     "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[1] open()：路径、模式与编码 练习1",
+    "code": "with open(\"log.txt\", \"r\", encoding=\"utf-8\") as f:\n    data = f.read()\nprint(len(data))"
   },
   {
     "kind": "compile",
@@ -2327,12 +2367,12 @@
   {
     "kind": "compile",
     "name": "files[3] 清洗、拆分与逐行处理 代码块2",
-    "code": "row1 = \"90 85 77\"\nscores = [int(x) for x in row1.split()]\nprint(scores, sum(scores))\n\nrow2 = \"苹果,500,8.5\"\nname, num, price = row2.split(\",\")\nprint(name, int(num) * float(price))"
+    "code": "row1 = \"90 85 77\"\nscores = [int(x) for x in row1.split()]\nprint(scores, sum(scores))\n\nrow2 = \"笔记本,120,6.5\"\nname, num, price = row2.split(\",\")\nprint(name, int(num) * float(price))"
   },
   {
     "kind": "run",
     "name": "files[3] 清洗、拆分与逐行处理 代码块2（试跑）",
-    "code": "row1 = \"90 85 77\"\nscores = [int(x) for x in row1.split()]\nprint(scores, sum(scores))\n\nrow2 = \"苹果,500,8.5\"\nname, num, price = row2.split(\",\")\nprint(name, int(num) * float(price))",
+    "code": "row1 = \"90 85 77\"\nscores = [int(x) for x in row1.split()]\nprint(scores, sum(scores))\n\nrow2 = \"笔记本,120,6.5\"\nname, num, price = row2.split(\",\")\nprint(name, int(num) * float(price))",
     "stdin": "",
     "expected": null,
     "files": {},
@@ -2341,28 +2381,28 @@
   {
     "kind": "compile",
     "name": "files[3] 清洗、拆分与逐行处理 代码块3",
-    "code": "with open(\"fruit_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nfor line in lines[1:]:           # 跳过表头\n    line = line.strip()\n    if not line:\n        continue\n    name, num, price = line.split(\",\")\n    total += int(num) * float(price)\n\nprint(\"总销售额：{:.1f}\".format(total))"
+    "code": "with open(\"campus_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nfor line in lines[1:]:           # 跳过表头\n    line = line.strip()\n    if not line:\n        continue\n    name, num, price = line.split(\",\")\n    total += int(num) * float(price)\n\nprint(\"总销售额：{:.1f}\".format(total))"
   },
   {
     "kind": "run",
     "name": "files[3] 清洗、拆分与逐行处理 代码块3（试跑）",
-    "code": "with open(\"fruit_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nfor line in lines[1:]:           # 跳过表头\n    line = line.strip()\n    if not line:\n        continue\n    name, num, price = line.split(\",\")\n    total += int(num) * float(price)\n\nprint(\"总销售额：{:.1f}\".format(total))",
+    "code": "with open(\"campus_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nfor line in lines[1:]:           # 跳过表头\n    line = line.strip()\n    if not line:\n        continue\n    name, num, price = line.split(\",\")\n    total += int(num) * float(price)\n\nprint(\"总销售额：{:.1f}\".format(total))",
     "stdin": "",
     "expected": null,
     "files": {
-      "fruit_sales.txt": "水果名称,销售数量,单价\n苹果,500,8.5\n芒果,300,10\n香蕉,1000,4\n火龙果,200,7\n草莓,800,20\n"
+      "campus_sales.txt": "学习用品,销售数量,单价\n笔记本,120,6.5\n中性笔,400,2.5\n文件夹,80,9\n订书机,50,18\n台灯,30,45\n"
     },
     "optional": true
   },
   {
     "kind": "compile",
     "name": "files[3] 清洗、拆分与逐行处理 代码块4",
-    "code": "line = \"苹果，500，8.5元\"\nclean = line.replace(\"，\", \",\").replace(\"元\", \"\")\nname, num, price = clean.split(\",\")\nprint(name, float(num) * float(price))"
+    "code": "line = \"笔记本，120，6.5元\"\nclean = line.replace(\"，\", \",\").replace(\"元\", \"\")\nname, num, price = clean.split(\",\")\nprint(name, float(num) * float(price))"
   },
   {
     "kind": "run",
     "name": "files[3] 清洗、拆分与逐行处理 代码块4（试跑）",
-    "code": "line = \"苹果，500，8.5元\"\nclean = line.replace(\"，\", \",\").replace(\"元\", \"\")\nname, num, price = clean.split(\",\")\nprint(name, float(num) * float(price))",
+    "code": "line = \"笔记本，120，6.5元\"\nclean = line.replace(\"，\", \",\").replace(\"元\", \"\")\nname, num, price = clean.split(\",\")\nprint(name, float(num) * float(price))",
     "stdin": "",
     "expected": null,
     "files": {},
@@ -2424,20 +2464,20 @@
   {
     "kind": "run",
     "name": "files[3] 清洗、拆分与逐行处理 练习3",
-    "code": "with open(\"fruit_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\nprint(len(lines))\nprint(lines[1].strip().split(\",\")[0])",
+    "code": "with open(\"campus_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\nprint(len(lines))\nprint(lines[1].strip().split(\",\")[0])",
     "stdin": "",
-    "expected": "6\n苹果",
+    "expected": "6\n笔记本",
     "files": {
-      "fruit_sales.txt": "水果名称,销售数量,单价\n苹果,500,8.5\n芒果,300,10\n香蕉,1000,4\n火龙果,200,7\n草莓,800,20\n"
+      "campus_sales.txt": "学习用品,销售数量,单价\n笔记本,120,6.5\n中性笔,400,2.5\n文件夹,80,9\n订书机,50,18\n台灯,30,45\n"
     }
   },
   {
     "kind": "run",
     "name": "files[3] 清洗、拆分与逐行处理 练习4（参考实现）",
-    "code": "with open(\"fruit_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nfor line in lines[1:]:\n    line = line.strip()\n    if not line:\n        continue\n    name, num, price = line.split(\",\")\n    amount = int(num) * float(price)\n    total += amount\n    if amount > 300:\n        print(\"{}：{:.1f} 元\".format(name, amount))\n\nprint(\"总销售额：{:.1f} 元\".format(total))",
+    "code": "with open(\"campus_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nfor line in lines[1:]:\n    line = line.strip()\n    if not line:\n        continue\n    name, num, price = line.split(\",\")\n    amount = int(num) * float(price)\n    total += amount\n    if amount > 800:\n        print(\"{}：{:.1f} 元\".format(name, amount))\n\nprint(\"总销售额：{:.1f} 元\".format(total))",
     "stdin": "",
     "files": {
-      "fruit_sales.txt": "水果名称,销售数量,单价\n苹果,500,8.5\n芒果,300,10\n香蕉,1000,4\n火龙果,200,7\n草莓,800,20\n"
+      "campus_sales.txt": "学习用品,销售数量,单价\n笔记本,120,6.5\n中性笔,400,2.5\n文件夹,80,9\n订书机,50,18\n台灯,30,45\n"
     },
     "optional": true
   },
@@ -2818,7 +2858,7 @@
   {
     "kind": "run",
     "name": "gui[4] 单选、复选与综合项目 练习4（参考实现）",
-    "code": "from tkinter import *\nroot = Tk()\nroot.title(\"点餐计算器\")\nroot.geometry(\"320x380\")\n\nLabel(root, text=\"选择主食：\").pack(pady=5)\n\nmain_var = IntVar()\nmain_var.set(3)\nRadiobutton(root, text=\"米饭 3 元\", variable=main_var, value=3).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"面条 6 元\", variable=main_var, value=6).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"饺子 12 元\", variable=main_var, value=12).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"加料：\").pack(pady=5)\n\negg_var = IntVar()\nbeef_var = IntVar()\nCheckbutton(root, text=\"鸡蛋 +2 元\", variable=egg_var, onvalue=2, offvalue=0).pack(anchor=\"w\", padx=40)\nCheckbutton(root, text=\"牛肉 +8 元\", variable=beef_var, onvalue=8, offvalue=0).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"份数：\").pack(pady=5)\nnum = Entry(root, width=10)\nnum.pack()\nnum.insert(0, \"1\")\n\nresult = Label(root, text=\"\", fg=\"blue\")\nresult.pack(pady=10)\n\ndef calc():\n    try:\n        n = int(num.get())\n    except ValueError:\n        result.configure(text=\"请输入整数份数\")\n        return\n    if n <= 0:\n        result.configure(text=\"份数必须大于 0\")\n        return\n\n    unit = main_var.get() + egg_var.get() + beef_var.get()\n    result.configure(text=\"单价 {} 元\\n共 {} 份\\n合计 {} 元\".format(unit, n, unit * n))\n\nButton(root, text=\"结算\", command=calc).pack()\n\nroot.mainloop()",
+    "code": "from tkinter import *\nroot = Tk()\nroot.title(\"打印计费器\")\nroot.geometry(\"340x400\")\n\nLabel(root, text=\"选择打印类型：\").pack(pady=5)\n\nmain_var = IntVar()\nmain_var.set(1)\nRadiobutton(root, text=\"黑白打印 1 元\", variable=main_var, value=1).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"彩色打印 3 元\", variable=main_var, value=3).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"照片打印 8 元\", variable=main_var, value=8).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"附加服务：\").pack(pady=5)\n\nbind_var = IntVar()\nseal_var = IntVar()\nCheckbutton(root, text=\"装订 +2 元\", variable=bind_var, onvalue=2, offvalue=0).pack(anchor=\"w\", padx=40)\nCheckbutton(root, text=\"塑封 +5 元\", variable=seal_var, onvalue=5, offvalue=0).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"份数：\").pack(pady=5)\nnum = Entry(root, width=10)\nnum.pack()\nnum.insert(0, \"1\")\n\nresult = Label(root, text=\"\", fg=\"navy\")\nresult.pack(pady=10)\n\ndef calc():\n    try:\n        n = int(num.get())\n    except ValueError:\n        result.configure(text=\"请输入整数份数\")\n        return\n    if n <= 0:\n        result.configure(text=\"份数必须大于 0\")\n        return\n\n    unit = main_var.get() + bind_var.get() + seal_var.get()\n    result.configure(text=\"单价 {} 元\\n共 {} 份\\n合计 {} 元\".format(unit, n, unit * n))\n\nButton(root, text=\"计算\", command=calc).pack()\n\nroot.mainloop()",
     "stdin": "",
     "files": {},
     "optional": true
@@ -2885,156 +2925,231 @@
   {
     "kind": "compile",
     "name": "试卷 A 选择3",
-    "code": "a = 3\nb = 3.0\nprint(a == b)\nprint(a is b)\nprint(\"3\" == 3)\nprint([3] == (3,))"
+    "code": "x = 7\ny = 2\nprint(x // y, x % y)"
   },
   {
     "kind": "compile",
     "name": "试卷 A 选择4",
-    "code": "i = 0\nwhile i < 5:\n    i += 2"
+    "code": "nums = [12, 24, 36]\nnums.insert(1, 18)\nprint(nums)"
   },
   {
     "kind": "compile",
     "name": "试卷 A 选择5",
-    "code": "d = {\"a\": 1, \"b\": 2}\nprint(\"c\" in d)"
+    "code": "total = 0\nfor i in range(1, 6, 2):\n    total += i\nprint(total)"
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 A 选择6",
+    "code": "def calc(x):\n    x = x + 2\n    return x * 3\n\nn = 4\nprint(calc(n), n)"
   },
   {
     "kind": "compile",
     "name": "试卷 A 填空1完整代码",
-    "code": "import random\n\nnums_set = set()\nwhile len(nums_set) < 12:\n    n = random.randint(10, 30)\n    nums_set.add(n)\n\nprint(\"集合内容:\", nums_set)\nnums_list = list(nums_set)\nnums_list.sort()\nprint(\"排序后的列表:\", nums_list)\nprint(\"列表长度:\", len(nums_list))\nprint(\"最大值:\", max(nums_list))",
+    "code": "import random\n\nnums = []\nfor i in range(10):\n    nums.append(random.randint(5, 50))\n\ntotal = 0\ncount = 0\nfor n in nums:\n    if n % 3 == 0:\n        total += n\n        count += 1\n\nprint(\"列表:\", nums)\nprint(\"3的倍数之和:\", total)\nif count > 0:\n    print(\"3的倍数平均值:\", round(total / count, 2))\nelse:\n    print(\"没有3的倍数\")\nprint(\"最大值:\", max(nums))\nprint(\"最小值:\", min(nums))",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 A 填空2完整代码",
-    "code": "sentence = input(\"请输入一句英文：\")\n\nfor p in [\",\", \".\", \"!\"]:\n    sentence = sentence.replace(p, \"\")\n\nwords = sentence.lower().split()\nword_count = {}\nfor word in words:\n    word_count[word] = word_count.get(word, 0) + 1\n\nprint(\"单词统计结果：\")\nfor word, count in word_count.items():\n    print(\"{}:{}\".format(word, count))\n\nprint(\"重复出现的单词：\")\nfor word in word_count:\n    if word_count[word] >= 2:\n        print(word)",
+    "code": "sentence = input(\"请输入一句英文：\")\nwords = sentence.split()\n\nresult = \"\"\nlongest = words[0]\nfor w in words:\n    result += w.capitalize() + \" \"\n    if len(w) > len(longest):\n        longest = w\n\nprint(\"处理后句子:\", result.strip())\nprint(\"单词数:\", len(words))\nprint(\"最长单词:\", longest)",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 A 填空3完整代码",
-    "code": "import math\n\ndef circle(r):\n    area = math.pi * r ** 2\n    perimeter = 2 * math.pi * r\n    return area, perimeter\n\nr = float(input(\"请输入半径：\"))\nresult = circle(r)\nprint(\"面积：{:.2f}\".format(result[0]))\nprint(\"周长：{:.2f}\".format(result[1]))",
+    "code": "def trapezoid_area(a, b, h):\n    area = (a + b) * h / 2\n    return area\n\nx = float(input(\"请输入上底：\"))\ny = float(input(\"请输入下底：\"))\nh = float(input(\"请输入高：\"))\nresult = trapezoid_area(x, y, h)\nprint(\"梯形面积：{:.2f}\".format(result))\nprint(\"结果类型：\", type(result))\nif result > 100:\n    print(\"大梯形\")\nelse:\n    print(\"小梯形\")",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 A 编程1",
-    "code": "from tkinter import *\n\ndef calculate():\n    item_type = v.get()\n    if item_type == 1:\n        price = 8\n        name = \"笔记本\"\n    elif item_type == 2:\n        price = 3\n        name = \"签字笔\"\n    else:\n        price = 12\n        name = \"文件夹\"\n\n    extra = 0\n    if pack.get() == 1:\n        extra += 4\n    if engrave.get() == 1:\n        extra += 6\n\n    num = int(en.get())\n    total = (price + extra) * num\n    result = \"商品类型: {}\\n数量: {}\\n总金额: {}元\".format(name, num, total)\n    lb2.configure(text=result)\n\nroot = Tk()\nroot.title(\"文具店购物结算系统\")\nroot.geometry(\"340x430\")\n\nv = IntVar()\nRadiobutton(root, text=\"笔记本（8元/本）\", variable=v, value=1).pack()\nRadiobutton(root, text=\"签字笔（3元/支）\", variable=v, value=2).pack()\nRadiobutton(root, text=\"文件夹（12元/个）\", variable=v, value=3).pack()\n\npack = IntVar()\nengrave = IntVar()\nCheckbutton(root, text=\"精美包装（+4元/件）\", variable=pack, onvalue=1, offvalue=0).pack()\nCheckbutton(root, text=\"刻字服务（+6元/件）\", variable=engrave, onvalue=1, offvalue=0).pack()\n\nLabel(root, text=\"购买数量:\").pack()\nen = Entry(root)\nen.pack()\n\nButton(root, text=\"计算\", command=calculate).pack(pady=8)\n\nlb2 = Label(root, text=\"等待计算...\")\nlb2.pack()\n\nroot.mainloop()",
+    "code": "from tkinter import *\n\ndef calculate():\n    coffee_type = v.get()\n    if coffee_type == 1:\n        price = 12\n        name = \"美式\"\n    elif coffee_type == 2:\n        price = 18\n        name = \"拿铁\"\n    else:\n        price = 22\n        name = \"摩卡\"\n\n    extra = 0\n    if strong.get() == 1:\n        extra += 3\n    if oat.get() == 1:\n        extra += 4\n\n    num = int(en.get())\n    total = (price + extra) * num\n    result = \"咖啡: {}\\n杯数: {}杯\\n总费用: {}元\".format(name, num, total)\n    lb2.configure(text=result)\n\nroot = Tk()\nroot.title(\"咖啡店点单计费系统\")\nroot.geometry(\"350x430\")\n\nv = IntVar()\nRadiobutton(root, text=\"美式（12元/杯）\", variable=v, value=1).pack()\nRadiobutton(root, text=\"拿铁（18元/杯）\", variable=v, value=2).pack()\nRadiobutton(root, text=\"摩卡（22元/杯）\", variable=v, value=3).pack()\n\nstrong = IntVar()\noat = IntVar()\nCheckbutton(root, text=\"加浓咖啡（+3元/杯）\", variable=strong, onvalue=1, offvalue=0).pack()\nCheckbutton(root, text=\"燕麦奶（+4元/杯）\", variable=oat, onvalue=1, offvalue=0).pack()\n\nLabel(root, text=\"购买杯数:\").pack()\nen = Entry(root)\nen.pack()\n\nButton(root, text=\"计算\", command=calculate).pack(pady=8)\n\nlb2 = Label(root, text=\"等待计算...\")\nlb2.pack()\n\nroot.mainloop()",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 A 编程2",
-    "code": "f = open(\"sales.txt\", \"r\", encoding=\"utf-8\")\ntotal_sales = 0\n\nfor line in f:\n    line = line.strip()\n    if not line:\n        continue\n    name, qty, price = line.split(\",\")\n    amount = int(qty) * float(price)\n    total_sales += amount\n    if amount > 300:\n        print(\"{}: {:.2f}元\".format(name, amount))\n\nf.close()\nprint(\"总销售额: {:.2f}元\".format(total_sales))",
+    "code": "f = open(\"inventory.txt\", \"r\", encoding=\"utf-8\")\ntotal_value = 0\n\nfor line in f:\n    line = line.strip()\n    if not line:\n        continue\n    name, qty, price = line.split(\",\")\n    amount = int(qty) * float(price)\n    total_value += amount\n    if amount >= 600:\n        print(\"{}: {:.2f}元\".format(name, amount))\n\nf.close()\nprint(\"库存总金额: {:.2f}元\".format(total_value))",
     "allowRuntime": true
   },
   {
     "kind": "compile",
-    "name": "试卷 B 选择2",
-    "code": "print(\"{:.2f}\".format(3.14159))"
+    "name": "试卷 B 选择3",
+    "code": "name = \"Python\"\nversion = 3\nprint(\"{} {}\".format(name, version))"
   },
   {
     "kind": "compile",
     "name": "试卷 B 选择4",
-    "code": "print([1, 2] + [3] == [1, 2, 3], (1, 2, 3) == [1, 2, 3])"
+    "code": "t = (1, 2, 3)\nprint(t[1], t[-1])"
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 B 选择5",
+    "code": "d = {\"x\": 10, \"y\": 20}\nd[\"z\"] = d.get(\"x\", 0) + 5\nprint(d[\"z\"])"
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 B 选择6",
+    "code": "n = 10\nwhile n > 0:\n    n -= 3\nprint(n)"
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 B 选择7",
+    "code": "def add_item(lst, x):\n    lst.append(x)\n    return len(lst)\n\nitems = [1, 2]\nprint(add_item(items, 3), items)"
   },
   {
     "kind": "compile",
     "name": "试卷 B 填空1完整代码",
-    "code": "import random\n\nnums = []\nfor i in range(20):\n    nums.append(random.randint(10, 50))\n\nprint(\"生成的列表:\", nums)\nodd_sum = 0\nmax_val = nums[0]\nfor n in nums:\n    if n % 2 == 1:\n        odd_sum += n\n    if n > max_val:\n        max_val = n\n\nprint(\"所有奇数之和:\", odd_sum)\nprint(\"列表中的最大值:\", max_val)",
+    "code": "import random\n\nnums = []\nfor i in range(12):\n    nums.append(random.randint(20, 80))\n\nselected = []\nfor n in nums:\n    if n % 5 == 0:\n        selected.append(n)\n\nprint(\"原列表:\", nums)\nprint(\"能被5整除的数:\", selected)\nprint(\"个数:\", len(selected))\nprint(\"它们的和:\", sum(selected))",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 B 填空2完整代码",
-    "code": "dictionary = {\n    \"python\": \"蟒蛇\",\n    \"coding\": \"编程\",\n    \"student\": \"学生\"\n}\n\nwhile True:\n    word = input(\"请输入要查询的英文单词(输入 q 退出): \").strip()\n    if word == \"q\":\n        break\n    if word in dictionary:\n        print(\"{} 的意思是: {}\".format(word, dictionary[word]))\n    else:\n        print(\"字典中未找到该单词。\")\n        add_new = input(\"是否添加该单词? (y/n): \")\n        if add_new == \"y\":\n            meaning = input(\"请输入中文释义: \")\n            dictionary[word] = meaning\n            print(\"添加成功!\")\n\nprint(\"当前词库数量:\", len(dictionary))",
+    "code": "sentence = input(\"请输入一句英文：\")\nwords = sentence.lower().split()\nlength_map = {}\n\nfor w in words:\n    length_map[w] = len(w)\n\nprint(\"单词长度字典：\", length_map)\nfor w, length in length_map.items():\n    if length > 4:\n        print(w, length)\n\nprint(\"不同单词数:\", len(length_map))\nprint(\"总单词数:\", len(words))",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 B 填空3完整代码",
-    "code": "def factorial(n):\n    res = 1\n    for i in range(1, n + 1):\n        res *= i\n    return res\n\ndef sum_factorials(lst):\n    total = 0\n    for num in lst:\n        total += factorial(num)\n    return total\n\nuser_input = input(\"请输入一组整数（空格分隔）：\")\nnum_list = []\nfor x in user_input.split():\n    num_list.append(int(x))\n\nresult = sum_factorials(num_list)\nprint(\"阶乘之和为:\", result)",
+    "code": "def pass_rate(scores, line):\n    count = 0\n    for s in scores:\n        if s >= line:\n            count += 1\n    rate = count / len(scores)\n    return rate\n\nscores = [58, 72, 85, 91, 64, 47]\nline = 60\nresult = pass_rate(scores, line)\nprint(\"达标率：{:.2%}\".format(result))",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 B 编程1",
-    "code": "from tkinter import *\n\ndef calculate():\n    ticket_type = v.get()\n    if ticket_type == 1:\n        price = 45\n        name = \"普通厅\"\n    elif ticket_type == 2:\n        price = 70\n        name = \"IMAX厅\"\n    else:\n        price = 110\n        name = \"情侣座\"\n\n    extra = 0\n    if popcorn.get() == 1:\n        extra += 20\n    if glasses.get() == 1:\n        extra += 10\n\n    num = int(en.get())\n    total = (price + extra) * num\n    result = \"票种: {}\\n总张数: {}张\\n总费用: {}元\".format(name, num, total)\n    lb2.configure(text=result)\n\nroot = Tk()\nroot.title(\"电影院购票计费系统\")\nroot.geometry(\"350x430\")\n\nv = IntVar()\nRadiobutton(root, text=\"普通厅（45元/张）\", variable=v, value=1).pack()\nRadiobutton(root, text=\"IMAX厅（70元/张）\", variable=v, value=2).pack()\nRadiobutton(root, text=\"情侣座（110元/张）\", variable=v, value=3).pack()\n\npopcorn = IntVar()\nglasses = IntVar()\nCheckbutton(root, text=\"爆米花套餐（+20元/张）\", variable=popcorn, onvalue=1, offvalue=0).pack()\nCheckbutton(root, text=\"3D眼镜（+10元/张）\", variable=glasses, onvalue=1, offvalue=0).pack()\n\nLabel(root, text=\"购票数量:\").pack()\nen = Entry(root)\nen.pack()\n\nButton(root, text=\"计算\", command=calculate).pack(pady=8)\n\nlb2 = Label(root, text=\"等待计算...\")\nlb2.pack()\n\nroot.mainloop()",
+    "code": "from tkinter import *\n\ndef calculate():\n    seat_type = v.get()\n    if seat_type == 1:\n        price = 6\n        name = \"普通座\"\n    elif seat_type == 2:\n        price = 8\n        name = \"靠窗座\"\n    else:\n        price = 12\n        name = \"独立卡座\"\n\n    extra = 0\n    if lamp.get() == 1:\n        extra += 2\n    if tea.get() == 1:\n        extra += 4\n\n    hours = int(en.get())\n    total = (price + extra) * hours\n    result = \"座位类型: {}\\n使用时长: {}小时\\n总费用: {}元\".format(name, hours, total)\n    lb2.configure(text=result)\n\nroot = Tk()\nroot.title(\"自习室座位计费系统\")\nroot.geometry(\"350x430\")\n\nv = IntVar()\nRadiobutton(root, text=\"普通座（6元/小时）\", variable=v, value=1).pack()\nRadiobutton(root, text=\"靠窗座（8元/小时）\", variable=v, value=2).pack()\nRadiobutton(root, text=\"独立卡座（12元/小时）\", variable=v, value=3).pack()\n\nlamp = IntVar()\ntea = IntVar()\nCheckbutton(root, text=\"台灯（+2元/小时）\", variable=lamp, onvalue=1, offvalue=0).pack()\nCheckbutton(root, text=\"茶水套餐（+4元/小时）\", variable=tea, onvalue=1, offvalue=0).pack()\n\nLabel(root, text=\"使用小时数:\").pack()\nen = Entry(root)\nen.pack()\n\nButton(root, text=\"计算\", command=calculate).pack(pady=8)\n\nlb2 = Label(root, text=\"等待计算...\")\nlb2.pack()\n\nroot.mainloop()",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 B 编程2",
-    "code": "fin = open(\"books.txt\", \"r\", encoding=\"utf-8\")\nfout = open(\"high_sales.txt\", \"w\", encoding=\"utf-8\")\ntotal = 0\n\nfor line in fin:\n    line = line.strip()\n    if not line:\n        continue\n    name, qty, price = line.split(\",\")\n    amount = int(qty) * float(price)\n    total += amount\n    if amount > 400:\n        fout.write(\"{}:{:.2f}\\n\".format(name, amount))\n\nfin.close()\nfout.close()\nprint(\"总销售额: {:.2f}\".format(total))",
+    "code": "fin = open(\"funds.txt\", \"r\", encoding=\"utf-8\")\nfout = open(\"funds_report.txt\", \"w\", encoding=\"utf-8\")\nall_total = 0\n\nfor line in fin:\n    line = line.strip()\n    if not line:\n        continue\n    name, people, fee = line.split(\",\")\n    total = int(people) * float(fee)\n    all_total += total\n    if total >= 800:\n        fout.write(\"{}:{:.2f}\\n\".format(name, total))\n\nfin.close()\nfout.close()\nprint(\"全部社团经费总额: {:.2f}元\".format(all_total))",
     "allowRuntime": true
   },
   {
     "kind": "compile",
+    "name": "试卷 C 选择2",
+    "code": "print(10 / 4, 10 // 4)"
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 C 选择3",
+    "code": "a = 5\nb = 8\nprint(a < b and b < 10, not (a == b))"
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 C 选择4",
+    "code": "nums = [10, 20, 30, 40, 50]\nprint(nums[1:4], nums[::-1][:2])"
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 C 选择5",
+    "code": "text = \"python2026\"\nprint(text[:6].upper())"
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 C 选择6",
+    "code": "score = 75\nif score >= 85:\n    level = \"A\"\nelif score >= 70:\n    level = \"B\"\nelse:\n    level = \"C\"\nprint(level)"
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 C 选择7",
+    "code": "def f(a, b=3, c=1):\n    return a * b + c\n\nprint(f(2), f(2, 5))"
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 C 选择8",
+    "code": "f = open(\"out.txt\", \"w\", encoding=\"utf-8\")"
+  },
+  {
+    "kind": "compile",
     "name": "试卷 C 填空1完整代码",
-    "code": "import random\nimport math\n\ndata = []\nfor i in range(8):\n    data.append(random.randint(1, 50))\n\navg = sum(data) / len(data)\nvar = sum((x - avg) ** 2 for x in data) / len(data)\nstd_dev = math.sqrt(var)\n\nprint(\"数据列表：\", data)\nprint(\"均值：\", avg)\nprint(\"标准差：\", std_dev)",
+    "code": "import random\n\nnums = [random.randint(10, 99) for i in range(8)]\nprint(\"原列表:\", nums)\nnums_sorted = sorted(nums)\nprint(\"升序:\", nums_sorted)\nprint(\"降序:\", nums_sorted[::-1])\nprint(\"最大值:\", max(nums))\nprint(\"最小值:\", min(nums))\nprint(\"极差:\", max(nums) - min(nums))",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 C 填空2完整代码",
-    "code": "text = input(\"请输入一个字符串：\")\nfreq = {}\n\nfor ch in text:\n    if ch != \" \":\n        freq[ch] = freq.get(ch, 0) + 1\n\nmax_ch = \"\"\nmax_count = 0\nfor ch, count in freq.items():\n    if count > max_count:\n        max_ch = ch\n        max_count = count\n\nprint(\"出现次数最多的字符：\", max_ch)\nprint(\"出现次数：\", max_count)",
+    "code": "s = input(\"请输入一个字符串：\")\nclean = s.replace(\" \", \"\")\nrev = clean[::-1]\nprint(\"去空格后:\", clean)\nprint(\"反转后:\", rev)\nif clean == rev:\n    print(\"是回文\")\nelse:\n    print(\"不是回文\")\nprint(\"原字符串长度:\", len(s))\nprint(\"去空格后长度:\", len(clean))",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 C 填空3完整代码",
-    "code": "def count_even(numbers):\n    count = 0\n    for x in numbers:\n        if x % 2 == 0:\n            count += 1\n    return count\n\nuser_input = input(\"请输入一组整数（用空格分隔）：\")\nnumber_list = [int(num) for num in user_input.split()]\nresult = count_even(number_list)\nprint(\"偶数个数:\", result)",
+    "code": "import math\n\ndef hypotenuse(a, b):\n    c = math.sqrt(a ** 2 + b ** 2)\n    return c\n\nx = float(input(\"请输入直角边a：\"))\ny = float(input(\"请输入直角边b：\"))\nhz = hypotenuse(x, y)\nprint(\"斜边长度：{:.2f}\".format(hz))\nif hz == int(hz):\n    print(\"斜边是整数\")\nelse:\n    print(\"斜边不是整数\")\nprint(\"输入的较大值：\", max(x, y))",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 C 编程1",
-    "code": "from tkinter import *\n\ndef calculate():\n    bind_type = v.get()\n    if bind_type == 1:\n        price = 12\n        name = \"胶装\"\n    elif bind_type == 2:\n        price = 8\n        name = \"圈装\"\n    else:\n        price = 25\n        name = \"精装\"\n\n    extra = 0\n    if film.get() == 1:\n        extra += 3\n    if urgent.get() == 1:\n        extra += 5\n\n    num = int(en.get())\n    total = (price + extra) * num\n    result = \"装订类型: {}\\n本数: {}本\\n总费用: {}元\".format(name, num, total)\n    lb2.configure(text=result)\n\nroot = Tk()\nroot.title(\"打印店装订计费系统\")\nroot.geometry(\"360x430\")\n\nv = IntVar()\nRadiobutton(root, text=\"胶装（12元/本）\", variable=v, value=1).pack()\nRadiobutton(root, text=\"圈装（8元/本）\", variable=v, value=2).pack()\nRadiobutton(root, text=\"精装（25元/本）\", variable=v, value=3).pack()\n\nfilm = IntVar()\nurgent = IntVar()\nCheckbutton(root, text=\"封面覆膜（+3元/本）\", variable=film, onvalue=1, offvalue=0).pack()\nCheckbutton(root, text=\"加急制作（+5元/本）\", variable=urgent, onvalue=1, offvalue=0).pack()\n\nLabel(root, text=\"装订本数:\").pack()\nen = Entry(root)\nen.pack()\n\nButton(root, text=\"计算\", command=calculate).pack(pady=8)\n\nlb2 = Label(root, text=\"等待计算...\")\nlb2.pack()\n\nroot.mainloop()",
+    "code": "from tkinter import *\n\ndef calculate():\n    pet_type = v.get()\n    if pet_type == 1:\n        price = 60\n        name = \"小型犬\"\n    elif pet_type == 2:\n        price = 90\n        name = \"中型犬\"\n    else:\n        price = 130\n        name = \"大型犬\"\n\n    extra = 0\n    if nail.get() == 1:\n        extra += 10\n    if trim.get() == 1:\n        extra += 40\n\n    num = int(en.get())\n    total = (price + extra) * num\n    result = \"宠物类型: {}\\n数量: {}只\\n总费用: {}元\".format(name, num, total)\n    lb2.configure(text=result)\n\nroot = Tk()\nroot.title(\"宠物洗护计费系统\")\nroot.geometry(\"350x430\")\n\nv = IntVar()\nRadiobutton(root, text=\"小型犬（60元/次）\", variable=v, value=1).pack()\nRadiobutton(root, text=\"中型犬（90元/次）\", variable=v, value=2).pack()\nRadiobutton(root, text=\"大型犬（130元/次）\", variable=v, value=3).pack()\n\nnail = IntVar()\ntrim = IntVar()\nCheckbutton(root, text=\"剪指甲（+10元/次）\", variable=nail, onvalue=1, offvalue=0).pack()\nCheckbutton(root, text=\"造型修剪（+40元/次）\", variable=trim, onvalue=1, offvalue=0).pack()\n\nLabel(root, text=\"宠物数量:\").pack()\nen = Entry(root)\nen.pack()\n\nButton(root, text=\"计算\", command=calculate).pack(pady=8)\n\nlb2 = Label(root, text=\"等待计算...\")\nlb2.pack()\n\nroot.mainloop()",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 C 编程2",
-    "code": "f = open(\"sports.txt\", \"r\", encoding=\"utf-8\")\nall_events = []\n\nfor line in f:\n    line = line.strip()\n    if not line:\n        continue\n    name, events = line.split(\":\")\n    event_list = events.split(\",\")\n    count = len(event_list)\n    for event in event_list:\n        if event not in all_events:\n            all_events.append(event)\n    if count > 3:\n        print(\"{}, 项目数量: {}\".format(name, count))\n\nf.close()\nprint(\"项目总数: {}\".format(len(all_events)))",
+    "code": "f = open(\"medals.txt\", \"r\", encoding=\"utf-8\")\ncount = 0\n\nfor line in f:\n    line = line.strip()\n    if not line:\n        continue\n    cls, gold, silver, bronze = line.split(\",\")\n    score = int(gold) * 5 + int(silver) * 3 + int(bronze) * 1\n    count += 1\n    if score >= 25:\n        print(\"{}: {}分\".format(cls, score))\n\nf.close()\nprint(\"班级总数: {}\".format(count))",
     "allowRuntime": true
   },
   {
     "kind": "compile",
+    "name": "试卷 D 选择2",
+    "code": "print(int(\"12\") + 3)"
+  },
+  {
+    "kind": "compile",
     "name": "试卷 D 选择3",
-    "code": "print([1, 2, 3] * 3)"
+    "code": "nums = [1, 2, 3, 4]\nresult = [x * 2 for x in nums if x % 2 == 0]\nprint(result)"
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 D 选择4",
+    "code": "a = {1, 2, 3}\nb = {2, 3, 4}\nprint(a & b)"
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 D 选择5",
+    "code": "d = {\"a\": 1, \"b\": 2}\nfor k in d:\n    print(k, end=\"\")"
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 D 选择6",
+    "code": "for i in range(5):\n    if i == 2:\n        continue\n    if i == 4:\n        break\n    print(i, end=\" \")"
   },
   {
     "kind": "compile",
     "name": "试卷 D 选择7",
-    "code": "def func(a, b=10):\n    return a + b\n\nprint(func(5))"
+    "code": "def fact(n):\n    if n == 1:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(4))"
   },
   {
     "kind": "compile",
     "name": "试卷 D 填空1完整代码",
-    "code": "import random\n\nnums = []\nfor i in range(10):\n    nums.append(random.randint(1, 20))\n\neven_sum = 0\nfor n in nums:\n    if n % 2 == 0:\n        even_sum += n\n\navg = sum(nums) / len(nums)\nprint(\"列表:\", nums)\nprint(\"偶数之和: {}, 平均值: {:.2f}\".format(even_sum, avg))",
+    "code": "import random\n\ncounts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}\nfor i in range(30):\n    point = random.randint(1, 6)\n    counts[point] = counts[point] + 1\n\nprint(\"各点数次数:\", counts)\nmost_point = 1\nfor p in counts:\n    if counts[p] > counts[most_point]:\n        most_point = p\n\nprint(\"出现最多的点数:\", most_point)\nprint(\"它的次数:\", counts[most_point])",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 D 填空2完整代码",
-    "code": "text = input(\"请输入一句内容：\")\ndigit_count = 0\nupper_count = 0\n\nfor char in text:\n    if char.isdigit():\n        digit_count += 1\n    elif char >= \"A\" and char <= \"Z\":\n        upper_count += 1\n\nprint(\"数字个数:\", digit_count)\nprint(\"大写字母个数:\", upper_count)",
+    "code": "names = input(\"请输入姓名（用逗号分隔）：\").split(\",\")\nunique_names = []\n\nfor name in names:\n    name = name.strip()\n    if name not in unique_names:\n        unique_names.append(name)\n\nprint(\"去重后的姓名:\", unique_names)\nlongest = unique_names[0]\nfor name in unique_names:\n    if len(name) > len(longest):\n        longest = name\n\nprint(\"人数:\", len(unique_names))\nprint(\"最长姓名:\", longest)",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 D 填空3完整代码",
-    "code": "def fib(n):\n    if n == 1 or n == 2:\n        return 1\n    a, b = 1, 1\n    for i in range(3, n + 1):\n        a, b = b, a + b\n    return b\n\ndef main():\n    num = int(input(\"请输入项数 n: \"))\n    if num <= 0:\n        print(\"请输入正整数\")\n    else:\n        result = fib(num)\n        print(\"第 {} 项斐波那契数是: {}\".format(num, result))\n\nif __name__ == \"__main__\":\n    main()",
+    "code": "def count_char(text, target):\n    text = text.lower()\n    target = target.lower()\n    count = 0\n    for ch in text:\n        if ch == target:\n            count += 1\n    return count\n\nsentence = input(\"请输入一句话：\")\ntarget = input(\"请输入要统计的字母：\")\nresult = count_char(sentence, target)\nprint(\"出现次数:\", result)",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 D 编程1",
-    "code": "from tkinter import *\n\ndef calculate():\n    express_type = v.get()\n    if express_type == 1:\n        price = 8\n        name = \"普通件\"\n    elif express_type == 2:\n        price = 15\n        name = \"加急件\"\n    else:\n        price = 25\n        name = \"冷链件\"\n\n    extra = 0\n    if insurance.get() == 1:\n        extra += 5\n    if home.get() == 1:\n        extra += 3\n\n    num = int(en.get())\n    total = (price + extra) * num\n    result = \"快递类型: {}\\n数量: {}件\\n总费用: {}元\".format(name, num, total)\n    lb2.configure(text=result)\n\nroot = Tk()\nroot.title(\"快递寄件计费系统\")\nroot.geometry(\"350x430\")\n\nv = IntVar()\nRadiobutton(root, text=\"普通件（8元/件）\", variable=v, value=1).pack()\nRadiobutton(root, text=\"加急件（15元/件）\", variable=v, value=2).pack()\nRadiobutton(root, text=\"冷链件（25元/件）\", variable=v, value=3).pack()\n\ninsurance = IntVar()\nhome = IntVar()\nCheckbutton(root, text=\"保价服务（+5元/件）\", variable=insurance, onvalue=1, offvalue=0).pack()\nCheckbutton(root, text=\"送货上门（+3元/件）\", variable=home, onvalue=1, offvalue=0).pack()\n\nLabel(root, text=\"寄件数量:\").pack()\nen = Entry(root)\nen.pack()\n\nButton(root, text=\"计算\", command=calculate).pack(pady=8)\n\nlb2 = Label(root, text=\"等待计算...\")\nlb2.pack()\n\nroot.mainloop()",
+    "code": "from tkinter import *\n\ndef calculate():\n    court_type = v.get()\n    if court_type == 1:\n        price = 30\n        name = \"羽毛球场\"\n    elif court_type == 2:\n        price = 60\n        name = \"篮球场\"\n    else:\n        price = 80\n        name = \"网球场\"\n\n    extra = 0\n    if equipment.get() == 1:\n        extra += 10\n    if light.get() == 1:\n        extra += 15\n\n    hours = int(en.get())\n    total = (price + extra) * hours\n    result = \"场地类型: {}\\n预约时长: {}小时\\n总费用: {}元\".format(name, hours, total)\n    lb2.configure(text=result)\n\nroot = Tk()\nroot.title(\"体育馆场地预约计费系统\")\nroot.geometry(\"350x430\")\n\nv = IntVar()\nRadiobutton(root, text=\"羽毛球场（30元/小时）\", variable=v, value=1).pack()\nRadiobutton(root, text=\"篮球场（60元/小时）\", variable=v, value=2).pack()\nRadiobutton(root, text=\"网球场（80元/小时）\", variable=v, value=3).pack()\n\nequipment = IntVar()\nlight = IntVar()\nCheckbutton(root, text=\"器材租用（+10元/小时）\", variable=equipment, onvalue=1, offvalue=0).pack()\nCheckbutton(root, text=\"灯光服务（+15元/小时）\", variable=light, onvalue=1, offvalue=0).pack()\n\nLabel(root, text=\"预约小时数:\").pack()\nen = Entry(root)\nen.pack()\n\nButton(root, text=\"计算\", command=calculate).pack(pady=8)\n\nlb2 = Label(root, text=\"等待计算...\")\nlb2.pack()\n\nroot.mainloop()",
     "allowRuntime": true
   },
   {
     "kind": "compile",
     "name": "试卷 D 编程2",
-    "code": "fin = open(\"scores_raw.txt\", \"r\", encoding=\"utf-8\")\nfout = open(\"final_report.txt\", \"w\", encoding=\"utf-8\")\ncount = 0\n\nfor line in fin:\n    line = line.strip()\n    if not line:\n        continue\n    name, usual, final = line.split(\",\")\n    total = int(usual) * 0.4 + int(final) * 0.6\n    fout.write(\"{}:{:.1f}\\n\".format(name, total))\n    count += 1\n\nfin.close()\nfout.close()\nprint(\"处理完成，共处理了 {} 名学生数据\".format(count))",
+    "code": "fin = open(\"shopping.txt\", \"r\", encoding=\"utf-8\")\nfout = open(\"receipt.txt\", \"w\", encoding=\"utf-8\")\ndiscount_count = 0\n\nfor line in fin:\n    line = line.strip()\n    if not line:\n        continue\n    name, qty, price = line.split(\",\")\n    total = int(qty) * float(price)\n    if total >= 200:\n        total = total * 0.9\n        discount_count += 1\n    fout.write(\"{}:{:.2f}\\n\".format(name, total))\n\nfin.close()\nfout.close()\nprint(\"享受优惠的人数:\", discount_count)",
     "allowRuntime": true
   }
 ]

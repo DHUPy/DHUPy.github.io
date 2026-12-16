@@ -216,15 +216,16 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "在 Python 中，下列哪个表达式的值为 False？",
+        "prompt": "执行下面的代码，输出结果是：",
+        "code": "a = True\nb = False\nprint(not (a and b), (not a) or (not b))",
         "options": [
-          "not (3 > 5)",
-          "'abc' < 'abd'",
-          "[1, 2] + [3] == [1, 2, 3]",
-          "(1, 2, 3) == [1, 2, 3]"
+          "True True",
+          "True False",
+          "False True",
+          "False False"
         ],
-        "answer": 3,
-        "explain": "not(3>5) 是 not False 即 True；'abc' < 'abd' 逐字符比较，第三个字符 c < d，为 True；列表相加得 [1,2,3]，相等为 True；元组与列表类型不同，永远不相等。"
+        "answer": 0,
+        "explain": "a and b 为 False，not False 得到 True；not a 为 False，not b 为 True，or 只要有一边为真就返回 True，因此两个输出都是 True。"
       },
       {
         "kind": "choice",

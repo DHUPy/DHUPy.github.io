@@ -122,15 +122,16 @@
       },
       {
         "kind": "choice",
-        "prompt": "下列函数定义中，语法正确的是：",
+        "prompt": "执行下面的代码，输出结果是：",
+        "code": "def double(x):\n    return x * 2\n\nprint(double(3) + double(4))",
         "options": [
-          "def f()  print(1)",
-          "def f(): print(1)",
-          "function f(): print(1)",
-          "def f(): { print(1) }"
+          "12",
+          "14",
+          "24",
+          "报错"
         ],
         "answer": 1,
-        "explain": "def 后面要跟函数名、括号和冒号，函数体缩进。Python 不用 function 关键字，也不用大括号包代码块。"
+        "explain": "double(3) 返回 6，double(4) 返回 8，相加得到 14。函数调用出现在表达式里时，会先用返回值参与运算。"
       },
       {
         "kind": "output",
@@ -153,15 +154,15 @@
       },
       {
         "kind": "choice",
-        "prompt": "关于函数定义与调用，下列说法正确的是：",
+        "prompt": "关于函数中的 return 语句，下列说法正确的是：",
         "options": [
-          "定义函数时函数体就会执行一次",
-          "定义只是把代码装起来，调用时才执行",
-          "没有 return 的函数不能调用",
-          "函数名必须和文件名相同"
+          "函数中只能有一个 return 语句",
+          "return 可以返回多个值，实际得到的是元组",
+          "没有 return 的函数调用后会报错",
+          "return 后面的代码仍会在本次调用中继续执行"
         ],
         "answer": 1,
-        "explain": "def 只创建函数对象，函数体要等调用才执行。没有 return 的函数返回 None，完全可以调用；函数名与文件名无关。"
+        "explain": "一个函数可以有多个 return，但每次调用遇到 return 就结束并返回；返回多个值时，Python 会把它们打包成元组；没有 return 的函数返回 None，不会报错。"
       }
     ]
   },
@@ -228,15 +229,16 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "下列函数定义中，正确的是：",
+        "prompt": "执行下面的代码，输出结果是：",
+        "code": "def book(title, days=7, floor=\"3楼\"):\n    print(title, days, floor)\n\nbook(\"Python入门\", floor=\"5楼\")",
         "options": [
-          "def f(a=1, b): pass",
-          "def f(a, b=1): pass",
-          "def f(a=1, b=2, c): pass",
-          "def f(a, b=1, c): pass"
+          "Python入门 7 3楼",
+          "Python入门 7 5楼",
+          "Python入门 5楼 3楼",
+          "报错，缺少参数"
         ],
         "answer": 1,
-        "explain": "默认参数必须放在非默认参数之后。b=1 在最后，合法；其余三个都把默认参数放在了普通参数前面，语法错误。"
+        "explain": "没有传 days，所以使用默认值 7；floor 用关键字参数指定为“5楼”，覆盖默认值，输出 Python入门 7 5楼。"
       },
       {
         "kind": "choice",
@@ -505,9 +507,9 @@
       {
         "kind": "output",
         "prompt": "运行下面的程序，输出什么？",
-        "code": "def f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)\n\nprint(f(4))",
-        "expected": "24",
-        "explain": "f(4) = 4 × f(3) = 4 × 3 × f(2) = 4 × 3 × 2 × f(1) = 4 × 3 × 2 × 1 = 24，也就是 4 的阶乘。"
+        "code": "def power(base, n):\n    if n == 0:\n        return 1\n    return base * power(base, n - 1)\n\nprint(power(2, 3))",
+        "expected": "8",
+        "explain": "power(2, 3) = 2 × power(2, 2) = 2 × 2 × power(2, 1) = 2 × 2 × 2 × power(2, 0) = 8。终止条件 n == 0 返回 1，递推关系是每次乘一个 base。"
       }
     ]
   },
@@ -661,15 +663,15 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "要安装第三方库 pandas，通常在命令行使用：",
+        "prompt": "在命令行中查看当前已安装的 Python 第三方库列表，可以使用：",
         "options": [
-          "import pandas",
-          "pip install pandas",
-          "python install pandas",
-          "setup pandas"
+          "pip list",
+          "pip install",
+          "import pip",
+          "python list"
         ],
-        "answer": 1,
-        "explain": "pip install 包名 是安装命令；import 只是在程序里引用已安装的库。"
+        "answer": 0,
+        "explain": "pip list 列出已安装的包；pip install 包名 用来安装；import 是 Python 代码里的导入语句，不能直接在命令行列出已安装库。"
       },
       {
         "kind": "choice",
