@@ -860,7 +860,6 @@
             <span class="paper-score">${score == null ? "未作答" : `${score} / 100`}</span>
           </div>
           <h3>${escapeHtml(paper.title)}</h3>
-          <p>${escapeHtml(paper.intro || "")}</p>
           <div class="paper-meta-row">
             <span>${paper.minutes} 分钟</span><span>10 选择</span><span>15 空</span><span>2 编程</span>
           </div>
@@ -877,7 +876,7 @@
           </div>
           <div class="quiz-score"><strong>${PAPERS.length}<span>套</span></strong><small>题型与分值同真卷</small></div>
         </div>
-        <p>每套卷子都是 10 道单选（20 分）、15 个空（45 分）、2 道编程（35 分），总分 100，建议限时 90 分钟。B 卷为老师提供的模拟卷原卷，A、C、D 卷按同样结构编写，覆盖不同考点。</p>
+        <p>每套试卷均为 10 道单选（20 分）、15 个空（45 分）、2 道编程（35 分），总分 100 分，建议限时 90 分钟完成。</p>
       </section>
       <div class="practice-tip"><strong>用法</strong><span>先按 90 分钟完整做一套，再对照答案统计每类题失分。错在哪一章，就回哪一章补——比反复刷同一套更有用。</span></div>
       <div class="paper-grid">${cards}</div>`;
@@ -984,7 +983,6 @@
       <section class="page-intro quote-intro paper-intro">
         <div class="eyebrow"><span class="eyebrow-dot"></span>MOCK EXAM · ${escapeHtml(paper.code || paper.id)}</div>
         <h1>${escapeHtml(paper.title)}</h1>
-        <p>${escapeHtml(paper.intro || "")}</p>
         <div class="tag-row"><span>${paper.minutes} 分钟</span><span>选择 20 分</span><span>填空 45 分</span><span>编程 35 分</span><span>满分 100</span></div>
       </section>
       <div class="paper-toolbar">

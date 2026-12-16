@@ -145,7 +145,8 @@ C.sections.forEach((section) => {
 
 PAPERS.forEach((paper) => {
   const ptag = `试卷 ${paper.id}`;
-  if (!paper.title || !paper.intro) fail(`${ptag} 缺少标题或说明`);
+  if (!paper.title) fail(`${ptag} 缺少标题`);
+  if (paper.intro) fail(`${ptag} 不应包含简介说明`);
   if (paper.parts.length !== 3) fail(`${ptag} 应为 3 个大题`);
   const [choicePart, fillPart, codingPart] = paper.parts;
   if (choicePart.type !== "choice" || choicePart.items.length !== 10) fail(`${ptag} 单选题应为 10 题`);
