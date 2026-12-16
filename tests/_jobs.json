@@ -1,0 +1,2845 @@
+[
+  {
+    "kind": "compile",
+    "name": "think[0] 计算与计算思维 代码块6",
+    "code": "students = [\n    {\"name\": \"小林\", \"age\": 19, \"paid\": True},\n    {\"name\": \"小周\", \"age\": 17, \"paid\": True},\n    {\"name\": \"小郑\", \"age\": 20, \"paid\": False},\n]\n\nchosen = []\nfor student in students:\n    if student[\"age\"] >= 18 and student[\"paid\"]:\n        chosen.append(student[\"name\"])\n\nprint(\"可以参加的同学：\", chosen)"
+  },
+  {
+    "kind": "run",
+    "name": "think[0] 计算与计算思维 代码块6（试跑）",
+    "code": "students = [\n    {\"name\": \"小林\", \"age\": 19, \"paid\": True},\n    {\"name\": \"小周\", \"age\": 17, \"paid\": True},\n    {\"name\": \"小郑\", \"age\": 20, \"paid\": False},\n]\n\nchosen = []\nfor student in students:\n    if student[\"age\"] >= 18 and student[\"paid\"]:\n        chosen.append(student[\"name\"])\n\nprint(\"可以参加的同学：\", chosen)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "think[0] 计算与计算思维 练习5",
+    "code": "students = [\n    {\"name\": \"小林\", \"age\": 19, \"paid\": True},\n    {\"name\": \"小周\", \"age\": 17, \"paid\": True},\n    {\"name\": \"小郑\", \"age\": 20, \"paid\": False},\n    {\"name\": \"小吴\", \"age\": 22, \"paid\": True},\n]\nresult = [s[\"name\"] for s in students if s[\"age\"] >= 18 and s[\"paid\"]]\nprint(result)"
+  },
+  {
+    "kind": "compile",
+    "name": "think[2] 进位计数制与二进制 代码块5",
+    "code": "print(bin(10))          # 0b1010\nprint(bin(10)[2:])      # 去掉前缀，得到 1010\nprint(int(\"1010\", 2))   # 按二进制解析，得到 10\nprint(0b1010, 0o12, 0x1f)  # 二进制、八进制、十六进制字面量"
+  },
+  {
+    "kind": "run",
+    "name": "think[2] 进位计数制与二进制 代码块5（试跑）",
+    "code": "print(bin(10))          # 0b1010\nprint(bin(10)[2:])      # 去掉前缀，得到 1010\nprint(int(\"1010\", 2))   # 按二进制解析，得到 10\nprint(0b1010, 0o12, 0x1f)  # 二进制、八进制、十六进制字面量",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "think[2] 进位计数制与二进制 练习2",
+    "code": "# 按位权展开：1×2³ + 1×2² + 0×2¹ + 1×2⁰ + 1×2⁻¹ + 1×2⁻²"
+  },
+  {
+    "kind": "compile",
+    "name": "think[2] 进位计数制与二进制 练习4",
+    "code": "print(bin(10))"
+  },
+  {
+    "kind": "compile",
+    "name": "think[2] 进位计数制与二进制 练习5",
+    "code": "print(0b101, 0o11, 0x10)\nprint(bin(5), int(\"111\", 2))"
+  },
+  {
+    "kind": "compile",
+    "name": "think[3] 进制转换与数值计算 代码块3",
+    "code": "print(0b1010, 0o17, 0x2f)      # 10 15 47\nprint(bin(47), oct(47), hex(47))  # 0b101111 0o57 0x2f"
+  },
+  {
+    "kind": "run",
+    "name": "think[3] 进制转换与数值计算 代码块3（试跑）",
+    "code": "print(0b1010, 0o17, 0x2f)      # 10 15 47\nprint(bin(47), oct(47), hex(47))  # 0b101111 0o57 0x2f",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "think[3] 进制转换与数值计算 代码块4",
+    "code": "x = 1314\nprint(\"千位：\", x // 1000)\nprint(\"百位：\", x // 100 % 10)\nprint(\"十位：\", x // 10 % 10)\nprint(\"个位：\", x % 10)\nprint(\"各位数字之和：\", 1 + 3 + 1 + 4)"
+  },
+  {
+    "kind": "run",
+    "name": "think[3] 进制转换与数值计算 代码块4（试跑）",
+    "code": "x = 1314\nprint(\"千位：\", x // 1000)\nprint(\"百位：\", x // 100 % 10)\nprint(\"十位：\", x // 10 % 10)\nprint(\"个位：\", x % 10)\nprint(\"各位数字之和：\", 1 + 3 + 1 + 4)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "think[3] 进制转换与数值计算 代码块5",
+    "code": "print(0.1 + 0.2)                 # 0.30000000000000004\nprint(round(0.1 + 0.2, 2))       # 0.3\nprint(abs(0.1 + 0.2 - 0.3) < 1e-9)  # True，用差值判断"
+  },
+  {
+    "kind": "run",
+    "name": "think[3] 进制转换与数值计算 代码块5（试跑）",
+    "code": "print(0.1 + 0.2)                 # 0.30000000000000004\nprint(round(0.1 + 0.2, 2))       # 0.3\nprint(abs(0.1 + 0.2 - 0.3) < 1e-9)  # True，用差值判断",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "think[3] 进制转换与数值计算 练习4",
+    "code": "n = 18\nprint(bin(n)[2:])"
+  },
+  {
+    "kind": "compile",
+    "name": "think[3] 进制转换与数值计算 练习5",
+    "code": "x = 2026\nprint(x // 1000)\nprint(x % 10)\nprint(x // 10 % 10)"
+  },
+  {
+    "kind": "compile",
+    "name": "think[4] 字符编码：ASCII、汉字与 Unicode 代码块4",
+    "code": "print(ord(\"A\"), ord(\"a\"), ord(\"中\"))\nprint(chr(65), chr(97), chr(20013))\nprint(chr(ord(\"A\") + 3))      # D，字母后移三位"
+  },
+  {
+    "kind": "run",
+    "name": "think[4] 字符编码：ASCII、汉字与 Unicode 代码块4（试跑）",
+    "code": "print(ord(\"A\"), ord(\"a\"), ord(\"中\"))\nprint(chr(65), chr(97), chr(20013))\nprint(chr(ord(\"A\") + 3))      # D，字母后移三位",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "think[4] 字符编码：ASCII、汉字与 Unicode 代码块5",
+    "code": "plain = \"PYTHON\"\npassword = \"\"\nfor ch in plain:\n    password += chr(ord(\"A\") + (ord(ch) - ord(\"A\") + 3) % 26)\nprint(\"密文：\", password)   # SBWKRQ"
+  },
+  {
+    "kind": "run",
+    "name": "think[4] 字符编码：ASCII、汉字与 Unicode 代码块5（试跑）",
+    "code": "plain = \"PYTHON\"\npassword = \"\"\nfor ch in plain:\n    password += chr(ord(\"A\") + (ord(ch) - ord(\"A\") + 3) % 26)\nprint(\"密文：\", password)   # SBWKRQ",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "think[4] 字符编码：ASCII、汉字与 Unicode 练习4",
+    "code": "print(ord(\"A\"))\nprint(chr(65))"
+  },
+  {
+    "kind": "compile",
+    "name": "think[4] 字符编码：ASCII、汉字与 Unicode 练习5",
+    "code": "word = \"DHU\"\nresult = \"\"\nfor ch in word:\n    result += chr(ord(ch) + 1)\nprint(result)\nprint(len(\"东华大学\"))"
+  },
+  {
+    "kind": "compile",
+    "name": "think[4] 字符编码：ASCII、汉字与 Unicode 练习6",
+    "code": "plain = \"PYTHON\"\npassword = \"\"\nfor ch in plain:\n    password += chr(ord(\"A\") + (ord(ch) - ord(\"A\") + 3) % 26)\nprint(password)"
+  },
+  {
+    "kind": "compile",
+    "name": "io[0] print()：把结果说清楚 代码块1",
+    "code": "print(\"hello world\")\naaa = \"hello world\"\nprint(aaa)\nprint(\"{} 的成绩是 {} 分\".format(\"小林\", 92))"
+  },
+  {
+    "kind": "run",
+    "name": "io[0] print()：把结果说清楚 代码块1（试跑）",
+    "code": "print(\"hello world\")\naaa = \"hello world\"\nprint(aaa)\nprint(\"{} 的成绩是 {} 分\".format(\"小林\", 92))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "io[0] print()：把结果说清楚 代码块2",
+    "code": "print(\"你\", \"好\")\nprint(\"你\", \"好\", sep=\"\")\nprint(\"你\", \"好\", sep=\"-\")\n\nprint(\"第一段\", end=\"\")\nprint(\"第二段\")\nprint(\"3 的平方是\", end=\" \")\nprint(9)"
+  },
+  {
+    "kind": "run",
+    "name": "io[0] print()：把结果说清楚 代码块2（试跑）",
+    "code": "print(\"你\", \"好\")\nprint(\"你\", \"好\", sep=\"\")\nprint(\"你\", \"好\", sep=\"-\")\n\nprint(\"第一段\", end=\"\")\nprint(\"第二段\")\nprint(\"3 的平方是\", end=\" \")\nprint(9)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "io[0] print()：把结果说清楚 代码块5",
+    "code": "print(\"A\", \"B\", \"C\", sep=\"\", end=\"!\\n\")\nprint(\"A\", \"B\", \"C\", sep=\" | \")\nprint(\"{:>5}|\".format(\"ab\"))\nprint(\"ab\".rjust(5) + \"|\")"
+  },
+  {
+    "kind": "run",
+    "name": "io[0] print()：把结果说清楚 代码块5（试跑）",
+    "code": "print(\"A\", \"B\", \"C\", sep=\"\", end=\"!\\n\")\nprint(\"A\", \"B\", \"C\", sep=\" | \")\nprint(\"{:>5}|\".format(\"ab\"))\nprint(\"ab\".rjust(5) + \"|\")",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "io[0] print()：把结果说清楚 练习2",
+    "code": "print(\"第1行\", end=\" | \")\nprint(\"第2行\")\nprint(\"x\", 3 + 4, sep=\"=\")",
+    "stdin": "",
+    "expected": "第1行 | 第2行\nx=7",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "io[0] print()：把结果说清楚 练习4",
+    "code": "print(\"A\", \"B\", \"C\", sep=\"\", end=\"!\\n\")\nprint(\"A\", \"B\", \"C\", sep=\" | \")\nprint(\"{:>5}|\".format(\"ab\"))",
+    "stdin": "",
+    "expected": "ABC!\nA | B | C\n   ab|",
+    "files": {}
+  },
+  {
+    "kind": "compile",
+    "name": "io[1] input() 与 eval()：把数据接住 代码块1",
+    "code": "name = input(\"请输入姓名：\")\nprint(\"你好，\" + name)\nprint(type(name))"
+  },
+  {
+    "kind": "run",
+    "name": "io[1] input() 与 eval()：把数据接住 代码块1（试跑）",
+    "code": "name = input(\"请输入姓名：\")\nprint(\"你好，\" + name)\nprint(type(name))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "io[1] input() 与 eval()：把数据接住 代码块2",
+    "code": "age = eval(input(\"请输入年龄：\"))\nprint(age + 1)\nprint(type(age))"
+  },
+  {
+    "kind": "run",
+    "name": "io[1] input() 与 eval()：把数据接住 代码块2（试跑）",
+    "code": "age = eval(input(\"请输入年龄：\"))\nprint(age + 1)\nprint(type(age))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "io[1] input() 与 eval()：把数据接住 代码块3",
+    "code": "a, b = input(\"输入两个整数，空格分隔：\").split()\na, b = int(a), int(b)\nprint(a + b)\n\nnums = [int(x) for x in input(\"输入若干整数：\").split()]\nprint(\"最大值：\", max(nums))"
+  },
+  {
+    "kind": "run",
+    "name": "io[1] input() 与 eval()：把数据接住 代码块3（试跑）",
+    "code": "a, b = input(\"输入两个整数，空格分隔：\").split()\na, b = int(a), int(b)\nprint(a + b)\n\nnums = [int(x) for x in input(\"输入若干整数：\").split()]\nprint(\"最大值：\", max(nums))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "io[1] input() 与 eval()：把数据接住 代码块4",
+    "code": "# ① 读入\nr = eval(input(\"请输入半径：\"))\n\n# ② 处理\narea = 3.14159 * r ** 2\n\n# ③ 输出\nprint(\"面积是 {:.2f}\".format(area))"
+  },
+  {
+    "kind": "run",
+    "name": "io[1] input() 与 eval()：把数据接住 代码块4（试跑）",
+    "code": "# ① 读入\nr = eval(input(\"请输入半径：\"))\n\n# ② 处理\narea = 3.14159 * r ** 2\n\n# ③ 输出\nprint(\"面积是 {:.2f}\".format(area))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "io[1] input() 与 eval()：把数据接住 代码块5",
+    "code": "n = int(input(\"数据个数：\"))\nnums = []\n\nfor i in range(n):\n    nums.append(int(input(\"第 {} 个数：\".format(i + 1))))\n\nprint(\"和：\", sum(nums))\nprint(\"平均：{:.2f}\".format(sum(nums) / n))"
+  },
+  {
+    "kind": "run",
+    "name": "io[1] input() 与 eval()：把数据接住 代码块5（试跑）",
+    "code": "n = int(input(\"数据个数：\"))\nnums = []\n\nfor i in range(n):\n    nums.append(int(input(\"第 {} 个数：\".format(i + 1))))\n\nprint(\"和：\", sum(nums))\nprint(\"平均：{:.2f}\".format(sum(nums) / n))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "io[1] input() 与 eval()：把数据接住 练习3",
+    "code": "n = input()\nprint(n * 2)\nprint(eval(n) * 2)",
+    "stdin": "12",
+    "expected": "1212\n24",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "io[1] input() 与 eval()：把数据接住 练习4（参考实现）",
+    "code": "a, b = input(\"输入两个整数，空格分隔：\").split()\na, b = int(a), int(b)\n\nprint(\"和：\", a + b)\nprint(\"差：\", a - b)\nprint(\"积：\", a * b)\nprint(\"商：{:.2f}\".format(a / b))",
+    "stdin": "8 3",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "io[2] 变量、标识符与赋值 代码块2",
+    "code": "a = [1, 2, 3]\nb = a          # 同一份列表，两个标签\nb.append(4)\nprint(a)       # [1, 2, 3, 4]，a 也变了\n\nc = a[:]       # 切片复制出一份新列表\nc.append(5)\nprint(a)       # [1, 2, 3, 4]，a 不变\nprint(c)       # [1, 2, 3, 4, 5]"
+  },
+  {
+    "kind": "run",
+    "name": "io[2] 变量、标识符与赋值 代码块2（试跑）",
+    "code": "a = [1, 2, 3]\nb = a          # 同一份列表，两个标签\nb.append(4)\nprint(a)       # [1, 2, 3, 4]，a 也变了\n\nc = a[:]       # 切片复制出一份新列表\nc.append(5)\nprint(a)       # [1, 2, 3, 4]，a 不变\nprint(c)       # [1, 2, 3, 4, 5]",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "io[2] 变量、标识符与赋值 代码块3",
+    "code": "x = 1                     # 单变量\nm = n = 0                 # 多目标：m、n 指向同一个 0\np, q = 3, 4               # 序列解包\np, q = q, p               # 交换，右侧先算成一个元组\nfirst, *rest = [1, 2, 3]  # 带星号的解包，rest 是 [2, 3]\nprint(p, q, first, rest)"
+  },
+  {
+    "kind": "run",
+    "name": "io[2] 变量、标识符与赋值 代码块3（试跑）",
+    "code": "x = 1                     # 单变量\nm = n = 0                 # 多目标：m、n 指向同一个 0\np, q = 3, 4               # 序列解包\np, q = q, p               # 交换，右侧先算成一个元组\nfirst, *rest = [1, 2, 3]  # 带星号的解包，rest 是 [2, 3]\nprint(p, q, first, rest)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "io[2] 变量、标识符与赋值 代码块5",
+    "code": "a = [1, 2]\nb = a\nc = [1, 2]\n\nprint(a == b, a == c)     # True True\nprint(a is b, a is c)     # True False\nprint(id(a) == id(b))     # True"
+  },
+  {
+    "kind": "run",
+    "name": "io[2] 变量、标识符与赋值 代码块5（试跑）",
+    "code": "a = [1, 2]\nb = a\nc = [1, 2]\n\nprint(a == b, a == c)     # True True\nprint(a is b, a is c)     # True False\nprint(id(a) == id(b))     # True",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "io[2] 变量、标识符与赋值 代码块6",
+    "code": "a = b = []\na.append(1)\nprint(b)          # [1]，b 和 a 是同一份列表\n\nc = []\nd = []\nprint(c is d)     # False，各自独立\n\nc = c + [2]       # 加号生成新列表\nprint(c)"
+  },
+  {
+    "kind": "run",
+    "name": "io[2] 变量、标识符与赋值 代码块6（试跑）",
+    "code": "a = b = []\na.append(1)\nprint(b)          # [1]，b 和 a 是同一份列表\n\nc = []\nd = []\nprint(c is d)     # False，各自独立\n\nc = c + [2]       # 加号生成新列表\nprint(c)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "io[2] 变量、标识符与赋值 练习3",
+    "code": "x = 5\ny = x\nx = x + 1\nprint(x, y)\n\nu = [1, 2]\nv = u\nu = u + [3]\nprint(u, v)",
+    "stdin": "",
+    "expected": "6 5\n[1, 2, 3] [1, 2]",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "io[2] 变量、标识符与赋值 练习5",
+    "code": "a = b = []\nb.append(1)\nc = a\nc = c + [2]\nprint(a, c)",
+    "stdin": "",
+    "expected": "[1] [1, 2]",
+    "files": {}
+  },
+  {
+    "kind": "compile",
+    "name": "io[3] 类型转换与 type() 代码块2",
+    "code": "print(type(3), type(3.0), type(\"3\"), type(True))\nprint(type(3 / 2), 3 / 2)\nprint(type(6 // 2), 6 // 2)\nprint(isinstance(3, int))"
+  },
+  {
+    "kind": "run",
+    "name": "io[3] 类型转换与 type() 代码块2（试跑）",
+    "code": "print(type(3), type(3.0), type(\"3\"), type(True))\nprint(type(3 / 2), 3 / 2)\nprint(type(6 // 2), 6 // 2)\nprint(isinstance(3, int))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "io[3] 类型转换与 type() 代码块3",
+    "code": "print(3 + 0.5, type(3 + 0.5))    # 3.5 <class 'float'>\nprint(True + True)                # 2\nprint(\"3\" * 3)                    # 333，字符串重复\nprint(7 / 2, 7 // 2)              # 3.5 3\nprint(7 // 2.0)                   # 3.0，有 float 参与就是 float\n# print(\"3\" + 3)                 # TypeError"
+  },
+  {
+    "kind": "run",
+    "name": "io[3] 类型转换与 type() 代码块3（试跑）",
+    "code": "print(3 + 0.5, type(3 + 0.5))    # 3.5 <class 'float'>\nprint(True + True)                # 2\nprint(\"3\" * 3)                    # 333，字符串重复\nprint(7 / 2, 7 // 2)              # 3.5 3\nprint(7 // 2.0)                   # 3.0，有 float 参与就是 float\n# print(\"3\" + 3)                 # TypeError",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "io[3] 类型转换与 type() 练习3",
+    "code": "print(type(7 // 2).__name__)\nprint(7 // 2, 7 / 2)\nprint(int(-3.9), round(-3.9))",
+    "stdin": "",
+    "expected": "int\n3 3.5\n-3 -4",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "io[3] 类型转换与 type() 练习5",
+    "code": "print(bool(\"0\"), bool(0), bool([]), bool(\" \"))",
+    "stdin": "",
+    "expected": "True False False True",
+    "files": {}
+  },
+  {
+    "kind": "compile",
+    "name": "io[4] 字符串格式化：format 与 f-string 代码块1",
+    "code": "print(\"{} 的 {} 是 {}\".format(\"小林\", \"总分\", 92))\nprint(\"{0}{1}{0}\".format(\"A\", \"B\"))       # ABA，0 号参数用了两次\nprint(\"{name}：{score}\".format(name=\"小周\", score=88))"
+  },
+  {
+    "kind": "run",
+    "name": "io[4] 字符串格式化：format 与 f-string 代码块1（试跑）",
+    "code": "print(\"{} 的 {} 是 {}\".format(\"小林\", \"总分\", 92))\nprint(\"{0}{1}{0}\".format(\"A\", \"B\"))       # ABA，0 号参数用了两次\nprint(\"{name}：{score}\".format(name=\"小周\", score=88))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "io[4] 字符串格式化：format 与 f-string 代码块3",
+    "code": "s = \"Python\"\nprint(\"{0:-^30}\".format(s))     # 宽度 30、居中、用 - 填充\nprint(\"{:.2f}\".format(3.14159)) # 3.14\nprint(\"{:>10.3f}\".format(2.5))  # 右对齐、宽 10、保留 3 位\nprint(\"{:,}\".format(123456789)) # 1,234,567,890 式的千位分隔"
+  },
+  {
+    "kind": "run",
+    "name": "io[4] 字符串格式化：format 与 f-string 代码块3（试跑）",
+    "code": "s = \"Python\"\nprint(\"{0:-^30}\".format(s))     # 宽度 30、居中、用 - 填充\nprint(\"{:.2f}\".format(3.14159)) # 3.14\nprint(\"{:>10.3f}\".format(2.5))  # 右对齐、宽 10、保留 3 位\nprint(\"{:,}\".format(123456789)) # 1,234,567,890 式的千位分隔",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "io[4] 字符串格式化：format 与 f-string 代码块4",
+    "code": "name, score = \"小林\", 92.456\n\nprint(\"{} 的成绩是 {:.1f}\".format(name, score))\nprint(f\"{name} 的成绩是 {score:.1f}\")\nprint(f\"{name:^10}|\")\nprint(f\"{score:>8.2f}|\")\nprint(\"{:>8.2f}|\".format(score))\nprint(f\"明年 {2026 + 1} 年\")"
+  },
+  {
+    "kind": "run",
+    "name": "io[4] 字符串格式化：format 与 f-string 代码块4（试跑）",
+    "code": "name, score = \"小林\", 92.456\n\nprint(\"{} 的成绩是 {:.1f}\".format(name, score))\nprint(f\"{name} 的成绩是 {score:.1f}\")\nprint(f\"{name:^10}|\")\nprint(f\"{score:>8.2f}|\")\nprint(\"{:>8.2f}|\".format(score))\nprint(f\"明年 {2026 + 1} 年\")",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "io[4] 字符串格式化：format 与 f-string 练习3",
+    "code": "print(\"{:>6.1f}\".format(3.14159))\nprint(\"{:05d}\".format(42))\nprint(f\"{'A'}{'-'*3}{'B'}\")",
+    "stdin": "",
+    "expected": "   3.1\n00042\nA---B",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "io[4] 字符串格式化：format 与 f-string 练习4（参考实现）",
+    "code": "r = eval(input(\"请输入半径：\"))\n\narea = 3.14159 * r ** 2\nperimeter = 2 * 3.14159 * r\n\nprint(\"{:>8.2f},{:>8.2f}\".format(area, perimeter))",
+    "stdin": "2",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[0] 数字类型与算术运算 代码块1",
+    "code": "print(2 ** 100)      # 整数不溢出\nprint(1.5e3, 1_000_000)\nprint(True + 1, False - 1)\nprint(type(3), type(3.0), type(3j), type(True))"
+  },
+  {
+    "kind": "run",
+    "name": "types[0] 数字类型与算术运算 代码块1（试跑）",
+    "code": "print(2 ** 100)      # 整数不溢出\nprint(1.5e3, 1_000_000)\nprint(True + 1, False - 1)\nprint(type(3), type(3.0), type(3j), type(True))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[0] 数字类型与算术运算 代码块3",
+    "code": "print(2 + 3 * 4)        # 14\nprint((2 + 3) * 4)      # 20\nprint(-2 ** 2)          # -4，幂先于正负号\nprint((-2) ** 2)        # 4\nprint(10 - 4 - 3)       # 3，同级从左到右"
+  },
+  {
+    "kind": "run",
+    "name": "types[0] 数字类型与算术运算 代码块3（试跑）",
+    "code": "print(2 + 3 * 4)        # 14\nprint((2 + 3) * 4)      # 20\nprint(-2 ** 2)          # -4，幂先于正负号\nprint((-2) ** 2)        # 4\nprint(10 - 4 - 3)       # 3，同级从左到右",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[0] 数字类型与算术运算 代码块4",
+    "code": "count = 0\ncount += 1\ncount *= 5\nprint(count)      # 5\n\nnums = [1, 2]\nalias = nums\nnums += [3]       # 原地扩展，alias 也变\nprint(alias)      # [1, 2, 3]"
+  },
+  {
+    "kind": "run",
+    "name": "types[0] 数字类型与算术运算 代码块4（试跑）",
+    "code": "count = 0\ncount += 1\ncount *= 5\nprint(count)      # 5\n\nnums = [1, 2]\nalias = nums\nnums += [3]       # 原地扩展，alias 也变\nprint(alias)      # [1, 2, 3]",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[0] 数字类型与算术运算 代码块5",
+    "code": "print(0.1 + 0.2)              # 0.30000000000000004\nprint(round(0.1 + 0.2, 2))    # 0.3\nprint(abs(0.1 + 0.2 - 0.3) < 1e-9)   # True\nprint(\"{:.2f}\".format(0.1 + 0.2))    # 0.30"
+  },
+  {
+    "kind": "run",
+    "name": "types[0] 数字类型与算术运算 代码块5（试跑）",
+    "code": "print(0.1 + 0.2)              # 0.30000000000000004\nprint(round(0.1 + 0.2, 2))    # 0.3\nprint(abs(0.1 + 0.2 - 0.3) < 1e-9)   # True\nprint(\"{:.2f}\".format(0.1 + 0.2))    # 0.30",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "types[0] 数字类型与算术运算 练习3",
+    "code": "print(7 / 2, 7 // 2, 7 % 2)\nprint(2 + 3 * 4 ** 2)\nprint(True * 3 + False)",
+    "stdin": "",
+    "expected": "3.5 3 1\n50\n3",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "types[0] 数字类型与算术运算 练习5",
+    "code": "print(0.1 + 0.2)\nprint(round(0.1 + 0.2, 2))",
+    "stdin": "",
+    "expected": "0.30000000000000004\n0.3",
+    "files": {}
+  },
+  {
+    "kind": "compile",
+    "name": "types[1] 数值函数、math 与 random 代码块1",
+    "code": "print(abs(-3.5), pow(2, 5), pow(2, 5, 7))\nprint(round(3.14159, 2), round(3.6))\nprint(max(3, 9, 2), min([3, 9, 2]))\nprint(divmod(17, 5))       # (3, 2)"
+  },
+  {
+    "kind": "run",
+    "name": "types[1] 数值函数、math 与 random 代码块1（试跑）",
+    "code": "print(abs(-3.5), pow(2, 5), pow(2, 5, 7))\nprint(round(3.14159, 2), round(3.6))\nprint(max(3, 9, 2), min([3, 9, 2]))\nprint(divmod(17, 5))       # (3, 2)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[1] 数值函数、math 与 random 代码块2",
+    "code": "import math\n\nprint(math.sqrt(16), 16 ** 0.5)\nprint(math.ceil(2.1), math.floor(2.9), math.trunc(-2.9))\nprint(round(math.pi, 4), round(math.e, 4))"
+  },
+  {
+    "kind": "run",
+    "name": "types[1] 数值函数、math 与 random 代码块2（试跑）",
+    "code": "import math\n\nprint(math.sqrt(16), 16 ** 0.5)\nprint(math.ceil(2.1), math.floor(2.9), math.trunc(-2.9))\nprint(round(math.pi, 4), round(math.e, 4))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[1] 数值函数、math 与 random 代码块4",
+    "code": "from random import *\n\nprint(randint(1, 6))                    # 掷骰子，可能是 6\nprint(randrange(1, 6))                  # 可能是 5，不会是 6\nprint(choice([\"红\", \"黄\", \"蓝\"]))\n\nchars = \"ABCDEFGHJKLMNPQRSTUVWXYZ23456789\"\ncode = \"\".join(sample(chars, 4))\nprint(\"验证码：\", code)"
+  },
+  {
+    "kind": "run",
+    "name": "types[1] 数值函数、math 与 random 代码块4（试跑）",
+    "code": "from random import *\n\nprint(randint(1, 6))                    # 掷骰子，可能是 6\nprint(randrange(1, 6))                  # 可能是 5，不会是 6\nprint(choice([\"红\", \"黄\", \"蓝\"]))\n\nchars = \"ABCDEFGHJKLMNPQRSTUVWXYZ23456789\"\ncode = \"\".join(sample(chars, 4))\nprint(\"验证码：\", code)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[1] 数值函数、math 与 random 代码块5",
+    "code": "import random\n\nrandom.seed(1)                  # 固定种子，结果可复现\nprint(random.randint(1, 6))     # 1~6 都可能\nprint(random.randrange(1, 6))   # 1~5，不含 6\nprint(random.choice([\"石头\", \"剪刀\", \"布\"]))\n\ncards = [1, 2, 3, 4, 5]\nrandom.shuffle(cards)           # 原地打乱\nprint(cards)"
+  },
+  {
+    "kind": "run",
+    "name": "types[1] 数值函数、math 与 random 代码块5（试跑）",
+    "code": "import random\n\nrandom.seed(1)                  # 固定种子，结果可复现\nprint(random.randint(1, 6))     # 1~6 都可能\nprint(random.randrange(1, 6))   # 1~5，不含 6\nprint(random.choice([\"石头\", \"剪刀\", \"布\"]))\n\ncards = [1, 2, 3, 4, 5]\nrandom.shuffle(cards)           # 原地打乱\nprint(cards)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "types[1] 数值函数、math 与 random 练习3",
+    "code": "import math\n\nprint(math.floor(-2.5), math.ceil(-2.5), math.trunc(-2.5))\nprint(round(2.5), round(3.5))\nprint(divmod(23, 6))",
+    "stdin": "",
+    "expected": "-3 -2 -2\n2 4\n(3, 5)",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "types[1] 数值函数、math 与 random 练习4（参考实现）",
+    "code": "from random import *\n\ncounts = [0] * 6\nfor i in range(100):\n    n = randint(1, 6)\n    counts[n - 1] += 1\n\nfor i in range(6):\n    print(\"{} 点出现了 {} 次\".format(i + 1, counts[i]))",
+    "stdin": "",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[2] 字符串：索引、切片与转义 代码块1",
+    "code": "s = \"Python\"\nprint(s[0], s[1], s[5])    # P y n\nprint(s[-1], s[-2])        # n o\nprint(len(s))              # 6"
+  },
+  {
+    "kind": "run",
+    "name": "types[2] 字符串：索引、切片与转义 代码块1（试跑）",
+    "code": "s = \"Python\"\nprint(s[0], s[1], s[5])    # P y n\nprint(s[-1], s[-2])        # n o\nprint(len(s))              # 6",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[2] 字符串：索引、切片与转义 代码块3",
+    "code": "a = \"Py\"\nprint(a + \"thon\", a * 3)\nprint(\"th\" in \"Python\", \"z\" in \"Python\")\nprint(len(\"中文abc\"))       # 5，按字符计数"
+  },
+  {
+    "kind": "run",
+    "name": "types[2] 字符串：索引、切片与转义 代码块3（试跑）",
+    "code": "a = \"Py\"\nprint(a + \"thon\", a * 3)\nprint(\"th\" in \"Python\", \"z\" in \"Python\")\nprint(len(\"中文abc\"))       # 5，按字符计数",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[2] 字符串：索引、切片与转义 代码块4",
+    "code": "print(\"第一行\\n第二行\")\nprint(\"姓名\\t成绩\")\nprint(\"C:\\\\data\\\\info.txt\")\nprint(r\"C:\\data\\info.txt\")\nprint(\"他说：\\\"你好\\\"\")"
+  },
+  {
+    "kind": "run",
+    "name": "types[2] 字符串：索引、切片与转义 代码块4（试跑）",
+    "code": "print(\"第一行\\n第二行\")\nprint(\"姓名\\t成绩\")\nprint(\"C:\\\\data\\\\info.txt\")\nprint(r\"C:\\data\\info.txt\")\nprint(\"他说：\\\"你好\\\"\")",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[2] 字符串：索引、切片与转义 代码块6",
+    "code": "s = \"abc\"\n# s[0] = \"X\"          # TypeError: 'str' object does not support item assignment\n\nprint(\"X\" + s[1:])             # Xbc，拼接出新串\n\nchars = list(s)\nchars[0] = \"X\"\nprint(\"\".join(chars))          # Xbc"
+  },
+  {
+    "kind": "run",
+    "name": "types[2] 字符串：索引、切片与转义 代码块6（试跑）",
+    "code": "s = \"abc\"\n# s[0] = \"X\"          # TypeError: 'str' object does not support item assignment\n\nprint(\"X\" + s[1:])             # Xbc，拼接出新串\n\nchars = list(s)\nchars[0] = \"X\"\nprint(\"\".join(chars))          # Xbc",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "types[2] 字符串：索引、切片与转义 练习3",
+    "code": "s = \"东华大学\"\nprint(len(s))\nprint(s[0] + s[-1])\nprint(s[1:3])\nprint(s * 2)",
+    "stdin": "",
+    "expected": "4\n东学\n华大\n东华大学东华大学",
+    "files": {}
+  },
+  {
+    "kind": "compile",
+    "name": "types[3] 字符串处理方法 代码块1",
+    "code": "print(len(\"Python\"), len(\"\"))\nprint(len([1, 2, 3]), len({\"a\": 1}))\nprint(str(3.14) + \" 分\")"
+  },
+  {
+    "kind": "run",
+    "name": "types[3] 字符串处理方法 代码块1（试跑）",
+    "code": "print(len(\"Python\"), len(\"\"))\nprint(len([1, 2, 3]), len({\"a\": 1}))\nprint(str(3.14) + \" 分\")",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[3] 字符串处理方法 代码块3",
+    "code": "line = \"  苹果,香蕉,  梨  \"\nprint(line.strip().split(\",\"))     # ['苹果', '香蕉', '  梨']\nprint(\"  a b   c \".split())        # ['a', 'b', 'c']\n\nwords = [\"2026\", \"12\", \"15\"]\nprint(\"-\".join(words))             # 2026-12-15\nprint(\"\".join([\"a\", \"b\", \"c\"]))    # abc"
+  },
+  {
+    "kind": "run",
+    "name": "types[3] 字符串处理方法 代码块3（试跑）",
+    "code": "line = \"  苹果,香蕉,  梨  \"\nprint(line.strip().split(\",\"))     # ['苹果', '香蕉', '  梨']\nprint(\"  a b   c \".split())        # ['a', 'b', 'c']\n\nwords = [\"2026\", \"12\", \"15\"]\nprint(\"-\".join(words))             # 2026-12-15\nprint(\"\".join([\"a\", \"b\", \"c\"]))    # abc",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[3] 字符串处理方法 代码块4",
+    "code": "print(\"  hi  \".strip() + \"|\")\nprint(\"xxhixx\".strip(\"x\"))        # hi\nprint(\"abchibca\".strip(\"abc\"))    # hi，两端所有 a/b/c 都被削掉\nprint(\"line\\n\".rstrip())"
+  },
+  {
+    "kind": "run",
+    "name": "types[3] 字符串处理方法 代码块4（试跑）",
+    "code": "print(\"  hi  \".strip() + \"|\")\nprint(\"xxhixx\".strip(\"x\"))        # hi\nprint(\"abchibca\".strip(\"abc\"))    # hi，两端所有 a/b/c 都被削掉\nprint(\"line\\n\".rstrip())",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[3] 字符串处理方法 代码块6",
+    "code": "line = \"  张三 , 92 \\n\"\n\nprint(line.strip())                  # \"张三 , 92\"\nparts = line.strip().split(\",\")\nprint(parts)                         # ['张三 ', ' 92']\n\nname = parts[0].strip()\nscore = int(parts[1].strip())\nprint(name, score)"
+  },
+  {
+    "kind": "run",
+    "name": "types[3] 字符串处理方法 代码块6（试跑）",
+    "code": "line = \"  张三 , 92 \\n\"\n\nprint(line.strip())                  # \"张三 , 92\"\nparts = line.strip().split(\",\")\nprint(parts)                         # ['张三 ', ' 92']\n\nname = parts[0].strip()\nscore = int(parts[1].strip())\nprint(name, score)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "types[3] 字符串处理方法 练习3",
+    "code": "s = \" Hello, Python World \"\nprint(s.strip())\nprint(s.strip().split(\", \")[1].upper())\nprint(\"banana\".count(\"na\"), \"banana\".find(\"na\"))",
+    "stdin": "",
+    "expected": "Hello, Python World\nPYTHON WORLD\n2 2",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "types[3] 字符串处理方法 练习4（参考实现）",
+    "code": "sentence = input(\"请输入一句英文：\")\n\nwords = sentence.split()\nprint(\"单词个数：\", len(words))\n\ncapitalized = []\nfor w in words:\n    capitalized.append(w[0].upper() + w[1:])\n\nprint(\" \".join(capitalized))",
+    "stdin": "hello python world",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[4] 列表：增删改查与排序 代码块1",
+    "code": "scores = [88, 92, 75]\nprint(scores[0], scores[-1])\nprint(scores[0:2])\nscores[0] = 90\nscores[1:3] = [93, 80]     # 切片赋值，长度可变\nprint(scores)"
+  },
+  {
+    "kind": "run",
+    "name": "types[4] 列表：增删改查与排序 代码块1（试跑）",
+    "code": "scores = [88, 92, 75]\nprint(scores[0], scores[-1])\nprint(scores[0:2])\nscores[0] = 90\nscores[1:3] = [93, 80]     # 切片赋值，长度可变\nprint(scores)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[4] 列表：增删改查与排序 代码块2",
+    "code": "nums = [1, 2, 3]\nnums.append([4, 5])\nprint(nums)          # [1, 2, 3, [4, 5]]\n\nnums = [1, 2, 3]\nnums.extend([4, 5])\nprint(nums)          # [1, 2, 3, 4, 5]\n\nnums.insert(1, 99)\nprint(nums)          # [1, 99, 2, 3, 4, 5]"
+  },
+  {
+    "kind": "run",
+    "name": "types[4] 列表：增删改查与排序 代码块2（试跑）",
+    "code": "nums = [1, 2, 3]\nnums.append([4, 5])\nprint(nums)          # [1, 2, 3, [4, 5]]\n\nnums = [1, 2, 3]\nnums.extend([4, 5])\nprint(nums)          # [1, 2, 3, 4, 5]\n\nnums.insert(1, 99)\nprint(nums)          # [1, 99, 2, 3, 4, 5]",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[4] 列表：增删改查与排序 代码块4",
+    "code": "nums = [3, 1, 4, 1, 5]\nnums.sort()\nprint(nums)                  # [1, 1, 3, 4, 5]\n\nnums.sort(reverse=True)\nprint(nums)                  # [5, 4, 3, 1, 1]\n\noriginal = [3, 1, 4]\nnew = sorted(original)\nprint(original, new)         # [3, 1, 4] [1, 3, 4]\n\nwords = [\"apple\", \"Pear\", \"banana\"]\nprint(sorted(words, key=str.lower))"
+  },
+  {
+    "kind": "run",
+    "name": "types[4] 列表：增删改查与排序 代码块4（试跑）",
+    "code": "nums = [3, 1, 4, 1, 5]\nnums.sort()\nprint(nums)                  # [1, 1, 3, 4, 5]\n\nnums.sort(reverse=True)\nprint(nums)                  # [5, 4, 3, 1, 1]\n\noriginal = [3, 1, 4]\nnew = sorted(original)\nprint(original, new)         # [3, 1, 4] [1, 3, 4]\n\nwords = [\"apple\", \"Pear\", \"banana\"]\nprint(sorted(words, key=str.lower))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[4] 列表：增删改查与排序 代码块5",
+    "code": "a = [1, 2]\nb = a[:]\nb.append(3)\nprint(a, b)          # [1, 2] [1, 2, 3]\n\nnested = [[1, 2], [3, 4]]\nshallow = nested[:]\nshallow[0].append(99)\nprint(nested)        # [[1, 2, 99], [3, 4]]，内层仍共享"
+  },
+  {
+    "kind": "run",
+    "name": "types[4] 列表：增删改查与排序 代码块5（试跑）",
+    "code": "a = [1, 2]\nb = a[:]\nb.append(3)\nprint(a, b)          # [1, 2] [1, 2, 3]\n\nnested = [[1, 2], [3, 4]]\nshallow = nested[:]\nshallow[0].append(99)\nprint(nested)        # [[1, 2, 99], [3, 4]]，内层仍共享",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "types[4] 列表：增删改查与排序 练习3",
+    "code": "ls = [10, 20, 30, 20]\nls.remove(20)\nprint(ls)\nprint(ls.pop(), ls)\nprint(ls.index(30))",
+    "stdin": "",
+    "expected": "[10, 30, 20]\n20 [10, 30]\n1",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "types[4] 列表：增删改查与排序 练习4（参考实现）",
+    "code": "nums = [int(x) for x in input(\"输入若干整数：\").split()]\n\nunique = []\nfor n in nums:\n    if n not in unique:\n        unique.append(n)\n\nunique.sort(reverse=True)\nprint(unique)",
+    "stdin": "5 3 5 7 3 9",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[5] 元组与序列通用操作 代码块1",
+    "code": "t1 = (1, 2, 3)\nt2 = 1, 2, 3\nt3 = (1,)        # 单元素元组，逗号不能省\nt4 = (1)         # 这不是元组，是整数 1\n\nprint(type(t1), type(t3), type(t4))\nprint(len(t3), t1[0], t1[-1])"
+  },
+  {
+    "kind": "run",
+    "name": "types[5] 元组与序列通用操作 代码块1（试跑）",
+    "code": "t1 = (1, 2, 3)\nt2 = 1, 2, 3\nt3 = (1,)        # 单元素元组，逗号不能省\nt4 = (1)         # 这不是元组，是整数 1\n\nprint(type(t1), type(t3), type(t4))\nprint(len(t3), t1[0], t1[-1])",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[5] 元组与序列通用操作 代码块2",
+    "code": "t = (1, 2, 3)\n# t[0] = 9        # TypeError\n\nt2 = ([1, 2], 3)\nt2[0].append(99)\nprint(t2)         # ([1, 2, 99], 3)"
+  },
+  {
+    "kind": "run",
+    "name": "types[5] 元组与序列通用操作 代码块2（试跑）",
+    "code": "t = (1, 2, 3)\n# t[0] = 9        # TypeError\n\nt2 = ([1, 2], 3)\nt2[0].append(99)\nprint(t2)         # ([1, 2, 99], 3)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[5] 元组与序列通用操作 代码块4",
+    "code": "point = (3, 5)\nx, y = point\nprint(x, y)\n\ndef min_max(nums):\n    return min(nums), max(nums)\n\nlo, hi = min_max([4, 2, 9])\nprint(lo, hi)"
+  },
+  {
+    "kind": "run",
+    "name": "types[5] 元组与序列通用操作 代码块4（试跑）",
+    "code": "point = (3, 5)\nx, y = point\nprint(x, y)\n\ndef min_max(nums):\n    return min(nums), max(nums)\n\nlo, hi = min_max([4, 2, 9])\nprint(lo, hi)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[5] 元组与序列通用操作 代码块5",
+    "code": "pos = {(0, 0): \"原点\", (1, 2): \"点A\"}\nprint(pos[(1, 2)])\nprint((1, 2) in {(1, 2), (3, 4)})\n# bad = {[1, 2]: \"x\"}   # TypeError，列表不能作为集合元素"
+  },
+  {
+    "kind": "run",
+    "name": "types[5] 元组与序列通用操作 代码块5（试跑）",
+    "code": "pos = {(0, 0): \"原点\", (1, 2): \"点A\"}\nprint(pos[(1, 2)])\nprint((1, 2) in {(1, 2), (3, 4)})\n# bad = {[1, 2]: \"x\"}   # TypeError，列表不能作为集合元素",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "types[5] 元组与序列通用操作 练习3",
+    "code": "t = (3, 1, 4, 1, 5)\nprint(len(t), t.count(1), t.index(4))\nprint(max(t), min(t), sum(t))\nprint(t[1:4])",
+    "stdin": "",
+    "expected": "5 2 2\n5 1 14\n(1, 4, 1)",
+    "files": {}
+  },
+  {
+    "kind": "compile",
+    "name": "types[6] 集合：去重与关系运算 代码块1",
+    "code": "s = {1, 2, 3, 3, 2}\nprint(s)              # {1, 2, 3}\nprint(type(set()), type({}))\nprint(len(s), 2 in s)"
+  },
+  {
+    "kind": "run",
+    "name": "types[6] 集合：去重与关系运算 代码块1（试跑）",
+    "code": "s = {1, 2, 3, 3, 2}\nprint(s)              # {1, 2, 3}\nprint(type(set()), type({}))\nprint(len(s), 2 in s)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[6] 集合：去重与关系运算 代码块3",
+    "code": "s = {1, 2, 3}\ns.add(4)\ns.discard(99)          # 不报错\nprint(s, len(s))\n\na, b = {1, 2}, {1, 2, 3}\nprint(a <= b, a >= b, a.isdisjoint({9}))"
+  },
+  {
+    "kind": "run",
+    "name": "types[6] 集合：去重与关系运算 代码块3（试跑）",
+    "code": "s = {1, 2, 3}\ns.add(4)\ns.discard(99)          # 不报错\nprint(s, len(s))\n\na, b = {1, 2}, {1, 2, 3}\nprint(a <= b, a >= b, a.isdisjoint({9}))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[6] 集合：去重与关系运算 代码块4",
+    "code": "nums = [3, 1, 3, 2, 1]\nprint(set(nums))                 # 顺序不保证\nprint(sorted(set(nums)))         # 需要顺序就先排序\n\nteam_a = {\"小林\", \"小周\", \"小吴\"}\nteam_b = {\"小周\", \"小郑\"}\nprint(\"两个队都有的：\", team_a & team_b)"
+  },
+  {
+    "kind": "run",
+    "name": "types[6] 集合：去重与关系运算 代码块4（试跑）",
+    "code": "nums = [3, 1, 3, 2, 1]\nprint(set(nums))                 # 顺序不保证\nprint(sorted(set(nums)))         # 需要顺序就先排序\n\nteam_a = {\"小林\", \"小周\", \"小吴\"}\nteam_b = {\"小周\", \"小郑\"}\nprint(\"两个队都有的：\", team_a & team_b)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[6] 集合：去重与关系运算 代码块5",
+    "code": "ls = [3, 1, 3, 2, 1]\nprint(list(set(ls)))                 # 顺序不可控\nprint(list(dict.fromkeys(ls)))       # [3, 1, 2]，保序去重\n\ns = set(ls)\nprint(len(s), 3 in s)"
+  },
+  {
+    "kind": "run",
+    "name": "types[6] 集合：去重与关系运算 代码块5（试跑）",
+    "code": "ls = [3, 1, 3, 2, 1]\nprint(list(set(ls)))                 # 顺序不可控\nprint(list(dict.fromkeys(ls)))       # [3, 1, 2]，保序去重\n\ns = set(ls)\nprint(len(s), 3 in s)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "types[6] 集合：去重与关系运算 练习3",
+    "code": "a = {1, 2, 3, 4}\nb = {3, 4, 5}\nprint(len(a & b), len(a | b), len(a - b))\nprint(a.isdisjoint({7, 8}))",
+    "stdin": "",
+    "expected": "2 5 2\nTrue",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "types[6] 集合：去重与关系运算 练习4（参考实现）",
+    "code": "class_a = [\"小林\", \"小周\", \"小吴\", \"小周\"]\nclass_b = [\"小周\", \"小郑\", \"小林\"]\n\na, b = set(class_a), set(class_b)\nprint(\"两个班都报：\", a & b)\nprint(\"只报一个班：\", a ^ b)\nprint(\"总人数：\", len(a | b))",
+    "stdin": "",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[7] 字典：键值映射与遍历 代码块1",
+    "code": "student = {\"181100001\": \"彭一\", \"181100002\": \"许二\"}\nprint(student[\"181100001\"])\n\nstudent[\"181100003\"] = \"王三\"     # 新增\nstudent[\"181100001\"] = \"彭一一\"   # 修改\nprint(student)\n\ndel student[\"181100002\"]\nprint(len(student))"
+  },
+  {
+    "kind": "run",
+    "name": "types[7] 字典：键值映射与遍历 代码块1（试跑）",
+    "code": "student = {\"181100001\": \"彭一\", \"181100002\": \"许二\"}\nprint(student[\"181100001\"])\n\nstudent[\"181100003\"] = \"王三\"     # 新增\nstudent[\"181100001\"] = \"彭一一\"   # 修改\nprint(student)\n\ndel student[\"181100002\"]\nprint(len(student))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[7] 字典：键值映射与遍历 代码块2",
+    "code": "d = {\"a\": 1}\nprint(d.get(\"a\"), d.get(\"b\"), d.get(\"b\", 0))\n\ncounts = {}\nfor ch in \"banana\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts)"
+  },
+  {
+    "kind": "run",
+    "name": "types[7] 字典：键值映射与遍历 代码块2（试跑）",
+    "code": "d = {\"a\": 1}\nprint(d.get(\"a\"), d.get(\"b\"), d.get(\"b\", 0))\n\ncounts = {}\nfor ch in \"banana\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[7] 字典：键值映射与遍历 代码块3",
+    "code": "score = {\"小林\": 92, \"小周\": 88, \"小吴\": 95}\n\nfor k in score:\n    print(k, end=\" \")\nprint()\n\nfor k, v in score.items():\n    print(k, v)\n\nprint(sorted(score.items(), key=lambda x: x[1], reverse=True))"
+  },
+  {
+    "kind": "run",
+    "name": "types[7] 字典：键值映射与遍历 代码块3（试跑）",
+    "code": "score = {\"小林\": 92, \"小周\": 88, \"小吴\": 95}\n\nfor k in score:\n    print(k, end=\" \")\nprint()\n\nfor k, v in score.items():\n    print(k, v)\n\nprint(sorted(score.items(), key=lambda x: x[1], reverse=True))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[7] 字典：键值映射与遍历 代码块5",
+    "code": "d = {\"name\": \"小林\", \"scores\": [90, 85]}\nd[(\"2026\", \"期末\")] = 92          # 元组做键\nprint(d[\"scores\"][0])\nprint(d[(\"2026\", \"期末\")])\n\n# d[[1, 2]] = 3                   # TypeError，列表不能作为键"
+  },
+  {
+    "kind": "run",
+    "name": "types[7] 字典：键值映射与遍历 代码块5（试跑）",
+    "code": "d = {\"name\": \"小林\", \"scores\": [90, 85]}\nd[(\"2026\", \"期末\")] = 92          # 元组做键\nprint(d[\"scores\"][0])\nprint(d[(\"2026\", \"期末\")])\n\n# d[[1, 2]] = 3                   # TypeError，列表不能作为键",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "types[7] 字典：键值映射与遍历 代码块6",
+    "code": "text = \"苹果 香蕉 苹果 梨 苹果\"\ncount = {}\n\nfor word in text.split():\n    count[word] = count.get(word, 0) + 1\n\nprint(count)\nprint(count.get(\"西瓜\", 0))\n\nfor k, v in count.items():\n    print(k, v)"
+  },
+  {
+    "kind": "run",
+    "name": "types[7] 字典：键值映射与遍历 代码块6（试跑）",
+    "code": "text = \"苹果 香蕉 苹果 梨 苹果\"\ncount = {}\n\nfor word in text.split():\n    count[word] = count.get(word, 0) + 1\n\nprint(count)\nprint(count.get(\"西瓜\", 0))\n\nfor k, v in count.items():\n    print(k, v)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "types[7] 字典：键值映射与遍历 练习3",
+    "code": "d = {\"a\": 1, \"b\": 2}\nd[\"c\"] = 3\nprint(len(d), \"a\" in d, 1 in d)\nprint(list(d.keys()))\n\ncounts = {}\nfor ch in \"hello\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts[\"l\"])",
+    "stdin": "",
+    "expected": "3 True False\n['a', 'b', 'c']\n2",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "types[7] 字典：键值映射与遍历 练习4（参考实现）",
+    "code": "sentence = input(\"请输入一句英文：\")\n\ncounts = {}\nfor word in sentence.split():\n    counts[word] = counts.get(word, 0) + 1\n\nitems = sorted(counts.items(), key=lambda x: (-x[1], x[0]))\nfor word, n in items:\n    print(word, n)",
+    "stdin": "the cat and the dog and the bird",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[0] 三种基本结构 代码块1",
+    "code": "print(\"第一步：读入数据\")\nr = 2\narea = 3.14159 * r ** 2\nprint(\"第二步：算出面积\", area)\nprint(\"第三步：输出结果\")"
+  },
+  {
+    "kind": "run",
+    "name": "control[0] 三种基本结构 代码块1（试跑）",
+    "code": "print(\"第一步：读入数据\")\nr = 2\narea = 3.14159 * r ** 2\nprint(\"第二步：算出面积\", area)\nprint(\"第三步：输出结果\")",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[0] 三种基本结构 代码块4",
+    "code": "score = 85\n\nif score >= 60:\n    print(\"及格\")        # 缩进 4 格，属于 if\n    print(\"可以继续下一门\")\nprint(\"统计结束\")        # 不缩进，属于最外层，一定执行"
+  },
+  {
+    "kind": "run",
+    "name": "control[0] 三种基本结构 代码块4（试跑）",
+    "code": "score = 85\n\nif score >= 60:\n    print(\"及格\")        # 缩进 4 格，属于 if\n    print(\"可以继续下一门\")\nprint(\"统计结束\")        # 不缩进，属于最外层，一定执行",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[0] 三种基本结构 代码块5",
+    "code": "# ① Input：读入半径\nr = float(input(\"半径：\"))\n\n# ② Process：算面积\narea = 3.14159 * r * r\n\n# ③ Output：按格式输出\nprint(\"面积：{:.2f}\".format(area))"
+  },
+  {
+    "kind": "run",
+    "name": "control[0] 三种基本结构 代码块5（试跑）",
+    "code": "# ① Input：读入半径\nr = float(input(\"半径：\"))\n\n# ② Process：算面积\narea = 3.14159 * r * r\n\n# ③ Output：按格式输出\nprint(\"面积：{:.2f}\".format(area))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "control[0] 三种基本结构 练习2",
+    "code": "x = 5\nif x > 3:\n    print(\"A\")\nprint(\"B\")",
+    "stdin": "",
+    "expected": "A\nB",
+    "files": {}
+  },
+  {
+    "kind": "compile",
+    "name": "control[1] 关系运算与逻辑运算 代码块1",
+    "code": "x = 75\nprint(x == 75, x != 75, x >= 60)\nprint(0 < x < 100)          # 链式比较\nprint(\"a\" < \"b\", \"A\" < \"a\") # 字符串按编码比大小"
+  },
+  {
+    "kind": "run",
+    "name": "control[1] 关系运算与逻辑运算 代码块1（试跑）",
+    "code": "x = 75\nprint(x == 75, x != 75, x >= 60)\nprint(0 < x < 100)          # 链式比较\nprint(\"a\" < \"b\", \"A\" < \"a\") # 字符串按编码比大小",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[1] 关系运算与逻辑运算 代码块3",
+    "code": "def check(n):\n    print(\"执行了 check\")\n    return n > 0\n\nprint(False and check(1))   # 不打印“执行了 check”\nprint(True or check(1))     # 同样不执行"
+  },
+  {
+    "kind": "run",
+    "name": "control[1] 关系运算与逻辑运算 代码块3（试跑）",
+    "code": "def check(n):\n    print(\"执行了 check\")\n    return n > 0\n\nprint(False and check(1))   # 不打印“执行了 check”\nprint(True or check(1))     # 同样不执行",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[1] 关系运算与逻辑运算 代码块4",
+    "code": "values = [0, \"\", [], {}, None, False, \"0\", [0]]\nfor v in values:\n    print(repr(v), \"→\", bool(v))"
+  },
+  {
+    "kind": "run",
+    "name": "control[1] 关系运算与逻辑运算 代码块4（试跑）",
+    "code": "values = [0, \"\", [], {}, None, False, \"0\", [0]]\nfor v in values:\n    print(repr(v), \"→\", bool(v))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[1] 关系运算与逻辑运算 代码块5",
+    "code": "x = 5\nprint(1 < x < 10)        # True\nprint(1 < x < 5)         # False\n\nscore = 85\nprint(60 <= score < 70)  # False\nprint(0 <= score <= 100) # True"
+  },
+  {
+    "kind": "run",
+    "name": "control[1] 关系运算与逻辑运算 代码块5（试跑）",
+    "code": "x = 5\nprint(1 < x < 10)        # True\nprint(1 < x < 5)         # False\n\nscore = 85\nprint(60 <= score < 70)  # False\nprint(0 <= score <= 100) # True",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[1] 关系运算与逻辑运算 代码块6",
+    "code": "print(0 or \"默认\")        # 默认\nprint(\"\" or \"空串兜底\")   # 空串兜底\nprint(\"a\" and 3)          # 3\nprint(3 and 0)            # 0\nprint(None or [])         # []\n\nname = \"\" or \"匿名\"\nprint(name)"
+  },
+  {
+    "kind": "run",
+    "name": "control[1] 关系运算与逻辑运算 代码块6（试跑）",
+    "code": "print(0 or \"默认\")        # 默认\nprint(\"\" or \"空串兜底\")   # 空串兜底\nprint(\"a\" and 3)          # 3\nprint(3 and 0)            # 0\nprint(None or [])         # []\n\nname = \"\" or \"匿名\"\nprint(name)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "control[1] 关系运算与逻辑运算 练习3",
+    "code": "x = 10\nprint(0 < x < 20)\nprint(bool(\"0\"), bool([]), bool([0]))\nprint(not (x == 10))",
+    "stdin": "",
+    "expected": "True\nTrue False True\nFalse",
+    "files": {}
+  },
+  {
+    "kind": "compile",
+    "name": "control[2] 分支结构：if / elif / else 代码块1",
+    "code": "score = 58\n\nif score >= 60:\n    print(\"及格\")\nelse:\n    print(\"不及格\")"
+  },
+  {
+    "kind": "run",
+    "name": "control[2] 分支结构：if / elif / else 代码块1（试跑）",
+    "code": "score = 58\n\nif score >= 60:\n    print(\"及格\")\nelse:\n    print(\"不及格\")",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[2] 分支结构：if / elif / else 代码块2",
+    "code": "score = 92\n\nif score >= 90:\n    level = \"优秀\"\nelif score >= 80:\n    level = \"良好\"\nelif score >= 60:\n    level = \"及格\"\nelse:\n    level = \"不及格\"\n\nprint(level)"
+  },
+  {
+    "kind": "run",
+    "name": "control[2] 分支结构：if / elif / else 代码块2（试跑）",
+    "code": "score = 92\n\nif score >= 90:\n    level = \"优秀\"\nelif score >= 80:\n    level = \"良好\"\nelif score >= 60:\n    level = \"及格\"\nelse:\n    level = \"不及格\"\n\nprint(level)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[2] 分支结构：if / elif / else 代码块3",
+    "code": "age = 20\nmember = True\n\nif age >= 18:\n    if member:\n        print(\"成人会员票 80 元\")\n    else:\n        print(\"成人票 100 元\")\nelse:\n    print(\"儿童票 50 元\")"
+  },
+  {
+    "kind": "run",
+    "name": "control[2] 分支结构：if / elif / else 代码块3（试跑）",
+    "code": "age = 20\nmember = True\n\nif age >= 18:\n    if member:\n        print(\"成人会员票 80 元\")\n    else:\n        print(\"成人票 100 元\")\nelse:\n    print(\"儿童票 50 元\")",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[2] 分支结构：if / elif / else 代码块5",
+    "code": "score = 58\n\nresult = \"及格\" if score >= 60 else \"不及格\"\nprint(result)\n\nprint(\"偶数\" if score % 2 == 0 else \"奇数\")\n\n# 等价于\nif score >= 60:\n    result = \"及格\"\nelse:\n    result = \"不及格\""
+  },
+  {
+    "kind": "run",
+    "name": "control[2] 分支结构：if / elif / else 代码块5（试跑）",
+    "code": "score = 58\n\nresult = \"及格\" if score >= 60 else \"不及格\"\nprint(result)\n\nprint(\"偶数\" if score % 2 == 0 else \"奇数\")\n\n# 等价于\nif score >= 60:\n    result = \"及格\"\nelse:\n    result = \"不及格\"",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "control[2] 分支结构：if / elif / else 练习3",
+    "code": "for score in [95, 85, 72, 40]:\n    if score >= 90:\n        print(score, \"优秀\")\n    elif score >= 80:\n        print(score, \"良好\")\n    elif score >= 60:\n        print(score, \"及格\")\n    else:\n        print(score, \"不及格\")",
+    "stdin": "",
+    "expected": "95 优秀\n85 良好\n72 及格\n40 不及格",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "control[2] 分支结构：if / elif / else 练习4（参考实现）",
+    "code": "score = eval(input(\"请输入成绩：\"))\n\nif score < 0 or score > 100:\n    print(\"成绩无效\")\nelif score >= 90:\n    print(\"优秀\")\nelif score >= 80:\n    print(\"良好\")\nelif score >= 70:\n    print(\"中等\")\nelif score >= 60:\n    print(\"及格\")\nelse:\n    print(\"不及格\")",
+    "stdin": "85",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[3] for 循环与 range 代码块1",
+    "code": "for ch in \"DHU\":\n    print(ch)\n\nfor name in [\"小林\", \"小周\"]:\n    print(\"你好，\", name)\n\nfor k in {\"a\": 1, \"b\": 2}:\n    print(k)          # 遍历字典默认拿到键"
+  },
+  {
+    "kind": "run",
+    "name": "control[3] for 循环与 range 代码块1（试跑）",
+    "code": "for ch in \"DHU\":\n    print(ch)\n\nfor name in [\"小林\", \"小周\"]:\n    print(\"你好，\", name)\n\nfor k in {\"a\": 1, \"b\": 2}:\n    print(k)          # 遍历字典默认拿到键",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[3] for 循环与 range 代码块3",
+    "code": "scores = [59, 72, 88]\n\nfor s in scores:\n    s = s + 1          # 只改了临时变量，列表不变\nprint(scores)          # [59, 72, 88]\n\nfor i in range(len(scores)):\n    scores[i] = scores[i] + 1\nprint(scores)          # [60, 73, 89]"
+  },
+  {
+    "kind": "run",
+    "name": "control[3] for 循环与 range 代码块3（试跑）",
+    "code": "scores = [59, 72, 88]\n\nfor s in scores:\n    s = s + 1          # 只改了临时变量，列表不变\nprint(scores)          # [59, 72, 88]\n\nfor i in range(len(scores)):\n    scores[i] = scores[i] + 1\nprint(scores)          # [60, 73, 89]",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[3] for 循环与 range 代码块4",
+    "code": "target = 7\nfor n in [2, 4, 6, 8]:\n    if n == target:\n        print(\"找到了\", n)\n        break\nelse:\n    print(\"没找到\", target)\n\nfor i in range(1, 4):\n    for j in range(1, i + 1):\n        print(\"{}*{}={}\".format(j, i, i * j), end=\" \")\n    print()"
+  },
+  {
+    "kind": "run",
+    "name": "control[3] for 循环与 range 代码块4（试跑）",
+    "code": "target = 7\nfor n in [2, 4, 6, 8]:\n    if n == target:\n        print(\"找到了\", n)\n        break\nelse:\n    print(\"没找到\", target)\n\nfor i in range(1, 4):\n    for j in range(1, i + 1):\n        print(\"{}*{}={}\".format(j, i, i * j), end=\" \")\n    print()",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[3] for 循环与 range 代码块5",
+    "code": "nums = [72, 95, 88, 60]\n\ntotal = 0\ncount = 0\nbiggest = nums[0]\n\nfor n in nums:\n    total += n\n    if n >= 60:\n        count += 1\n    if n > biggest:\n        biggest = n\n\nprint(total, count, biggest)"
+  },
+  {
+    "kind": "run",
+    "name": "control[3] for 循环与 range 代码块5（试跑）",
+    "code": "nums = [72, 95, 88, 60]\n\ntotal = 0\ncount = 0\nbiggest = nums[0]\n\nfor n in nums:\n    total += n\n    if n >= 60:\n        count += 1\n    if n > biggest:\n        biggest = n\n\nprint(total, count, biggest)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "control[3] for 循环与 range 练习3",
+    "code": "total = 0\nfor i in range(1, 6):\n    total += i\nprint(total)\n\nfor i in range(3, 0, -1):\n    print(i, end=\" \")",
+    "stdin": "",
+    "expected": "15\n3 2 1 ",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "control[3] for 循环与 range 练习4（参考实现）",
+    "code": "n = eval(input(\"请输入 n：\"))\n\ncount = 0\nfor i in range(1, n + 1):\n    if i % 3 == 0 and i % 5 != 0:\n        print(i, end=\" \")\n        count += 1\n\nprint()\nprint(\"个数：\", count)",
+    "stdin": "20",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[4] while 循环与死循环 代码块1",
+    "code": "i = 1\nwhile i <= 5:\n    print(i, end=\" \")\n    i += 1\nprint()\nprint(\"循环结束时 i =\", i)"
+  },
+  {
+    "kind": "run",
+    "name": "control[4] while 循环与死循环 代码块1（试跑）",
+    "code": "i = 1\nwhile i <= 5:\n    print(i, end=\" \")\n    i += 1\nprint()\nprint(\"循环结束时 i =\", i)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[4] while 循环与死循环 代码块2",
+    "code": "# 死循环示例（不要运行）\n# i = 1\n# while i <= 5:\n#     print(i)        # i 一直是 1，永远停不下来"
+  },
+  {
+    "kind": "run",
+    "name": "control[4] while 循环与死循环 代码块2（试跑）",
+    "code": "# 死循环示例（不要运行）\n# i = 1\n# while i <= 5:\n#     print(i)        # i 一直是 1，永远停不下来",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[4] while 循环与死循环 代码块3",
+    "code": "total = 0\nwhile True:\n    s = input(\"输入数字（直接回车结束）：\")\n    if s == \"\":\n        break\n    total += eval(s)\n\nprint(\"合计：\", total)"
+  },
+  {
+    "kind": "run",
+    "name": "control[4] while 循环与死循环 代码块3（试跑）",
+    "code": "total = 0\nwhile True:\n    s = input(\"输入数字（直接回车结束）：\")\n    if s == \"\":\n        break\n    total += eval(s)\n\nprint(\"合计：\", total)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[4] while 循环与死循环 代码块4",
+    "code": "n = 1234\nwhile n > 0:\n    print(n % 10, end=\" \")   # 从个位开始逐位输出\n    n //= 10\n\ncount = 0\nwhile count < 3:\n    count += 1\nprint(\"\\ncount =\", count)"
+  },
+  {
+    "kind": "run",
+    "name": "control[4] while 循环与死循环 代码块4（试跑）",
+    "code": "n = 1234\nwhile n > 0:\n    print(n % 10, end=\" \")   # 从个位开始逐位输出\n    n //= 10\n\ncount = 0\nwhile count < 3:\n    count += 1\nprint(\"\\ncount =\", count)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[4] while 循环与死循环 代码块6",
+    "code": "n = 12345\ntotal = 0\ncount = 0\n\nwhile n > 0:\n    digit = n % 10      # 取最后一位\n    total += digit\n    count += 1\n    n = n // 10         # 去掉最后一位\n\nprint(total, count)     # 15 5"
+  },
+  {
+    "kind": "run",
+    "name": "control[4] while 循环与死循环 代码块6（试跑）",
+    "code": "n = 12345\ntotal = 0\ncount = 0\n\nwhile n > 0:\n    digit = n % 10      # 取最后一位\n    total += digit\n    count += 1\n    n = n // 10         # 去掉最后一位\n\nprint(total, count)     # 15 5",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "control[4] while 循环与死循环 练习3",
+    "code": "n = 100\ncount = 0\nwhile n > 1:\n    n = n // 2\n    count += 1\nprint(count, n)",
+    "stdin": "",
+    "expected": "6 1",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "control[4] while 循环与死循环 练习4（参考实现）",
+    "code": "n = eval(input(\"请输入一个正整数：\"))\n\nif n < 2:\n    print(n, \"不是素数\")\nelse:\n    i = 2\n    is_prime = True\n    while i < n:\n        if n % i == 0:\n            is_prime = False\n            break\n        i += 1\n\n    if is_prime:\n        print(n, \"是素数\")\n    else:\n        print(n, \"不是素数\")",
+    "stdin": "97",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[5] break、continue 与循环嵌套 代码块1",
+    "code": "for i in range(1, 10):\n    if i == 4:\n        break\n    print(i, end=\" \")     # 1 2 3\nprint(\"\\n循环结束\")"
+  },
+  {
+    "kind": "run",
+    "name": "control[5] break、continue 与循环嵌套 代码块1（试跑）",
+    "code": "for i in range(1, 10):\n    if i == 4:\n        break\n    print(i, end=\" \")     # 1 2 3\nprint(\"\\n循环结束\")",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[5] break、continue 与循环嵌套 代码块2",
+    "code": "for i in range(1, 10):\n    if i % 2 == 0:\n        continue\n    print(i, end=\" \")     # 1 3 5 7 9\n\ntotal = 0\nfor i in range(1, 101):\n    if i % 3 == 0 or i % 5 == 0:\n        continue\n    total += i\nprint(\"\\n不被 3 或 5 整除的数之和：\", total)"
+  },
+  {
+    "kind": "run",
+    "name": "control[5] break、continue 与循环嵌套 代码块2（试跑）",
+    "code": "for i in range(1, 10):\n    if i % 2 == 0:\n        continue\n    print(i, end=\" \")     # 1 3 5 7 9\n\ntotal = 0\nfor i in range(1, 101):\n    if i % 3 == 0 or i % 5 == 0:\n        continue\n    total += i\nprint(\"\\n不被 3 或 5 整除的数之和：\", total)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[5] break、continue 与循环嵌套 代码块3",
+    "code": "for i in range(1, 6):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()          # 每行结束换行\n\nfor i in range(1, 10):\n    for j in range(1, i + 1):\n        print(\"{}*{}={:<3}\".format(j, i, i * j), end=\"\")\n    print()"
+  },
+  {
+    "kind": "run",
+    "name": "control[5] break、continue 与循环嵌套 代码块3（试跑）",
+    "code": "for i in range(1, 6):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()          # 每行结束换行\n\nfor i in range(1, 10):\n    for j in range(1, i + 1):\n        print(\"{}*{}={:<3}\".format(j, i, i * j), end=\"\")\n    print()",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[5] break、continue 与循环嵌套 代码块4",
+    "code": "matrix = [[1, 2], [3, 4]]\nfor row in matrix:\n    for value in row:\n        print(value, end=\" \")\n    print()\n\nnums = [3, 5, 3, 7, 5]\nfor i in range(len(nums)):\n    for j in range(i + 1, len(nums)):\n        if nums[i] == nums[j]:\n            print(\"重复：\", nums[i])"
+  },
+  {
+    "kind": "run",
+    "name": "control[5] break、continue 与循环嵌套 代码块4（试跑）",
+    "code": "matrix = [[1, 2], [3, 4]]\nfor row in matrix:\n    for value in row:\n        print(value, end=\" \")\n    print()\n\nnums = [3, 5, 3, 7, 5]\nfor i in range(len(nums)):\n    for j in range(i + 1, len(nums)):\n        if nums[i] == nums[j]:\n            print(\"重复：\", nums[i])",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[5] break、continue 与循环嵌套 代码块5",
+    "code": "for i in range(3):\n    for j in range(3):\n        if j == 1:\n            break\n        print(i, j)\n# 输出 (0,0) (1,0) (2,0)：内层每次都在 j=1 时退出，\n# 但外层三轮照样跑完"
+  },
+  {
+    "kind": "run",
+    "name": "control[5] break、continue 与循环嵌套 代码块5（试跑）",
+    "code": "for i in range(3):\n    for j in range(3):\n        if j == 1:\n            break\n        print(i, j)\n# 输出 (0,0) (1,0) (2,0)：内层每次都在 j=1 时退出，\n# 但外层三轮照样跑完",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[5] break、continue 与循环嵌套 代码块6",
+    "code": "nums = [3, -1, 8, -5, 6]\ntotal = 0\n\nfor n in nums:\n    if n < 0:\n        continue        # 跳过负数\n    total += n\nprint(total)            # 17\n\nfor n in nums:\n    if n == 100:\n        print(\"找到了\")\n        break\nelse:\n    print(\"没找到 100\")"
+  },
+  {
+    "kind": "run",
+    "name": "control[5] break、continue 与循环嵌套 代码块6（试跑）",
+    "code": "nums = [3, -1, 8, -5, 6]\ntotal = 0\n\nfor n in nums:\n    if n < 0:\n        continue        # 跳过负数\n    total += n\nprint(total)            # 17\n\nfor n in nums:\n    if n == 100:\n        print(\"找到了\")\n        break\nelse:\n    print(\"没找到 100\")",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "control[5] break、continue 与循环嵌套 练习3",
+    "code": "count = 0\nfor i in range(3):\n    for j in range(3):\n        if j == 2:\n            break\n        count += 1\nprint(count)",
+    "stdin": "",
+    "expected": "6",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "control[5] break、continue 与循环嵌套 练习4（参考实现）",
+    "code": "for i in range(1, 6):\n    print(\"*\" * i)\n\nfor i in range(5, 0, -1):\n    print(\"*\" * i)",
+    "stdin": "",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[6] 错误、异常与调试 代码块2",
+    "code": "try:\n    n = eval(input(\"请输入一个整数：\"))\n    print(100 / n)\nexcept ZeroDivisionError:\n    print(\"除数不能为 0\")\nexcept (ValueError, NameError):\n    print(\"输入的不是数字\")\nexcept Exception as e:\n    print(\"其他错误：\", e)\nelse:\n    print(\"计算完成\")\nfinally:\n    print(\"程序结束\")"
+  },
+  {
+    "kind": "run",
+    "name": "control[6] 错误、异常与调试 代码块2（试跑）",
+    "code": "try:\n    n = eval(input(\"请输入一个整数：\"))\n    print(100 / n)\nexcept ZeroDivisionError:\n    print(\"除数不能为 0\")\nexcept (ValueError, NameError):\n    print(\"输入的不是数字\")\nexcept Exception as e:\n    print(\"其他错误：\", e)\nelse:\n    print(\"计算完成\")\nfinally:\n    print(\"程序结束\")",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[6] 错误、异常与调试 代码块4",
+    "code": "def average(nums):\n    assert len(nums) > 0, \"列表不能为空\"\n    return sum(nums) / len(nums)\n\nprint(average([1, 2, 3]))\n# print(average([]))   # AssertionError: 列表不能为空"
+  },
+  {
+    "kind": "run",
+    "name": "control[6] 错误、异常与调试 代码块4（试跑）",
+    "code": "def average(nums):\n    assert len(nums) > 0, \"列表不能为空\"\n    return sum(nums) / len(nums)\n\nprint(average([1, 2, 3]))\n# print(average([]))   # AssertionError: 列表不能为空",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "control[6] 错误、异常与调试 代码块6",
+    "code": "try:\n    n = int(\"12\")\nexcept ValueError:\n    print(\"转换失败\")\nelse:\n    print(\"转换成功\", n)      # 会执行\nfinally:\n    print(\"无论如何都执行\")    # 一定执行\n\ntry:\n    n = int(\"abc\")\nexcept ValueError as error:\n    print(\"出错：\", error)"
+  },
+  {
+    "kind": "run",
+    "name": "control[6] 错误、异常与调试 代码块6（试跑）",
+    "code": "try:\n    n = int(\"12\")\nexcept ValueError:\n    print(\"转换失败\")\nelse:\n    print(\"转换成功\", n)      # 会执行\nfinally:\n    print(\"无论如何都执行\")    # 一定执行\n\ntry:\n    n = int(\"abc\")\nexcept ValueError as error:\n    print(\"出错：\", error)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "control[6] 错误、异常与调试 练习3",
+    "code": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"除数不能为 0\")\nfinally:\n    print(\"结束\")",
+    "stdin": "",
+    "expected": "除数不能为 0\n结束",
+    "files": {}
+  },
+  {
+    "kind": "compile",
+    "name": "functions[0] 函数：给逻辑一个名字 代码块1",
+    "code": "def sing():\n    print(\"祝你生日快乐\")\n    print(\"祝你生日快乐\")\n\nsing()      # 调用才会执行\nsing()"
+  },
+  {
+    "kind": "run",
+    "name": "functions[0] 函数：给逻辑一个名字 代码块1（试跑）",
+    "code": "def sing():\n    print(\"祝你生日快乐\")\n    print(\"祝你生日快乐\")\n\nsing()      # 调用才会执行\nsing()",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[0] 函数：给逻辑一个名字 代码块3",
+    "code": "def hello():\n    print(\"你好\")\n\ndef greet(name):\n    print(\"你好，\" + name)\n\ndef get_pi():\n    return 3.14159\n\ndef add(a, b):\n    return a + b\n\nhello()\ngreet(\"小林\")\nprint(get_pi())\nprint(add(3, 4))"
+  },
+  {
+    "kind": "run",
+    "name": "functions[0] 函数：给逻辑一个名字 代码块3（试跑）",
+    "code": "def hello():\n    print(\"你好\")\n\ndef greet(name):\n    print(\"你好，\" + name)\n\ndef get_pi():\n    return 3.14159\n\ndef add(a, b):\n    return a + b\n\nhello()\ngreet(\"小林\")\nprint(get_pi())\nprint(add(3, 4))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[0] 函数：给逻辑一个名字 代码块5",
+    "code": "def greet():\n    print(\"你好\")\n\nsay = greet        # 不起新名字，只是多一个标签\nsay()              # 你好\n\ndef run_twice(func):\n    func()\n    func()\n\nrun_twice(greet)   # 打印两次\n\nprint(type(greet)) # <class 'function'>"
+  },
+  {
+    "kind": "run",
+    "name": "functions[0] 函数：给逻辑一个名字 代码块5（试跑）",
+    "code": "def greet():\n    print(\"你好\")\n\nsay = greet        # 不起新名字，只是多一个标签\nsay()              # 你好\n\ndef run_twice(func):\n    func()\n    func()\n\nrun_twice(greet)   # 打印两次\n\nprint(type(greet)) # <class 'function'>",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[0] 函数：给逻辑一个名字 代码块6",
+    "code": "def area(r):\n    \"\"\"返回半径为 r 的圆面积。\"\"\"\n    return 3.14159 * r * r\n\nprint(area(2))\nprint(area.__doc__)"
+  },
+  {
+    "kind": "run",
+    "name": "functions[0] 函数：给逻辑一个名字 代码块6（试跑）",
+    "code": "def area(r):\n    \"\"\"返回半径为 r 的圆面积。\"\"\"\n    return 3.14159 * r * r\n\nprint(area(2))\nprint(area.__doc__)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "functions[0] 函数：给逻辑一个名字 练习3",
+    "code": "def show(x):\n    print(\"执行\", x)\n\nprint(\"开始\")\nshow(1)\nshow(2)\nprint(\"结束\")",
+    "stdin": "",
+    "expected": "开始\n执行 1\n执行 2\n结束",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "functions[0] 函数：给逻辑一个名字 练习4（参考实现）",
+    "code": "def print_line(n):\n    print(\"-\" * n)\n\nprint_line(20)\nprint(\"成绩单\")\nprint_line(20)",
+    "stdin": "",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[1] 参数：形参与实参 代码块1",
+    "code": "def add(a, b):\n    a = a + 1          # 只改形参，不影响外部\n    return a + b\n\nx = 10\nprint(add(x, 5), x)    # 16 10"
+  },
+  {
+    "kind": "run",
+    "name": "functions[1] 参数：形参与实参 代码块1（试跑）",
+    "code": "def add(a, b):\n    a = a + 1          # 只改形参，不影响外部\n    return a + b\n\nx = 10\nprint(add(x, 5), x)    # 16 10",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[1] 参数：形参与实参 代码块2",
+    "code": "def info(name, age, city):\n    print(name, age, city)\n\ninfo(\"小林\", 20, \"上海\")\ninfo(city=\"上海\", name=\"小林\", age=20)\ninfo(\"小林\", age=20, city=\"上海\")\n# info(age=20, \"小林\", \"上海\")   # 语法错误"
+  },
+  {
+    "kind": "run",
+    "name": "functions[1] 参数：形参与实参 代码块2（试跑）",
+    "code": "def info(name, age, city):\n    print(name, age, city)\n\ninfo(\"小林\", 20, \"上海\")\ninfo(city=\"上海\", name=\"小林\", age=20)\ninfo(\"小林\", age=20, city=\"上海\")\n# info(age=20, \"小林\", \"上海\")   # 语法错误",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[1] 参数：形参与实参 代码块3",
+    "code": "def greet(name, msg=\"你好\"):\n    print(msg + \"，\" + name)\n\ngreet(\"小林\")\ngreet(\"小林\", \"早上好\")\n\ndef bad(item, box=[]):        # 不要这么写\n    box.append(item)\n    return box\n\nprint(bad(1), bad(2))          # [1, 2] [1, 2]，共用同一个列表\n\ndef good(item, box=None):\n    if box is None:\n        box = []\n    box.append(item)\n    return box\n\nprint(good(1), good(2))        # [1] [2]"
+  },
+  {
+    "kind": "run",
+    "name": "functions[1] 参数：形参与实参 代码块3（试跑）",
+    "code": "def greet(name, msg=\"你好\"):\n    print(msg + \"，\" + name)\n\ngreet(\"小林\")\ngreet(\"小林\", \"早上好\")\n\ndef bad(item, box=[]):        # 不要这么写\n    box.append(item)\n    return box\n\nprint(bad(1), bad(2))          # [1, 2] [1, 2]，共用同一个列表\n\ndef good(item, box=None):\n    if box is None:\n        box = []\n    box.append(item)\n    return box\n\nprint(good(1), good(2))        # [1] [2]",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[1] 参数：形参与实参 代码块4",
+    "code": "def total(*args):\n    print(\"收到：\", args)\n    return sum(args)\n\nprint(total(1, 2, 3))\nprint(total())\n\ndef show(**kwargs):\n    for k, v in kwargs.items():\n        print(k, \"=\", v)\n\nshow(name=\"小林\", age=20)\n\ndef mixed(a, *args, **kwargs):\n    print(a, args, kwargs)\n\nmixed(1, 2, 3, x=10, y=20)"
+  },
+  {
+    "kind": "run",
+    "name": "functions[1] 参数：形参与实参 代码块4（试跑）",
+    "code": "def total(*args):\n    print(\"收到：\", args)\n    return sum(args)\n\nprint(total(1, 2, 3))\nprint(total())\n\ndef show(**kwargs):\n    for k, v in kwargs.items():\n        print(k, \"=\", v)\n\nshow(name=\"小林\", age=20)\n\ndef mixed(a, *args, **kwargs):\n    print(a, args, kwargs)\n\nmixed(1, 2, 3, x=10, y=20)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[1] 参数：形参与实参 代码块5",
+    "code": "def rebind(n):\n    n = 100          # 只是让局部名字指向新对象\n\ndef mutate(ls):\n    ls.append(100)   # 原地修改，外部可见\n\na = 1\nrebind(a)\nprint(a)             # 1\n\nb = [1]\nmutate(b)\nprint(b)             # [1, 100]"
+  },
+  {
+    "kind": "run",
+    "name": "functions[1] 参数：形参与实参 代码块5（试跑）",
+    "code": "def rebind(n):\n    n = 100          # 只是让局部名字指向新对象\n\ndef mutate(ls):\n    ls.append(100)   # 原地修改，外部可见\n\na = 1\nrebind(a)\nprint(a)             # 1\n\nb = [1]\nmutate(b)\nprint(b)             # [1, 100]",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "functions[1] 参数：形参与实参 练习3",
+    "code": "def f(a, b=10, *args):\n    print(a, b, args)\n\nf(1)\nf(1, 2)\nf(1, 2, 3, 4)",
+    "stdin": "",
+    "expected": "1 10 ()\n1 2 ()\n1 2 (3, 4)",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "functions[1] 参数：形参与实参 练习4（参考实现）",
+    "code": "def stats(*nums):\n    if len(nums) == 0:\n        return 0, 0, 0\n    total = sum(nums)\n    return len(nums), total, round(total / len(nums), 2)\n\nprint(stats(1, 2, 3, 4))\nprint(stats())",
+    "stdin": "",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "functions[1] 参数：形参与实参 练习5",
+    "code": "def add(item, box=[]):\n    box.append(item)\n    return box\n\nprint(add(1))\nprint(add(2))",
+    "stdin": "",
+    "expected": "[1]\n[1, 2]",
+    "files": {}
+  },
+  {
+    "kind": "compile",
+    "name": "functions[2] 返回值与作用域 代码块1",
+    "code": "def check(score):\n    if score < 0:\n        return \"无效\"\n    if score >= 60:\n        return \"及格\"\n    return \"不及格\"\n\nprint(check(-5), check(80), check(50))\n\ndef no_return():\n    print(\"只打印，不返回\")\n\nr = no_return()\nprint(r)          # None"
+  },
+  {
+    "kind": "run",
+    "name": "functions[2] 返回值与作用域 代码块1（试跑）",
+    "code": "def check(score):\n    if score < 0:\n        return \"无效\"\n    if score >= 60:\n        return \"及格\"\n    return \"不及格\"\n\nprint(check(-5), check(80), check(50))\n\ndef no_return():\n    print(\"只打印，不返回\")\n\nr = no_return()\nprint(r)          # None",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[2] 返回值与作用域 代码块2",
+    "code": "def divmod_like(a, b):\n    return a // b, a % b\n\nq, r = divmod_like(17, 5)\nprint(q, r)          # 3 2\n\nresult = divmod_like(17, 5)\nprint(result, result[0])"
+  },
+  {
+    "kind": "run",
+    "name": "functions[2] 返回值与作用域 代码块2（试跑）",
+    "code": "def divmod_like(a, b):\n    return a // b, a % b\n\nq, r = divmod_like(17, 5)\nprint(q, r)          # 3 2\n\nresult = divmod_like(17, 5)\nprint(result, result[0])",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[2] 返回值与作用域 代码块3",
+    "code": "count = 0\n\ndef show():\n    print(count)      # 可以读全局变量\n\ndef add_one():\n    count = 1         # 这里创建了一个新的局部变量\n    print(count)\n\nshow()\nadd_one()\nprint(count)          # 仍是 0"
+  },
+  {
+    "kind": "run",
+    "name": "functions[2] 返回值与作用域 代码块3（试跑）",
+    "code": "count = 0\n\ndef show():\n    print(count)      # 可以读全局变量\n\ndef add_one():\n    count = 1         # 这里创建了一个新的局部变量\n    print(count)\n\nshow()\nadd_one()\nprint(count)          # 仍是 0",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[2] 返回值与作用域 代码块4",
+    "code": "total = 0\n\ndef add(n):\n    global total\n    total += n\n\nadd(5)\nadd(3)\nprint(total)          # 8"
+  },
+  {
+    "kind": "run",
+    "name": "functions[2] 返回值与作用域 代码块4（试跑）",
+    "code": "total = 0\n\ndef add(n):\n    global total\n    total += n\n\nadd(5)\nadd(3)\nprint(total)          # 8",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[2] 返回值与作用域 代码块5",
+    "code": "def f1():\n    pass\n\ndef f2():\n    return\n\ndef f3(n):\n    if n > 0:\n        return \"正数\"\n\nprint(f1())    # None\nprint(f2())    # None\nprint(f3(-1))  # None"
+  },
+  {
+    "kind": "run",
+    "name": "functions[2] 返回值与作用域 代码块5（试跑）",
+    "code": "def f1():\n    pass\n\ndef f2():\n    return\n\ndef f3(n):\n    if n > 0:\n        return \"正数\"\n\nprint(f1())    # None\nprint(f2())    # None\nprint(f3(-1))  # None",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "functions[2] 返回值与作用域 练习3",
+    "code": "x = 10\n\ndef change():\n    x = 20\n    return x\n\nprint(change())\nprint(x)\n\ny = [1, 2]\ndef modify():\n    y.append(3)\n\nmodify()\nprint(y)",
+    "stdin": "",
+    "expected": "20\n10\n[1, 2, 3]",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "functions[2] 返回值与作用域 练习5",
+    "code": "def f(n):\n    if n > 0:\n        return \"正数\"\n\nprint(f(1))\nprint(f(-1))",
+    "stdin": "",
+    "expected": "正数\nNone",
+    "files": {}
+  },
+  {
+    "kind": "compile",
+    "name": "functions[3] 递归：函数调用自己 代码块1",
+    "code": "def factorial(n):\n    if n == 0 or n == 1:      # 终止条件\n        return 1\n    return n * factorial(n - 1)  # 递推关系\n\nprint(factorial(5))            # 120"
+  },
+  {
+    "kind": "run",
+    "name": "functions[3] 递归：函数调用自己 代码块1（试跑）",
+    "code": "def factorial(n):\n    if n == 0 or n == 1:      # 终止条件\n        return 1\n    return n * factorial(n - 1)  # 递推关系\n\nprint(factorial(5))            # 120",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[3] 递归：函数调用自己 代码块2",
+    "code": "def factorial(n):\n    print(\"进入\", n)\n    if n == 1:\n        print(\"返回\", 1)\n        return 1\n    result = n * factorial(n - 1)\n    print(\"返回\", result)\n    return result\n\nprint(factorial(3))"
+  },
+  {
+    "kind": "run",
+    "name": "functions[3] 递归：函数调用自己 代码块2（试跑）",
+    "code": "def factorial(n):\n    print(\"进入\", n)\n    if n == 1:\n        print(\"返回\", 1)\n        return 1\n    result = n * factorial(n - 1)\n    print(\"返回\", result)\n    return result\n\nprint(factorial(3))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[3] 递归：函数调用自己 代码块3",
+    "code": "def fib(n):\n    if n <= 2:\n        return 1\n    return fib(n - 1) + fib(n - 2)\n\nprint([fib(i) for i in range(1, 9)])\n\ndef hanoi(n, a, b, c):\n    if n == 1:\n        print(a, \"->\", c)\n        return\n    hanoi(n - 1, a, c, b)\n    print(a, \"->\", c)\n    hanoi(n - 1, b, a, c)\n\nhanoi(3, \"A\", \"B\", \"C\")"
+  },
+  {
+    "kind": "run",
+    "name": "functions[3] 递归：函数调用自己 代码块3（试跑）",
+    "code": "def fib(n):\n    if n <= 2:\n        return 1\n    return fib(n - 1) + fib(n - 2)\n\nprint([fib(i) for i in range(1, 9)])\n\ndef hanoi(n, a, b, c):\n    if n == 1:\n        print(a, \"->\", c)\n        return\n    hanoi(n - 1, a, c, b)\n    print(a, \"->\", c)\n    hanoi(n - 1, b, a, c)\n\nhanoi(3, \"A\", \"B\", \"C\")",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[3] 递归：函数调用自己 代码块5",
+    "code": "def fact_loop(n):\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n\ndef fact_rec(n):\n    if n == 1:\n        return 1\n    return n * fact_rec(n - 1)\n\nprint(fact_loop(5), fact_rec(5))"
+  },
+  {
+    "kind": "run",
+    "name": "functions[3] 递归：函数调用自己 代码块5（试跑）",
+    "code": "def fact_loop(n):\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n\ndef fact_rec(n):\n    if n == 1:\n        return 1\n    return n * fact_rec(n - 1)\n\nprint(fact_loop(5), fact_rec(5))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[3] 递归：函数调用自己 代码块6",
+    "code": "import sys\nprint(sys.getrecursionlimit())    # 通常是 1000\n\ndef down(n):\n    if n == 0:\n        return\n    down(n - 1)\n\ndown(500)     # 正常\n# down(5000)  # RecursionError: maximum recursion depth exceeded"
+  },
+  {
+    "kind": "run",
+    "name": "functions[3] 递归：函数调用自己 代码块6（试跑）",
+    "code": "import sys\nprint(sys.getrecursionlimit())    # 通常是 1000\n\ndef down(n):\n    if n == 0:\n        return\n    down(n - 1)\n\ndown(500)     # 正常\n# down(5000)  # RecursionError: maximum recursion depth exceeded",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "functions[3] 递归：函数调用自己 练习3",
+    "code": "def f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)\n\nprint(f(4))\nprint(f(1))",
+    "stdin": "",
+    "expected": "10\n1",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "functions[3] 递归：函数调用自己 练习4（参考实现）",
+    "code": "def reverse_num(n):\n    if n < 10:\n        return str(n)\n    return str(n % 10) + reverse_num(n // 10)\n\ndef digit_sum(n):\n    if n < 10:\n        return n\n    return n % 10 + digit_sum(n // 10)\n\nprint(reverse_num(1234))\nprint(digit_sum(1234))",
+    "stdin": "",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "functions[3] 递归：函数调用自己 练习5",
+    "code": "def f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)\n\nprint(f(4))",
+    "stdin": "",
+    "expected": "24",
+    "files": {}
+  },
+  {
+    "kind": "compile",
+    "name": "functions[4] 模块、包与第三方库 代码块1",
+    "code": "import math\nprint(math.sqrt(9))\n\nfrom math import sqrt\nprint(sqrt(9))\n\nimport random as rd\nprint(rd.randint(1, 6))"
+  },
+  {
+    "kind": "run",
+    "name": "functions[4] 模块、包与第三方库 代码块1（试跑）",
+    "code": "import math\nprint(math.sqrt(9))\n\nfrom math import sqrt\nprint(sqrt(9))\n\nimport random as rd\nprint(rd.randint(1, 6))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "functions[4] 模块、包与第三方库 代码块4",
+    "code": "def main():\n    print(\"程序开始运行\")\n\nif __name__ == \"__main__\":\n    main()"
+  },
+  {
+    "kind": "run",
+    "name": "functions[4] 模块、包与第三方库 代码块4（试跑）",
+    "code": "def main():\n    print(\"程序开始运行\")\n\nif __name__ == \"__main__\":\n    main()",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[0] 文件与编码基础 代码块2",
+    "code": "text = \"东华\"\nprint(len(text))                 # 2 个字符\nprint(len(text.encode(\"utf-8\"))) # 6 个字节\nprint(len(text.encode(\"gbk\")))   # 4 个字节"
+  },
+  {
+    "kind": "run",
+    "name": "files[0] 文件与编码基础 代码块2（试跑）",
+    "code": "text = \"东华\"\nprint(len(text))                 # 2 个字符\nprint(len(text.encode(\"utf-8\"))) # 6 个字节\nprint(len(text.encode(\"gbk\")))   # 4 个字节",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[0] 文件与编码基础 代码块3",
+    "code": "# 三种等价写法\npath1 = \"D:\\\\python7\\\\file.txt\"\npath2 = \"D:/python7/file.txt\"\npath3 = r\"D:\\python7\\file.txt\"\nprint(path1)\nprint(path2)\nprint(path3)"
+  },
+  {
+    "kind": "run",
+    "name": "files[0] 文件与编码基础 代码块3（试跑）",
+    "code": "# 三种等价写法\npath1 = \"D:\\\\python7\\\\file.txt\"\npath2 = \"D:/python7/file.txt\"\npath3 = r\"D:\\python7\\file.txt\"\nprint(path1)\nprint(path2)\nprint(path3)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[0] 文件与编码基础 代码块5",
+    "code": "# 报错示例（Windows 上打开 UTF-8 文件）\n# open(\"data.txt\", \"r\")   # 可能抛 UnicodeDecodeError\n\n# 正确写法：显式声明编码\nwith open(\"data.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())\n\n# 实在不确定编码时，可以忽略无法解码的字节（会丢字，慎用）\n# open(\"data.txt\", \"r\", encoding=\"utf-8\", errors=\"ignore\")"
+  },
+  {
+    "kind": "run",
+    "name": "files[0] 文件与编码基础 代码块5（试跑）",
+    "code": "# 报错示例（Windows 上打开 UTF-8 文件）\n# open(\"data.txt\", \"r\")   # 可能抛 UnicodeDecodeError\n\n# 正确写法：显式声明编码\nwith open(\"data.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())\n\n# 实在不确定编码时，可以忽略无法解码的字节（会丢字，慎用）\n# open(\"data.txt\", \"r\", encoding=\"utf-8\", errors=\"ignore\")",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "data.txt": "小林,92\n小周,88\n小吴,95\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "files[0] 文件与编码基础 练习3",
+    "code": "s = \"AB中\"\nprint(len(s))\nprint(len(s.encode(\"utf-8\")))\nprint(len(s.encode(\"gbk\")))",
+    "stdin": "",
+    "expected": "3\n5\n4",
+    "files": {}
+  },
+  {
+    "kind": "compile",
+    "name": "files[1] open()：路径、模式与编码 代码块1",
+    "code": "f = open(\"scores.txt\", \"r\", encoding=\"utf-8\")\ncontent = f.read()\nprint(content)\nf.close()"
+  },
+  {
+    "kind": "run",
+    "name": "files[1] open()：路径、模式与编码 代码块1（试跑）",
+    "code": "f = open(\"scores.txt\", \"r\", encoding=\"utf-8\")\ncontent = f.read()\nprint(content)\nf.close()",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "scores.txt": "小林,92\n小周,88\n小吴,95\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[1] open()：路径、模式与编码 代码块3",
+    "code": "# 手动关闭\nf = open(\"scores.txt\", \"r\", encoding=\"utf-8\")\nfor line in f:\n    print(line.strip())\nf.close()\n\n# 自动关闭（推荐）\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\nprint(len(lines))"
+  },
+  {
+    "kind": "run",
+    "name": "files[1] open()：路径、模式与编码 代码块3（试跑）",
+    "code": "# 手动关闭\nf = open(\"scores.txt\", \"r\", encoding=\"utf-8\")\nfor line in f:\n    print(line.strip())\nf.close()\n\n# 自动关闭（推荐）\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\nprint(len(lines))",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "scores.txt": "小林,92\n小周,88\n小吴,95\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[1] open()：路径、模式与编码 代码块5",
+    "code": "import os\n\nprint(os.getcwd())                     # 当前工作目录\n\npath = os.path.join(\"data\", \"scores.txt\")\nprint(path)                            # data\\scores.txt\n\nif os.path.exists(path):\n    with open(path, \"r\", encoding=\"utf-8\") as f:\n        print(f.read())\nelse:\n    print(\"文件不存在：\", path)"
+  },
+  {
+    "kind": "run",
+    "name": "files[1] open()：路径、模式与编码 代码块5（试跑）",
+    "code": "import os\n\nprint(os.getcwd())                     # 当前工作目录\n\npath = os.path.join(\"data\", \"scores.txt\")\nprint(path)                            # data\\scores.txt\n\nif os.path.exists(path):\n    with open(path, \"r\", encoding=\"utf-8\") as f:\n        print(f.read())\nelse:\n    print(\"文件不存在：\", path)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "files[1] open()：路径、模式与编码 练习3",
+    "code": "with open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\nprint(len(lines))\nprint(lines[0].strip())\nprint(lines[0].strip().split(\",\"))",
+    "stdin": "",
+    "expected": "3\n小林,92\n['小林', '92']",
+    "files": {
+      "scores.txt": "小林,92\n小周,88\n小吴,95\n"
+    }
+  },
+  {
+    "kind": "run",
+    "name": "files[1] open()：路径、模式与编码 练习4（参考实现）",
+    "code": "with open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal_chars = 0\nfor line in lines:\n    total_chars += len(line.strip())\n\nprint(\"行数：\", len(lines))\nprint(\"字符数：\", total_chars)",
+    "stdin": "",
+    "files": {
+      "scores.txt": "小林,92\n小周,88\n小吴,95\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[2] 读取文件：四种方式 代码块1",
+    "code": "with open(\"poem.txt\", \"r\", encoding=\"utf-8\") as f:\n    text = f.read()\n\nprint(text)\nprint(len(text))"
+  },
+  {
+    "kind": "run",
+    "name": "files[2] 读取文件：四种方式 代码块1（试跑）",
+    "code": "with open(\"poem.txt\", \"r\", encoding=\"utf-8\") as f:\n    text = f.read()\n\nprint(text)\nprint(len(text))",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "poem.txt": "床前明月光\n疑是地上霜\n举头望明月\n低头思故乡\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[2] 读取文件：四种方式 代码块2",
+    "code": "with open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\nprint(lines)\nfor line in lines:\n    print(line.strip())"
+  },
+  {
+    "kind": "run",
+    "name": "files[2] 读取文件：四种方式 代码块2（试跑）",
+    "code": "with open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\nprint(lines)\nfor line in lines:\n    print(line.strip())",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "scores.txt": "小林,92\n小周,88\n小吴,95\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[2] 读取文件：四种方式 代码块3",
+    "code": "count = 0\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        if line.strip():\n            count += 1\nprint(\"非空行数：\", count)"
+  },
+  {
+    "kind": "run",
+    "name": "files[2] 读取文件：四种方式 代码块3（试跑）",
+    "code": "count = 0\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        if line.strip():\n            count += 1\nprint(\"非空行数：\", count)",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "scores.txt": "小林,92\n小周,88\n小吴,95\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[2] 读取文件：四种方式 代码块4",
+    "code": "with open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.readline().strip())\n    print(f.readline().strip())\n\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    f.read()\n    print(\"再读一次：\", repr(f.read()))\n    f.seek(0)\n    print(\"回到开头：\", f.readline().strip())"
+  },
+  {
+    "kind": "run",
+    "name": "files[2] 读取文件：四种方式 代码块4（试跑）",
+    "code": "with open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.readline().strip())\n    print(f.readline().strip())\n\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    f.read()\n    print(\"再读一次：\", repr(f.read()))\n    f.seek(0)\n    print(\"回到开头：\", f.readline().strip())",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "scores.txt": "小林,92\n小周,88\n小吴,95\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[2] 读取文件：四种方式 代码块6",
+    "code": "count = 0\ntotal = 0\n\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        line = line.strip()          # 去掉换行与首尾空格\n        if not line:                 # 跳过空行\n            continue\n        parts = line.split(\",\")\n        score = int(parts[1])\n        count += 1\n        total += score\n\nprint(\"人数：\", count)\nprint(\"平均分：{:.2f}\".format(total / count))"
+  },
+  {
+    "kind": "run",
+    "name": "files[2] 读取文件：四种方式 代码块6（试跑）",
+    "code": "count = 0\ntotal = 0\n\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        line = line.strip()          # 去掉换行与首尾空格\n        if not line:                 # 跳过空行\n            continue\n        parts = line.split(\",\")\n        score = int(parts[1])\n        count += 1\n        total += score\n\nprint(\"人数：\", count)\nprint(\"平均分：{:.2f}\".format(total / count))",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "scores.txt": "小林,92\n小周,88\n小吴,95\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[2] 读取文件：四种方式 代码块7",
+    "code": "with open(\"data.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()        # 指针跑到末尾\n    rest = f.readlines()      # []\n    f.seek(0)                 # 回到开头\n    lines = f.readlines()     # 这次才有内容\n\nprint(len(content), len(rest), len(lines))"
+  },
+  {
+    "kind": "run",
+    "name": "files[2] 读取文件：四种方式 代码块7（试跑）",
+    "code": "with open(\"data.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()        # 指针跑到末尾\n    rest = f.readlines()      # []\n    f.seek(0)                 # 回到开头\n    lines = f.readlines()     # 这次才有内容\n\nprint(len(content), len(rest), len(lines))",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "data.txt": "第一行\n第二行\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "files[2] 读取文件：四种方式 练习3",
+    "code": "with open(\"data.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\nprint(len(lines), len(lines[0]))\nprint(repr(lines[0]))",
+    "stdin": "",
+    "expected": "2 4\n'abc\\n'",
+    "files": {
+      "data.txt": "abc\ndef\n"
+    }
+  },
+  {
+    "kind": "run",
+    "name": "files[2] 读取文件：四种方式 练习4（参考实现）",
+    "code": "with open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\ncount = 0\nbest_name = \"\"\nbest_score = -1\n\nfor line in lines:\n    line = line.strip()\n    if not line:\n        continue\n    name, score = line.split(\",\")\n    score = int(score)\n    total += score\n    count += 1\n    if score > best_score:\n        best_score = score\n        best_name = name\n\nprint(\"平均分：{:.2f}\".format(total / count))\nprint(\"最高分：{} {}\".format(best_name, best_score))",
+    "stdin": "",
+    "files": {
+      "scores.txt": "小林,92\n小周,88\n小吴,95\n小郑,76\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "files[2] 读取文件：四种方式 练习5",
+    "code": "with open(\"data.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\nprint(len(lines))\nprint(len(lines[0]), len(lines[0].strip()))",
+    "stdin": "",
+    "expected": "2\n4 3",
+    "files": {
+      "data.txt": "abc\ndef\n"
+    }
+  },
+  {
+    "kind": "compile",
+    "name": "files[3] 清洗、拆分与逐行处理 代码块1",
+    "code": "line = \"  小林, 92 , 男  \\n\"\nparts = line.strip().split(\",\")\nprint(parts)\n\nname = parts[0]\nscore = int(parts[1])\nprint(name, score + 8)"
+  },
+  {
+    "kind": "run",
+    "name": "files[3] 清洗、拆分与逐行处理 代码块1（试跑）",
+    "code": "line = \"  小林, 92 , 男  \\n\"\nparts = line.strip().split(\",\")\nprint(parts)\n\nname = parts[0]\nscore = int(parts[1])\nprint(name, score + 8)",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[3] 清洗、拆分与逐行处理 代码块2",
+    "code": "row1 = \"90 85 77\"\nscores = [int(x) for x in row1.split()]\nprint(scores, sum(scores))\n\nrow2 = \"苹果,500,8.5\"\nname, num, price = row2.split(\",\")\nprint(name, int(num) * float(price))"
+  },
+  {
+    "kind": "run",
+    "name": "files[3] 清洗、拆分与逐行处理 代码块2（试跑）",
+    "code": "row1 = \"90 85 77\"\nscores = [int(x) for x in row1.split()]\nprint(scores, sum(scores))\n\nrow2 = \"苹果,500,8.5\"\nname, num, price = row2.split(\",\")\nprint(name, int(num) * float(price))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[3] 清洗、拆分与逐行处理 代码块3",
+    "code": "with open(\"fruit_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nfor line in lines[1:]:           # 跳过表头\n    line = line.strip()\n    if not line:\n        continue\n    name, num, price = line.split(\",\")\n    total += int(num) * float(price)\n\nprint(\"总销售额：{:.1f}\".format(total))"
+  },
+  {
+    "kind": "run",
+    "name": "files[3] 清洗、拆分与逐行处理 代码块3（试跑）",
+    "code": "with open(\"fruit_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nfor line in lines[1:]:           # 跳过表头\n    line = line.strip()\n    if not line:\n        continue\n    name, num, price = line.split(\",\")\n    total += int(num) * float(price)\n\nprint(\"总销售额：{:.1f}\".format(total))",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "fruit_sales.txt": "水果名称,销售数量,单价\n苹果,500,8.5\n芒果,300,10\n香蕉,1000,4\n火龙果,200,7\n草莓,800,20\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[3] 清洗、拆分与逐行处理 代码块4",
+    "code": "line = \"苹果，500，8.5元\"\nclean = line.replace(\"，\", \",\").replace(\"元\", \"\")\nname, num, price = clean.split(\",\")\nprint(name, float(num) * float(price))"
+  },
+  {
+    "kind": "run",
+    "name": "files[3] 清洗、拆分与逐行处理 代码块4（试跑）",
+    "code": "line = \"苹果，500，8.5元\"\nclean = line.replace(\"，\", \",\").replace(\"元\", \"\")\nname, num, price = clean.split(\",\")\nprint(name, float(num) * float(price))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[3] 清洗、拆分与逐行处理 代码块5",
+    "code": "# 写法一：split（考试常用）\nwith open(\"scores.csv\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        parts = line.strip().split(\",\")\n        print(parts)\n\n# 写法二：csv 模块（更稳）\nimport csv\n\nwith open(\"scores.csv\", \"r\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f)\n    for row in reader:\n        print(row)"
+  },
+  {
+    "kind": "run",
+    "name": "files[3] 清洗、拆分与逐行处理 代码块5（试跑）",
+    "code": "# 写法一：split（考试常用）\nwith open(\"scores.csv\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        parts = line.strip().split(\",\")\n        print(parts)\n\n# 写法二：csv 模块（更稳）\nimport csv\n\nwith open(\"scores.csv\", \"r\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f)\n    for row in reader:\n        print(row)",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "scores.csv": "姓名,语文,数学\n小林,92,88\n小周,85,90\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[3] 清洗、拆分与逐行处理 代码块6",
+    "code": "with open(\"scores.csv\", \"r\", encoding=\"utf-8\") as f:\n    header = f.readline()            # 先吃掉表头\n    for line in f:\n        line = line.strip()\n        if not line:\n            continue\n        parts = [p.strip() for p in line.split(\",\")]\n        if len(parts) < 3:\n            continue                 # 缺列就跳过\n        print(parts[0], int(parts[1]) + int(parts[2]))"
+  },
+  {
+    "kind": "run",
+    "name": "files[3] 清洗、拆分与逐行处理 代码块6（试跑）",
+    "code": "with open(\"scores.csv\", \"r\", encoding=\"utf-8\") as f:\n    header = f.readline()            # 先吃掉表头\n    for line in f:\n        line = line.strip()\n        if not line:\n            continue\n        parts = [p.strip() for p in line.split(\",\")]\n        if len(parts) < 3:\n            continue                 # 缺列就跳过\n        print(parts[0], int(parts[1]) + int(parts[2]))",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "scores.csv": "姓名,语文,数学\n小林,92,88\n\n小周, 85 , 90\n坏行,1\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[3] 清洗、拆分与逐行处理 代码块7",
+    "code": "records = []\n\nwith open(\"raw.csv\", \"r\", encoding=\"utf-8\") as f:\n    next(f)                        # 跳过表头\n    for line in f:\n        line = line.strip()\n        if not line:\n            continue\n        parts = [p.strip() for p in line.split(\",\")]\n        if len(parts) != 3:\n            continue\n        name, subject, score = parts\n        if not score.replace(\".\", \"\", 1).isdigit():\n            continue               # 分数不是数字就跳过\n        records.append((name, subject, float(score)))\n\nprint(len(records))\nprint(records[0])"
+  },
+  {
+    "kind": "run",
+    "name": "files[3] 清洗、拆分与逐行处理 代码块7（试跑）",
+    "code": "records = []\n\nwith open(\"raw.csv\", \"r\", encoding=\"utf-8\") as f:\n    next(f)                        # 跳过表头\n    for line in f:\n        line = line.strip()\n        if not line:\n            continue\n        parts = [p.strip() for p in line.split(\",\")]\n        if len(parts) != 3:\n            continue\n        name, subject, score = parts\n        if not score.replace(\".\", \"\", 1).isdigit():\n            continue               # 分数不是数字就跳过\n        records.append((name, subject, float(score)))\n\nprint(len(records))\nprint(records[0])",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "raw.csv": "姓名,科目,分数\n小林,数学,92\n\n小周, 英语 , 88.5\n坏行,只有两列\n小吴,物理,缺考\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "files[3] 清洗、拆分与逐行处理 练习3",
+    "code": "with open(\"fruit_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\nprint(len(lines))\nprint(lines[1].strip().split(\",\")[0])",
+    "stdin": "",
+    "expected": "6\n苹果",
+    "files": {
+      "fruit_sales.txt": "水果名称,销售数量,单价\n苹果,500,8.5\n芒果,300,10\n香蕉,1000,4\n火龙果,200,7\n草莓,800,20\n"
+    }
+  },
+  {
+    "kind": "run",
+    "name": "files[3] 清洗、拆分与逐行处理 练习4（参考实现）",
+    "code": "with open(\"fruit_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nfor line in lines[1:]:\n    line = line.strip()\n    if not line:\n        continue\n    name, num, price = line.split(\",\")\n    amount = int(num) * float(price)\n    total += amount\n    if amount > 300:\n        print(\"{}：{:.1f} 元\".format(name, amount))\n\nprint(\"总销售额：{:.1f} 元\".format(total))",
+    "stdin": "",
+    "files": {
+      "fruit_sales.txt": "水果名称,销售数量,单价\n苹果,500,8.5\n芒果,300,10\n香蕉,1000,4\n火龙果,200,7\n草莓,800,20\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "files[3] 清洗、拆分与逐行处理 练习5",
+    "code": "with open(\"scores.csv\", \"r\", encoding=\"utf-8\") as f:\n    header = f.readline()\n    n = 0\n    for line in f:\n        line = line.strip()\n        if not line:\n            continue\n        parts = [p.strip() for p in line.split(\",\")]\n        if len(parts) < 3:\n            continue\n        n += 1\nprint(n)",
+    "stdin": "",
+    "expected": "2",
+    "files": {
+      "scores.csv": "姓名,语文,数学\n小林,92,88\n\n小周, 85 , 90\n坏行,1\n"
+    }
+  },
+  {
+    "kind": "compile",
+    "name": "files[4] 写入文件与关闭 代码块1",
+    "code": "with open(\"out.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"第一行\\n\")\n    f.write(\"第二行\\n\")\n    f.write(str(95) + \" 分\\n\")\n\nwith open(\"out.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())"
+  },
+  {
+    "kind": "run",
+    "name": "files[4] 写入文件与关闭 代码块1（试跑）",
+    "code": "with open(\"out.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"第一行\\n\")\n    f.write(\"第二行\\n\")\n    f.write(str(95) + \" 分\\n\")\n\nwith open(\"out.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[4] 写入文件与关闭 代码块2",
+    "code": "lines = [\"小林,92\\n\", \"小周,88\\n\"]\nwith open(\"copy.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.writelines(lines)\n\nwith open(\"copy.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())"
+  },
+  {
+    "kind": "run",
+    "name": "files[4] 写入文件与关闭 代码块2（试跑）",
+    "code": "lines = [\"小林,92\\n\", \"小周,88\\n\"]\nwith open(\"copy.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.writelines(lines)\n\nwith open(\"copy.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[4] 写入文件与关闭 代码块3",
+    "code": "with open(\"log.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"2026-12-15 运行一次\\n\")\n\nwith open(\"log.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())"
+  },
+  {
+    "kind": "run",
+    "name": "files[4] 写入文件与关闭 代码块3（试跑）",
+    "code": "with open(\"log.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"2026-12-15 运行一次\\n\")\n\nwith open(\"log.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[4] 写入文件与关闭 代码块4",
+    "code": "f = open(\"demo.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"内容\")\nf.close()          # 不写这一句，内容可能没落盘\n\nwith open(\"demo.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"\\n追加一行\")   # 自动关闭"
+  },
+  {
+    "kind": "run",
+    "name": "files[4] 写入文件与关闭 代码块4（试跑）",
+    "code": "f = open(\"demo.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"内容\")\nf.close()          # 不写这一句，内容可能没落盘\n\nwith open(\"demo.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"\\n追加一行\")   # 自动关闭",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[4] 写入文件与关闭 代码块5",
+    "code": "rows = [(\"小林\", 92), (\"小周\", 88)]\n\nwith open(\"out.txt\", \"w\", encoding=\"utf-8\") as f:\n    for name, score in rows:\n        f.write(\"{}：{} 分\\n\".format(name, score))\n\nwith open(\"out.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())"
+  },
+  {
+    "kind": "run",
+    "name": "files[4] 写入文件与关闭 代码块5（试跑）",
+    "code": "rows = [(\"小林\", 92), (\"小周\", 88)]\n\nwith open(\"out.txt\", \"w\", encoding=\"utf-8\") as f:\n    for name, score in rows:\n        f.write(\"{}：{} 分\\n\".format(name, score))\n\nwith open(\"out.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[4] 写入文件与关闭 代码块6",
+    "code": "rows = [(\"小林\", 92), (\"小周\", 88)]\n\nwith open(\"result.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"姓名,分数\\n\")                 # 表头自己写\n    for name, score in rows:\n        f.write(\"{},{}\\n\".format(name, score))\n\nwith open(\"result.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())"
+  },
+  {
+    "kind": "run",
+    "name": "files[4] 写入文件与关闭 代码块6（试跑）",
+    "code": "rows = [(\"小林\", 92), (\"小周\", 88)]\n\nwith open(\"result.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"姓名,分数\\n\")                 # 表头自己写\n    for name, score in rows:\n        f.write(\"{},{}\\n\".format(name, score))\n\nwith open(\"result.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "files[4] 写入文件与关闭 练习3",
+    "code": "with open(\"t.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"A\")\n    f.write(\"B\")\n    f.write(\"\\n\")\n    f.write(\"C\")\n\nwith open(\"t.txt\", \"r\", encoding=\"utf-8\") as f:\n    data = f.read()\n\nprint(repr(data))\nprint(len(data))",
+    "stdin": "",
+    "expected": "'AB\\nC'\n4",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "files[4] 写入文件与关闭 练习4（参考实现）",
+    "code": "with open(\"squares.txt\", \"w\", encoding=\"utf-8\") as f:\n    for i in range(1, 11):\n        f.write(\"{},{}\\n\".format(i, i * i))\n\nwith open(\"squares.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())",
+    "stdin": "",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[5] 数据分析实战：成绩、词频与统计 代码块1",
+    "code": "with open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\ncount = 0\npass_count = 0\nbest_name, best_score = \"\", -1\n\nfor line in lines:\n    line = line.strip()\n    if not line:\n        continue\n    name, score = line.split(\",\")\n    score = int(score)\n    total += score\n    count += 1\n    if score >= 60:\n        pass_count += 1\n    if score > best_score:\n        best_name, best_score = name, score\n\nprint(\"人数：\", count)\nprint(\"平均分：{:.2f}\".format(total / count))\nprint(\"最高分：{} {}\".format(best_name, best_score))\nprint(\"及格率：{:.1%}\".format(pass_count / count))"
+  },
+  {
+    "kind": "run",
+    "name": "files[5] 数据分析实战：成绩、词频与统计 代码块1（试跑）",
+    "code": "with open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\ncount = 0\npass_count = 0\nbest_name, best_score = \"\", -1\n\nfor line in lines:\n    line = line.strip()\n    if not line:\n        continue\n    name, score = line.split(\",\")\n    score = int(score)\n    total += score\n    count += 1\n    if score >= 60:\n        pass_count += 1\n    if score > best_score:\n        best_name, best_score = name, score\n\nprint(\"人数：\", count)\nprint(\"平均分：{:.2f}\".format(total / count))\nprint(\"最高分：{} {}\".format(best_name, best_score))\nprint(\"及格率：{:.1%}\".format(pass_count / count))",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "scores.txt": "小林,92\n小周,88\n小吴,95\n小郑,76\n小冯,58\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[5] 数据分析实战：成绩、词频与统计 代码块2",
+    "code": "with open(\"class_scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ndist = {}\nfor line in lines:\n    line = line.strip()\n    if not line:\n        continue\n    cls, score = line.split(\",\")\n    score = int(score)\n    if score >= 90:\n        level = \"优秀\"\n    elif score >= 60:\n        level = \"及格\"\n    else:\n        level = \"不及格\"\n    key = cls + \"-\" + level\n    dist[key] = dist.get(key, 0) + 1\n\nfor k, v in sorted(dist.items()):\n    print(k, v)"
+  },
+  {
+    "kind": "run",
+    "name": "files[5] 数据分析实战：成绩、词频与统计 代码块2（试跑）",
+    "code": "with open(\"class_scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ndist = {}\nfor line in lines:\n    line = line.strip()\n    if not line:\n        continue\n    cls, score = line.split(\",\")\n    score = int(score)\n    if score >= 90:\n        level = \"优秀\"\n    elif score >= 60:\n        level = \"及格\"\n    else:\n        level = \"不及格\"\n    key = cls + \"-\" + level\n    dist[key] = dist.get(key, 0) + 1\n\nfor k, v in sorted(dist.items()):\n    print(k, v)",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "class_scores.txt": "一班,92\n一班,58\n二班,85\n二班,45\n一班,76\n二班,95\n"
+    },
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[5] 数据分析实战：成绩、词频与统计 代码块3",
+    "code": "with open(\"article.txt\", \"r\", encoding=\"utf-8\") as f:\n    text = f.read()\n\ntext = text.lower()\nfor ch in \",.!?;:\\\"'()[]\":\n    text = text.replace(ch, \" \")\n\ncounts = {}\nfor word in text.split():\n    counts[word] = counts.get(word, 0) + 1\n\nitems = sorted(counts.items(), key=lambda x: x[1], reverse=True)\nfor word, n in items[:5]:\n    print(\"{}: {}\".format(word, n))"
+  },
+  {
+    "kind": "run",
+    "name": "files[5] 数据分析实战：成绩、词频与统计 代码块3（试跑）",
+    "code": "with open(\"article.txt\", \"r\", encoding=\"utf-8\") as f:\n    text = f.read()\n\ntext = text.lower()\nfor ch in \",.!?;:\\\"'()[]\":\n    text = text.replace(ch, \" \")\n\ncounts = {}\nfor word in text.split():\n    counts[word] = counts.get(word, 0) + 1\n\nitems = sorted(counts.items(), key=lambda x: x[1], reverse=True)\nfor word, n in items[:5]:\n    print(\"{}: {}\".format(word, n))",
+    "stdin": "",
+    "expected": null,
+    "files": {
+      "article.txt": "Python is simple. Python is powerful. Data analysis with Python is fun, and Python is everywhere."
+    },
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "files[5] 数据分析实战：成绩、词频与统计 代码块5",
+    "code": "rows = [(\"小林\", 92), (\"小周\", 88), (\"小吴\", 95)]\ntotal = sum(score for _, score in rows)\n\nprint(\"{:<8}{:>6}\".format(\"姓名\", \"分数\"))\nfor name, score in rows:\n    print(\"{:<8}{:>6}\".format(name, score))\nprint(\"{:<8}{:>6.1f}\".format(\"平均\", total / len(rows)))"
+  },
+  {
+    "kind": "run",
+    "name": "files[5] 数据分析实战：成绩、词频与统计 代码块5（试跑）",
+    "code": "rows = [(\"小林\", 92), (\"小周\", 88), (\"小吴\", 95)]\ntotal = sum(score for _, score in rows)\n\nprint(\"{:<8}{:>6}\".format(\"姓名\", \"分数\"))\nfor name, score in rows:\n    print(\"{:<8}{:>6}\".format(name, score))\nprint(\"{:<8}{:>6.1f}\".format(\"平均\", total / len(rows)))",
+    "stdin": "",
+    "expected": null,
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "files[5] 数据分析实战：成绩、词频与统计 练习3",
+    "code": "data = [\"一班,90\", \"一班,50\", \"二班,80\"]\ndist = {}\nfor line in data:\n    cls, score = line.split(\",\")\n    score = int(score)\n    level = \"及格\" if score >= 60 else \"不及格\"\n    key = cls + level\n    dist[key] = dist.get(key, 0) + 1\n\nprint(dist)",
+    "stdin": "",
+    "expected": "{'一班及格': 1, '一班不及格': 1, '二班及格': 1}",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "files[5] 数据分析实战：成绩、词频与统计 练习4（参考实现）",
+    "code": "with open(\"article.txt\", \"r\", encoding=\"utf-8\") as f:\n    text = f.read()\n\ntext = text.lower()\nfor ch in \",.!?;:\":\n    text = text.replace(ch, \" \")\n\nwords = text.split()\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\n\nprint(\"总词数：\", len(words))\nprint(\"不同单词数：\", len(counts))\n\nitems = sorted(counts.items(), key=lambda x: (-x[1], x[0]))\nfor w, n in items[:3]:\n    print(w, n)",
+    "stdin": "",
+    "files": {
+      "article.txt": "Python is simple. Python is powerful. Data analysis with Python is fun."
+    },
+    "optional": true
+  },
+  {
+    "kind": "run",
+    "name": "files[5] 数据分析实战：成绩、词频与统计 练习5",
+    "code": "total = 0\nn = 0\n\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        line = line.strip()\n        if not line:\n            continue\n        name, score = line.split(\",\")\n        total += int(score)\n        n += 1\n\nprint(n)\nprint(total)\nprint(\"{:.2f}\".format(total / n))",
+    "stdin": "",
+    "expected": "3\n245\n81.67",
+    "files": {
+      "scores.txt": "小林,92\n小周,58\n小吴,95\n"
+    }
+  },
+  {
+    "kind": "compile",
+    "name": "gui[0] 事件驱动与窗口骨架 代码块2（静态）",
+    "code": "from tkinter import *      # 导入画图库\nroot = Tk()                # 创建一个根窗体，第1个T大写，第2个k小写\nroot.title(\"我的第一个Python窗体\")\nroot.geometry(\"320x240\")   # 注意中间是小写字母x表示乘\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[0] 事件驱动与窗口骨架 代码块3（静态）",
+    "code": "from tkinter import *\n\nroot = Tk()\nroot.title(\"体温筛查\")\nroot.geometry(\"360x240\")\nroot.configure(bg=\"#eef7fb\")\nroot.resizable(False, False)\n\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[0] 事件驱动与窗口骨架 代码块5（静态）",
+    "code": "from tkinter import *\n\nroot = Tk()\nroot.title(\"控件树\")\n\ntop = Frame(root)          # 上区\ntop.pack()\nLabel(top, text=\"上区标题\").pack()\n\nbottom = Frame(root)       # 下区\nbottom.pack()\nLabel(bottom, text=\"下区标题\").pack()\n\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "run",
+    "name": "gui[0] 事件驱动与窗口骨架 练习4（参考实现）",
+    "code": "from tkinter import *\nroot = Tk()\nroot.title(\"测试窗口\")\nroot.geometry(\"300x120\")\n\nlb = Label(root, text=\"Hello GUI\")\nlb.pack()\n\nroot.mainloop()",
+    "stdin": "",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[1] 常用控件：Label、Entry、Button、Text 代码块1（静态）",
+    "code": "lb = Label(root, text=\"提示\", bg=\"#eaf6ff\", fg=\"#1c6ea4\",\n              font=(\"微软雅黑\", 12), width=20, height=2)",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[1] 常用控件：Label、Entry、Button、Text 代码块2（静态）",
+    "code": "lb = Label(root, text=\"请输入姓名\")\nlb.pack()\n\nlb.configure(text=\"已提交\")     # 运行时修改显示内容",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[1] 常用控件：Label、Entry、Button、Text 代码块4（静态）",
+    "code": "def on_click():\n    print(\"被点击了\")\n\nbtn = Button(root, text=\"确定\", command=on_click)\nbtn.pack()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[1] 常用控件：Label、Entry、Button、Text 代码块6（静态）",
+    "code": "from tkinter import *\nroot = Tk()\n\nent = Entry(root)\nent.pack()\nent.insert(0, \"默认文字\")        # 预填内容\n\ntxt = Text(root, height=4)\ntxt.pack()\ntxt.insert(\"1.0\", \"第一行\\n第二行\")\n\ndef show():\n    print(\"Entry：\", ent.get())\n    print(\"Text：\", txt.get(\"1.0\", END).strip())\n\nButton(root, text=\"读取\", command=show).pack()\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "run",
+    "name": "gui[1] 常用控件：Label、Entry、Button、Text 练习4（参考实现）",
+    "code": "from tkinter import *\nroot = Tk()\nroot.title(\"文字同步\")\nroot.geometry(\"320x160\")\n\nent = Entry(root)\nent.pack(pady=8)\n\nlb = Label(root, text=\"等待输入\", fg=\"blue\")\nlb.pack(pady=8)\n\ndef show_text():\n    s = ent.get()\n    if s == \"\":\n        lb.configure(text=\"请输入内容\")\n    else:\n        lb.configure(text=s)\n\nbtn = Button(root, text=\"显示\", command=show_text)\nbtn.pack(pady=8)\n\nroot.mainloop()",
+    "stdin": "",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[2] 布局：pack 与 grid 代码块1（静态）",
+    "code": "from tkinter import *\n\ndef Mysel():\n    choice = var.get()\n    choice_dict = {0: '甲', 1: '乙', 2: '丙'}\n    s = \"您选了{}项\".format(choice_dict[choice])\n    lb.configure(text = s)\n\nroot = Tk()\nroot.title(\"单选GUI\")\nroot.geometry(\"200x200\")\n\nlb = Label(root)\nlb.pack()\n\nvar = IntVar()\n\nrd1 = Radiobutton(root, text=\"甲\", variable=var, value=0, command = Mysel)\nrd1.pack()\n\nrd2 = Radiobutton(root, text=\"乙\", variable=var, value=1, command = Mysel)\nrd2.pack()\n\nrd3 = Radiobutton(root, text=\"丙\", variable=var, value=2, command = Mysel)\nrd3.pack()\n\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[2] 布局：pack 与 grid 代码块2（静态）",
+    "code": "from tkinter import *\n\ndef run1():\n    if CheckVar1.get() == 0 and CheckVar2.get() == 0 and CheckVar3.get() == 0 and CheckVar4.get() == 0:\n        s = \"您没有选择任何爱好项目\"\n    else:\n        s1 = s2 = s3 = s4 = \"\"\n        if CheckVar1.get() == 1:\n            s1 = '足球'\n        if CheckVar2.get() == 1:\n            s2 = '篮球'\n        if CheckVar3.get() == 1:\n            s3 = '游泳'\n        if CheckVar4.get() == 1:\n            s4 = '田径'\n        s = '您选择了{}{}{}{}'.format(s1, s2, s3, s4)\n    lb2.configure(text = s)\n\nroot = Tk()\nroot.title(\"复选GUI\")\n\nlb = Label(root, text = \"请选择您的爱好项目：\")\nlb.pack()\n\nCheckVar1 = IntVar()\nCheckVar2 = IntVar()\nCheckVar3 = IntVar()\nCheckVar4 = IntVar()\n\nch1 = Checkbutton(root, text = \"足球\", variable = CheckVar1, onvalue = 1, offvalue = 0)\nch1.pack()\n\nch2 = Checkbutton(root, text = \"篮球\", variable = CheckVar2, onvalue = 1, offvalue = 0)\nch2.pack()\n\nch3 = Checkbutton(root, text = \"游泳\", variable = CheckVar3, onvalue = 1, offvalue = 0)\nch3.pack()\n\nch4 = Checkbutton(root, text = \"田径\", variable = CheckVar4, onvalue = 1, offvalue = 0)\nch4.pack()\n\nbtn = Button(root, text = \"OK\", command = run1)\nbtn.pack()\n\nlb2 = Label(root, text = \"\")\nlb2.pack()\n\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[2] 布局：pack 与 grid 代码块3（静态）",
+    "code": "from tkinter import *\n\nroot = Tk()\nroot.title(\"grid 表单\")\nroot.geometry(\"260x160\")\n\nlb1 = Label(root, text=\"姓名：\")\nlb1.grid(row=0, column=0, sticky=\"e\", padx=6, pady=4)\n\nent1 = Entry(root)\nent1.grid(row=0, column=1, padx=6, pady=4)\n\nlb2 = Label(root, text=\"年龄：\")\nlb2.grid(row=1, column=0, sticky=\"e\", padx=6, pady=4)\n\nent2 = Entry(root)\nent2.grid(row=1, column=1, padx=6, pady=4)\n\nbtn = Button(root, text=\"提交\")\nbtn.grid(row=2, column=0, columnspan=2, pady=8)\n\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[2] 布局：pack 与 grid 代码块4（静态）",
+    "code": "from tkinter import *\n\nroot = Tk()\n\ntop = Frame(root)\ntop.pack(fill=\"x\")\n\nButton(top, text=\"A\").pack(side=\"left\")\nButton(top, text=\"B\").pack(side=\"left\")\n\nform = Frame(root)\nform.pack(pady=10)\n\nLabel(form, text=\"姓名：\").grid(row=0, column=0)\nent1 = Entry(form)\nent1.grid(row=0, column=1)\n\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[2] 布局：pack 与 grid 代码块5（静态）",
+    "code": "from tkinter import *\n\nroot = Tk()\n\nlb1 = Label(root, text=\"姓名\")\nlb1.grid(row=0, column=0, sticky=\"e\", padx=6, pady=6)\nent1 = Entry(root)\nent1.grid(row=0, column=1, sticky=\"we\")\n\nlb2 = Label(root, text=\"备注\")\nlb2.grid(row=1, column=0, sticky=\"e\", padx=6)\nent2 = Entry(root)\nent2.grid(row=1, column=1, columnspan=2, sticky=\"we\")\n\nbtn = Button(root, text=\"提交\")\nbtn.grid(row=2, column=0, columnspan=2, pady=10)\n\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "run",
+    "name": "gui[2] 布局：pack 与 grid 练习4（参考实现）",
+    "code": "from tkinter import *\nroot = Tk()\nroot.title(\"登录\")\nroot.geometry(\"300x160\")\n\nLabel(root, text=\"用户名：\").grid(row=0, column=0, sticky=\"e\", padx=6, pady=6)\nEntry(root).grid(row=0, column=1, padx=6, pady=6)\n\nLabel(root, text=\"密码：\").grid(row=1, column=0, sticky=\"e\", padx=6, pady=6)\nEntry(root, show=\"*\").grid(row=1, column=1, padx=6, pady=6)\n\nButton(root, text=\"登录\").grid(row=2, column=0, columnspan=2, pady=10)\n\nroot.mainloop()",
+    "stdin": "",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[3] 事件回调与控件取值 代码块1（静态）",
+    "code": "def greet():\n    lb.configure(text=\"你好，欢迎使用\")\n\nbtn = Button(root, text=\"打招呼\", command=greet)",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[3] 事件回调与控件取值 代码块2（静态）",
+    "code": "def calc():\n    try:\n        a = float(ent1.get())\n        b = float(ent2.get())\n        result = a + b\n        lb.configure(text=\"结果是：{:.2f}\".format(result))\n    except ValueError:\n        lb.configure(text=\"请输入数字\")\n\nButton(root, text=\"相加\", command=calc).pack()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[3] 事件回调与控件取值 代码块3（静态）",
+    "code": "var = StringVar()\nvar.set(\"默认内容\")\n\nent = Entry(root, textvariable=var)\nent.pack()\n\nlb = Label(root, textvariable=var)\nlb.pack()\n\ndef change():\n    var.set(\"被修改了\")\n\nButton(root, text=\"修改\", command=change).pack()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[3] 事件回调与控件取值 代码块4（静态）",
+    "code": "from tkinter import *\nroot = Tk()\nroot.title(\"加法器\")\nroot.geometry(\"320x220\")\n\nLabel(root, text=\"第一个数：\").pack(pady=3)\nent1 = Entry(root)\nent1.pack()\n\nLabel(root, text=\"第二个数：\").pack(pady=3)\nent2 = Entry(root)\nent2.pack()\n\nresult = Label(root, text=\"等待计算\", fg=\"blue\")\nresult.pack(pady=10)\n\ndef add():\n    try:\n        a = float(ent1.get())\n        b = float(ent2.get())\n        result.configure(text=\"结果：{:.2f}\".format(a + b))\n    except ValueError:\n        result.configure(text=\"请输入数字\")\n\nButton(root, text=\"计算\", command=add).pack()\n\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[3] 事件回调与控件取值 代码块6（静态）",
+    "code": "def calc():\n    text = num_ent.get().strip()\n    if not text:\n        result.configure(text=\"请输入数量\")\n        return\n    try:\n        n = int(text)\n    except ValueError:\n        result.configure(text=\"数量必须是整数\")\n        return\n\n    result.configure(text=\"总价：{} 元\".format(n * 50))",
+    "allowRuntime": true
+  },
+  {
+    "kind": "run",
+    "name": "gui[3] 事件回调与控件取值 练习3",
+    "code": "entry_text = \"12\"      # 用户在 Entry 里输入的内容\nlabel_text = \"\"\n\ndef show():\n    global label_text\n    s = entry_text      # 相当于 ent.get()\n    label_text = \"长度：\" + str(len(s))\n\nshow()                  # 相当于用户点击按钮\nprint(label_text)",
+    "stdin": "",
+    "expected": "长度：2",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "gui[3] 事件回调与控件取值 练习4（参考实现）",
+    "code": "from tkinter import *\nroot = Tk()\nroot.title(\"BMI 计算器\")\nroot.geometry(\"320x260\")\n\nLabel(root, text=\"身高（米）：\").pack(pady=3)\nent_h = Entry(root)\nent_h.pack()\n\nLabel(root, text=\"体重（公斤）：\").pack(pady=3)\nent_w = Entry(root)\nent_w.pack()\n\nresult = Label(root, text=\"等待计算\", fg=\"blue\")\nresult.pack(pady=12)\n\ndef calc():\n    try:\n        h = float(ent_h.get())\n        w = float(ent_w.get())\n        bmi = w / (h ** 2)\n        if bmi < 18.5:\n            level = \"偏瘦\"\n        elif bmi < 24:\n            level = \"正常\"\n        else:\n            level = \"偏胖\"\n        result.configure(text=\"BMI：{:.1f}　{}\".format(bmi, level))\n    except ValueError:\n        result.configure(text=\"请输入数字\")\n    except ZeroDivisionError:\n        result.configure(text=\"身高不能为 0\")\n\nButton(root, text=\"计算\", command=calc).pack()\n\nroot.mainloop()",
+    "stdin": "",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[4] 单选、复选与综合项目 代码块1（静态）",
+    "code": "var = IntVar()\nvar.set(1)\n\nRadiobutton(root, text=\"成人票 100 元\", variable=var, value=100).pack()\nRadiobutton(root, text=\"学生票 50 元\", variable=var, value=50).pack()\n\ndef show():\n    print(\"单价：\", var.get())",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[4] 单选、复选与综合项目 代码块2（静态）",
+    "code": "vip = IntVar()\nins = IntVar()\n\nCheckbutton(root, text=\"快速通道 +40\", variable=vip,\n              onvalue=40, offvalue=0).pack()\nCheckbutton(root, text=\"购买保险 +5\", variable=ins,\n              onvalue=5, offvalue=0).pack()\n\ndef show():\n    print(\"附加费：\", vip.get() + ins.get())",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[4] 单选、复选与综合项目 代码块3（静态）",
+    "code": "from tkinter import *\nroot = Tk()\nroot.title(\"游乐园售票系统\")\nroot.geometry(\"330x420\")\n\nLabel(root, text=\"请选择门票类型：\").pack(pady=6)\n\nprice_var = IntVar()\nprice_var.set(100)\n\nRadiobutton(root, text=\"成人票（100 元）\", variable=price_var, value=100).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"学生票（50 元）\", variable=price_var, value=50).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"儿童票（30 元）\", variable=price_var, value=30).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"附加服务：\").pack(pady=6)\n\nvip_var = IntVar()\nins_var = IntVar()\n\nCheckbutton(root, text=\"快速通道（+40 元）\", variable=vip_var, onvalue=40, offvalue=0).pack(anchor=\"w\", padx=40)\nCheckbutton(root, text=\"购买保险（+5 元）\", variable=ins_var, onvalue=5, offvalue=0).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"购票数量：\").pack(pady=6)\nnum_ent = Entry(root, width=12)\nnum_ent.pack()\nnum_ent.insert(0, \"1\")\n\nresult = Label(root, text=\"\", fg=\"blue\")\nresult.pack(pady=12)\n\ndef calc():\n    try:\n        n = int(num_ent.get())\n    except ValueError:\n        result.configure(text=\"请输入整数数量\")\n        return\n\n    if n <= 0:\n        result.configure(text=\"数量必须大于 0\")\n        return\n\n    unit = price_var.get() + vip_var.get() + ins_var.get()\n    total = unit * n\n\n    names = {100: \"成人票\", 50: \"学生票\", 30: \"儿童票\"}\n    result.configure(\n        text=\"类型：{}\\n数量：{}张\\n总费用：{}元\".format(names.get(price_var.get(), \"未知\"), n, total)\n    )\n\nButton(root, text=\"计算费用\", command=calc).pack(pady=6)\n\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "gui[4] 单选、复选与综合项目 代码块5（静态）",
+    "code": "from tkinter import *\nroot = Tk()\nchoice = IntVar(value=1)      # 默认选中 value 为 1 的那一项\n\nRadiobutton(root, text=\"A\", variable=choice, value=1).pack()\nRadiobutton(root, text=\"B\", variable=choice, value=2).pack()\n\nprint(choice.get())              # 1\n\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "run",
+    "name": "gui[4] 单选、复选与综合项目 练习3",
+    "code": "price = 50      # Radiobutton 当前选中项的 value\nvip = 40        # 第一个 Checkbutton 勾选，onvalue=40\nins = 5         # 第二个 Checkbutton 勾选，onvalue=5\n\nunit = price + vip + ins\nprint(unit * 2)",
+    "stdin": "",
+    "expected": "190",
+    "files": {}
+  },
+  {
+    "kind": "run",
+    "name": "gui[4] 单选、复选与综合项目 练习4（参考实现）",
+    "code": "from tkinter import *\nroot = Tk()\nroot.title(\"点餐计算器\")\nroot.geometry(\"320x380\")\n\nLabel(root, text=\"选择主食：\").pack(pady=5)\n\nmain_var = IntVar()\nmain_var.set(3)\nRadiobutton(root, text=\"米饭 3 元\", variable=main_var, value=3).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"面条 6 元\", variable=main_var, value=6).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"饺子 12 元\", variable=main_var, value=12).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"加料：\").pack(pady=5)\n\negg_var = IntVar()\nbeef_var = IntVar()\nCheckbutton(root, text=\"鸡蛋 +2 元\", variable=egg_var, onvalue=2, offvalue=0).pack(anchor=\"w\", padx=40)\nCheckbutton(root, text=\"牛肉 +8 元\", variable=beef_var, onvalue=8, offvalue=0).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"份数：\").pack(pady=5)\nnum = Entry(root, width=10)\nnum.pack()\nnum.insert(0, \"1\")\n\nresult = Label(root, text=\"\", fg=\"blue\")\nresult.pack(pady=10)\n\ndef calc():\n    try:\n        n = int(num.get())\n    except ValueError:\n        result.configure(text=\"请输入整数份数\")\n        return\n    if n <= 0:\n        result.configure(text=\"份数必须大于 0\")\n        return\n\n    unit = main_var.get() + egg_var.get() + beef_var.get()\n    result.configure(text=\"单价 {} 元\\n共 {} 份\\n合计 {} 元\".format(unit, n, unit * n))\n\nButton(root, text=\"结算\", command=calc).pack()\n\nroot.mainloop()",
+    "stdin": "",
+    "files": {},
+    "optional": true
+  },
+  {
+    "kind": "compile",
+    "name": "ai[1] 机器学习的学习方式 代码块1（静态）",
+    "code": "# 监督学习的典型接口（示意）\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\nmodel = RandomForestClassifier()\nmodel.fit(X_train, y_train)          # 用带标签的数据训练\nprint(model.score(X_test, y_test))",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "ai[1] 机器学习的学习方式 代码块4（静态）",
+    "code": "# 分类：输出类别\nfrom sklearn.ensemble import RandomForestClassifier\nclf = RandomForestClassifier()\n\n# 回归：输出数值\nfrom sklearn.ensemble import RandomForestRegressor\nreg = RandomForestRegressor()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "ai[2] 任务类型与常见算法 代码块3（静态）",
+    "code": "from sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.metrics import accuracy_score\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\n\nmodel = KNeighborsClassifier(n_neighbors=3)\nmodel.fit(X_train, y_train)\n\npred = model.predict(X_test)\nprint(\"准确率：\", accuracy_score(y_test, pred))",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "ai[3] 数据集、训练与过拟合 代码块2（静态）",
+    "code": "# 早停与正则化的示意\nfrom sklearn.linear_model import Ridge\n\n# alpha 越大，正则化越强，越不容易过拟合\nmodel = Ridge(alpha=1.0)\nmodel.fit(X_train, y_train)",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "ai[4] 大模型与 Transformer 代码块1（静态）",
+    "code": "# 自注意力的极简示意：每个词对所有词算权重再加权\n# 真实实现用矩阵运算，这里只表达思想\nweights = [0.1, 0.6, 0.2, 0.1]      # 注意力权重，和为 1\nvectors = [[1, 0], [0, 1], [2, 2], [3, 1]]\noutput = [sum(w * v[i] for w, v in zip(weights, vectors)) for i in range(2)]\nprint(output)",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "ai[4] 大模型与 Transformer 代码块3（静态）",
+    "code": "# 调用大模型 API 的典型结构（示意，需替换为真实密钥）\nimport requests\n\nurl = \"https://api.example.com/v1/chat/completions\"\npayload = {\n    \"model\": \"chat-model\",\n    \"messages\": [\n        {\"role\": \"system\", \"content\": \"你是一位严谨的 Python 助教。\"},\n        {\"role\": \"user\", \"content\": \"解释一下列表和元组的区别\"},\n    ],\n}\n# resp = requests.post(url, json=payload, headers={\"Authorization\": \"Bearer 你的密钥\"})\n# print(resp.json()[\"choices\"][0][\"message\"][\"content\"])",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "ai[5] 提示工程与 API 调用 代码块2（静态）",
+    "code": "# 少样本 + 分步思考的提示词模板\nprompt = \"\"\"你是 Python 代码审查员。\n\n请按以下步骤处理我给的代码：\n1) 先用一句话说明代码意图；\n2) 指出可能的错误（若无则写“无”）；\n3) 给出修改后的完整代码。\n\n示例输入：\nfor i in range(5)\n    print(i)\n\n示例输出：\n意图：打印 0 到 4。\n错误：for 语句末尾缺少冒号。\n修改后：\nfor i in range(5):\n    print(i)\n\n待审查代码：\nscores = [90, 85, 77]\nprint(sum(scores) / len(scores)\n\"\"\"",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "ai[5] 提示工程与 API 调用 代码块4（静态）",
+    "code": "import os\nimport requests\n\napi_key = os.environ.get(\"API_KEY\")\nurl = \"https://api.example.com/v1/chat/completions\"\n\nmessages = [\n    {\"role\": \"system\", \"content\": \"你是一位严谨的 Python 助教，回答控制在 150 字内。\"},\n    {\"role\": \"user\", \"content\": \"列表和元组最大的区别是什么？\"},\n]\n\nresp = requests.post(\n    url,\n    headers={\"Authorization\": \"Bearer \" + api_key},\n    json={\"model\": \"chat-model\", \"messages\": messages, \"temperature\": 0.2},\n    timeout=30,\n)\nprint(resp.json()[\"choices\"][0][\"message\"][\"content\"])",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "ai[5] 提示工程与 API 调用 代码块6（静态）",
+    "code": "# 伪代码：结构与真实 SDK 一致\nclient = Client(api_key=\"你的密钥\")\n\nresp = client.chat(\n    model=\"模型名\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"你是一位严谨的 Python 助教\"},\n        {\"role\": \"user\", \"content\": \"解释一下列表推导式\"},\n    ],\n    temperature=0.3,\n    max_tokens=500,\n)\n\nprint(resp.text)",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 A 填空1完整代码",
+    "code": "sentence = input(\"请输入一句英文：\")\nsentence_lower = sentence.lower()\n\ncount = 0\nfor ch in sentence_lower:\n    if ch in \"aeiou\":\n        count += 1\n\nwords = sentence.split()\nlongest = \"\"\nfor w in words:\n    if len(w) > len(longest):\n        longest = w\n\nprint(\"元音个数：\", count)\nprint(\"最长单词：\", longest)",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 A 填空2完整代码",
+    "code": "scores = [88, 92, 57, 76, 95, 61]\n\ntotal = 0\nfor s in scores:\n    total += s\n\naverage = total / len(scores)\nprint(\"平均分：{:.2f}\".format(average))\n\nbest = scores[0]\nfor s in scores:\n    if s > best:\n        best = s\nprint(\"最高分：\", best)\n\ndist = {\"优秀\": 0, \"良好\": 0, \"及格\": 0, \"不及格\": 0}\nfor s in scores:\n    if s >= 90:\n        dist[\"优秀\"] += 1\n    elif s >= 80:\n        dist[\"良好\"] += 1\n    elif s >= 60:\n        dist[\"及格\"] += 1\n    else:\n        dist[\"不及格\"] += 1\n\nfor k, v in dist.items():\n    print(k, v)",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 A 填空3完整代码",
+    "code": "f = open(\"scores.txt\", \"r\", encoding=\"utf-8\")\nlines = f.readlines()\nf.close()\n\ntotal = 0\npass_count = 0\n\nfor line in lines:\n    line = line.strip()\n    if not line:\n        continue\n    name, score = line.split(\",\")\n    score = int(score)\n    total += 1\n    if score >= 60:\n        pass_count += 1\n\nprint(\"总人数：\", total)\nprint(\"及格率：{:.1%}\".format(pass_count / total))",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 A 编程1",
+    "code": "import tkinter as tk\n\nroot = tk.Tk()\nroot.title(\"体温筛查\")\nroot.geometry(\"360x260\")\n\ntk.Label(root, text=\"姓名：\").pack(pady=4)\nname_ent = tk.Entry(root)\nname_ent.pack()\n\ntk.Label(root, text=\"体温（℃）：\").pack(pady=4)\ntemp_ent = tk.Entry(root)\ntemp_ent.pack()\n\nresult = tk.Label(root, text=\"等待录入\", fg=\"blue\")\nresult.pack(pady=14)\n\ndef check():\n    try:\n        t = float(temp_ent.get())\n    except ValueError:\n        result.configure(text=\"请输入数字\")\n        return\n\n    name = name_ent.get().strip() or \"该同学\"\n    if t >= 37.3:\n        result.configure(text=\"{}：需要复测（{:.1f}℃）\".format(name, t))\n    else:\n        result.configure(text=\"{}：正常（{:.1f}℃）\".format(name, t))\n\ntk.Button(root, text=\"判定\", command=check).pack()\n\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 A 编程2",
+    "code": "groups = {}\n\nwith open(\"students.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        line = line.strip()\n        if not line:\n            continue\n        name, cls, score = line.split(\",\")\n        score = int(score)\n        if cls not in groups:\n            groups[cls] = [0, 0]\n        groups[cls][0] += score\n        groups[cls][1] += 1\n\nwith open(\"report.txt\", \"w\", encoding=\"utf-8\") as out:\n    for cls, data in groups.items():\n        avg = data[0] / data[1]\n        line = \"{},{:.2f}\".format(cls, avg)\n        print(line)\n        out.write(line + \"\\n\")",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 B 填空1完整代码",
+    "code": "import random\n\nnums = []\nfor i in range(20):\n    nums.append(random.randint(10, 50))\n\nprint(\"生成的列表:\", nums)\n\nodd_sum = 0\nmax_val = nums[0]\n\nfor n in nums:\n    if n % 2 != 0:\n        odd_sum += n\n    if n > max_val:\n        max_val = n\n\nprint(\"所有奇数之和:\", odd_sum)\nprint(\"列表中的最大值:\", max_val)",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 B 填空2完整代码",
+    "code": "dictionary = {\n    'python': '蟒蛇',\n    'coding': '编程',\n    'university': '大学',\n    'student': '学生'\n}\n\nwhile True:\n    word = input(\"请输入要查询的英文单词(输入 q 退出):\").strip()\n\n    if word == 'q':\n        break\n\n    if word in dictionary:\n        print(\"{} 的意思是: {}\".format(word, dictionary[word]))\n    else:\n        print(\"字典中未找到该单词。\")\n        add_new = input(\"是否添加该单词?(y/n):\")\n        if add_new == 'y':\n            meaning = input(\"请输入中文释义:\")\n            dictionary[add_new] = meaning\n            print(\"添加成功!\")\n\nprint(\"当前词库数量:\", len(dictionary))",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 B 填空3完整代码",
+    "code": "def factorial(n):\n    \"\"\"计算 n 的阶乘\"\"\"\n    res = 1\n    for i in range(1, n + 1):\n        res *= i\n    return res\n\ndef sum_factorials(lst):\n    \"\"\"计算列表中所有元素的阶乘和\"\"\"\n    total = 0\n    for num in lst:\n        total += factorial(num)\n    return total\n\nif __name__ == \"__main__\":\n    user_input = input(\"请输入一组整数(空格分隔):\")\n    num_list = []\n    for x in user_input.split():\n        num_list.append(int(x))\n\n    result = sum_factorials(num_list)\n\n    print(f\"阶乘之和为: {result}\")",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 B 编程1",
+    "code": "import tkinter as tk\n\nroot = tk.Tk()\nroot.title(\"游乐园售票系统\")\nroot.geometry(\"340x430\")\n\ntk.Label(root, text=\"请选择门票类型：\").pack(pady=6)\n\nprice = tk.IntVar()\nprice.set(100)\n\ntk.Radiobutton(root, text=\"成人票（100 元）\", variable=price, value=100).pack(anchor=\"w\", padx=45)\ntk.Radiobutton(root, text=\"学生票（50 元）\", variable=price, value=50).pack(anchor=\"w\", padx=45)\ntk.Radiobutton(root, text=\"儿童票（30 元）\", variable=price, value=30).pack(anchor=\"w\", padx=45)\n\ntk.Label(root, text=\"附加服务：\").pack(pady=6)\n\nvip = tk.IntVar()\nins = tk.IntVar()\n\ntk.Checkbutton(root, text=\"快速通道（+40 元）\", variable=vip, onvalue=40, offvalue=0).pack(anchor=\"w\", padx=45)\ntk.Checkbutton(root, text=\"购买保险（+5 元）\", variable=ins, onvalue=5, offvalue=0).pack(anchor=\"w\", padx=45)\n\ntk.Label(root, text=\"购票数量：\").pack(pady=6)\nnum_ent = tk.Entry(root, width=12)\nnum_ent.pack()\nnum_ent.insert(0, \"1\")\n\nresult = tk.Label(root, text=\"\", fg=\"blue\", justify=\"center\")\nresult.pack(pady=14)\n\ndef calc():\n    try:\n        n = int(num_ent.get())\n    except ValueError:\n        result.configure(text=\"请输入整数数量\")\n        return\n\n    if n <= 0:\n        result.configure(text=\"数量必须大于 0\")\n        return\n\n    unit = price.get() + vip.get() + ins.get()\n    names = {100: \"成人票\", 50: \"学生票\", 30: \"儿童票\"}\n    result.configure(\n        text=\"类型：{}\\n数量：{} 张\\n总费用：{} 元\".format(names.get(price.get(), \"未知\"), n, unit * n)\n    )\n\ntk.Button(root, text=\"计算费用\", command=calc).pack(pady=6)\n\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 B 编程2",
+    "code": "with open(\"fruit_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nfor line in lines[1:]:\n    line = line.strip()\n    if not line:\n        continue\n    name, num, price = line.split(\",\")\n    amount = int(num) * float(price)\n    total += amount\n    if amount > 300:\n        print(\"{}：{:.1f} 元\".format(name, amount))\n\nprint(\"总销售额：{:.1f} 元\".format(total))",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 C 填空1完整代码",
+    "code": "n = int(input(\"请输入一个大于 1 的整数：\"))\n\nis_prime = True\ni = 2\ncount = 0\n\nwhile i * i <= n:\n    count += 1\n    if n % i == 0:\n        is_prime = False\n        break\n    i += 1\n\nif is_prime:\n    print(n, \"是素数，试除\", count, \"次\")\nelse:\n    print(n, \"不是素数，试除\", count, \"次\")",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 C 填空2完整代码",
+    "code": "nums = [5, 3, 5, 7, 3, 9]\n\nunique = []\nfor n in nums:\n    if n not in unique:\n        unique.append(n)\n\nfor i in range(len(unique)):\n    for j in range(len(unique) - i - 1):\n        if unique[j] < unique[j + 1]:\n            unique[j], unique[j + 1] = unique[j + 1], unique[j]\n\nprint(unique)",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 C 填空3完整代码",
+    "code": "with open(\"article.txt\", \"r\", encoding=\"utf-8\") as f:\n    text = f.read()\n\ntext = text.lower()\nfor ch in \",.!?;:\":\n    text = text.replace(ch, \" \")\n\nwords = text.split()\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\n\nitems = sorted(counts.items(), key=lambda x: x[1], reverse=True)\n\nprint(\"总词数：\", len(words))\nfor w, n in items[:3]:\n    print(w, n)",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 C 编程1",
+    "code": "import tkinter as tk\n\nroot = tk.Tk()\nroot.title(\"简易计算器\")\nroot.geometry(\"330x360\")\n\ntk.Label(root, text=\"第一个数：\").pack(pady=3)\nent1 = tk.Entry(root)\nent1.pack()\n\ntk.Label(root, text=\"第二个数：\").pack(pady=3)\nent2 = tk.Entry(root)\nent2.pack()\n\nop = tk.StringVar()\nop.set(\"+\")\n\nframe = tk.Frame(root)\nframe.pack(pady=8)\nfor symbol in [\"+\", \"-\", \"×\", \"÷\"]:\n    tk.Radiobutton(frame, text=symbol, variable=op, value=symbol).pack(side=\"left\", padx=6)\n\nresult = tk.Label(root, text=\"等待计算\", fg=\"blue\")\nresult.pack(pady=12)\n\ndef calc():\n    try:\n        a = float(ent1.get())\n        b = float(ent2.get())\n    except ValueError:\n        result.configure(text=\"请输入数字\")\n        return\n\n    flag = op.get()\n    if flag == \"+\":\n        value = a + b\n    elif flag == \"-\":\n        value = a - b\n    elif flag == \"×\":\n        value = a * b\n    else:\n        if b == 0:\n            result.configure(text=\"除数不能为 0\")\n            return\n        value = a / b\n\n    result.configure(text=\"结果：{:.2f}\".format(value))\n\ntk.Button(root, text=\"计算\", command=calc).pack()\n\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 C 编程2",
+    "code": "with open(\"attendance.csv\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nabsent = []\n\nfor line in lines[1:]:\n    line = line.strip()\n    if not line:\n        continue\n    name, status = line.split(\",\")\n    total += 1\n    if status == \"缺勤\":\n        absent.append(name)\n\nprint(\"缺勤人数：\", len(absent))\nprint(\"缺勤名单：\", \"、\".join(absent))\nprint(\"出勤率：{:.1%}\".format((total - len(absent)) / total))\n\nwith open(\"absent.txt\", \"w\", encoding=\"utf-8\") as out:\n    for name in absent:\n        out.write(name + \"\\n\")",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 D 填空1完整代码",
+    "code": "for i in range(1, 10):\n    for j in range(1, i + 1):\n        print(\"{}*{}={:<3}\".format(j, i, i * j), end=\"\")\n    print()\n\ntotal = 0\nfor i in range(1, 10):\n    total += i\nprint(\"算式总数：\", total)",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 D 填空2完整代码",
+    "code": "a, b = 1, 1\nfibs = []\n\nfor i in range(10):\n    fibs.append(a)\n    a, b = b, a + b\n\nprint(fibs)\nprint(\"和：\", sum(fibs))\nprint(\"第 10 项：\", fibs[-1])",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 D 填空3完整代码",
+    "code": "with open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ndist = {\"优秀\": 0, \"及格\": 0, \"不及格\": 0}\n\nfor line in lines:\n    line = line.strip()\n    if not line:\n        continue\n    name, score = line.split(\",\")\n    score = int(score)\n\n    if score >= 90:\n        level = \"优秀\"\n    elif score >= 60:\n        level = \"及格\"\n    else:\n        level = \"不及格\"\n\n    dist[level] += 1\n\nwith open(\"result.txt\", \"w\", encoding=\"utf-8\") as out:\n    for k, v in dist.items():\n        out.write(\"{}:{}\\n\".format(k, v))\n        print(k, v)\n\nprint(\"总人数：\", sum(dist.values()))",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 D 编程1",
+    "code": "import tkinter as tk\n\nroot = tk.Tk()\nroot.title(\"成绩等级\")\nroot.geometry(\"340x220\")\n\ntk.Label(root, text=\"请输入分数（0-100）：\").pack(pady=8)\n\nent = tk.Entry(root)\nent.pack()\n\nresult = tk.Label(root, text=\"等待判定\", fg=\"blue\")\nresult.pack(pady=16)\n\ndef judge():\n    try:\n        s = float(ent.get())\n    except ValueError:\n        result.configure(text=\"请输入数字\")\n        return\n\n    if s < 0 or s > 100:\n        result.configure(text=\"分数无效\")\n    elif s >= 90:\n        result.configure(text=\"等级：优秀\")\n    elif s >= 80:\n        result.configure(text=\"等级：良好\")\n    elif s >= 60:\n        result.configure(text=\"等级：及格\")\n    else:\n        result.configure(text=\"等级：不及格\")\n\ntk.Button(root, text=\"判定\", command=judge).pack()\n\nroot.mainloop()",
+    "allowRuntime": true
+  },
+  {
+    "kind": "compile",
+    "name": "试卷 D 编程2",
+    "code": "counts = {}\n\nwith open(\"logs.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        line = line.strip()\n        if not line:\n            continue\n        for word in line.split():\n            counts[word] = counts.get(word, 0) + 1\n\nitems = sorted(counts.items(), key=lambda x: x[1], reverse=True)\n\nprint(\"前 5 名：\")\nfor word, n in items[:5]:\n    print(word, n)\n\nwith open(\"summary.txt\", \"w\", encoding=\"utf-8\") as out:\n    for word, n in items:\n        out.write(\"{},{}\\n\".format(word, n))",
+    "allowRuntime": true
+  }
+]
