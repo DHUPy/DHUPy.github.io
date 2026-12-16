@@ -228,7 +228,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "执行 print(0 or \"默认\") 与 print(3 and 5) 的输出分别是：",
+        "prompt": "执行下面的代码，输出分别是：",
+        "code": "print(0 or \"默认\")\nprint(3 and 5)",
         "options": [
           "默认 与 5",
           "True 与 True",
@@ -347,7 +348,8 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "下列多分支代码的问题是什么？if s >= 60: 及格；elif s >= 85: 优秀",
+        "prompt": "下面的多分支代码存在什么问题？",
+        "code": "if s >= 60:\n    print(\"及格\")\nelif s >= 85:\n    print(\"优秀\")",
         "options": [
           "没有语法错误，逻辑也正确",
           "s 为 90 时只会输出“及格”，“优秀”永远不执行",
@@ -359,7 +361,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "表达式 \"及格\" if 75 >= 60 else \"不及格\" 的值是：",
+        "prompt": "下面表达式的值是：",
+        "code": "\"及格\" if 75 >= 60 else \"不及格\"",
         "options": [
           "'及格'",
           "'不及格'",
@@ -537,7 +540,8 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "list(range(2, 10, 3)) 的结果是：",
+        "prompt": "下面表达式的结果是：",
+        "code": "list(range(2, 10, 3))",
         "options": [
           "[2, 5, 8]",
           "[2, 5, 8, 11]",
@@ -549,7 +553,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "执行下列代码后，lst 的值是：lst = [1, 2, 3]；for x in lst: x = x * 2",
+        "prompt": "执行下面的代码后，lst 的值是：",
+        "code": "lst = [1, 2, 3]\nfor x in lst:\n    x = x * 2",
         "options": [
           "[2, 4, 6]",
           "[1, 2, 3]",
@@ -685,7 +690,8 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "执行下列代码后，i 的值是：i = 0；while i < 3: i += 1",
+        "prompt": "执行下面的代码后，i 的值是：",
+        "code": "i = 0\nwhile i < 3:\n    i += 1",
         "options": [
           "2",
           "3",
@@ -800,7 +806,8 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "下列循环的输出是：for i in range(1, 6): if i == 3: continue; print(i, end=\" \")",
+        "prompt": "下面的循环输出是什么？",
+        "code": "for i in range(1, 6):\n    if i == 3:\n        continue\n    print(i, end=\" \")",
         "options": [
           "1 2 3 4 5",
           "1 2 4 5",
@@ -1010,7 +1017,8 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "执行 int(\"3.5\") 会抛出什么异常？",
+        "prompt": "执行下面的代码，会抛出什么异常？",
+        "code": "int(\"3.5\")",
         "options": [
           "TypeError",
           "ValueError",
@@ -1051,7 +1059,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "执行 [1, 2, 3][5] 会抛出：",
+        "prompt": "执行下面的代码，会抛出什么异常？",
+        "code": "[1, 2, 3][5]",
         "options": [
           "KeyError",
           "IndexError",

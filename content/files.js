@@ -291,7 +291,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "执行 open(\"data.txt\", \"w\") 时，如果 data.txt 已存在且有内容，会发生什么？",
+        "prompt": "执行下面的代码时，如果 data.txt 已存在且有内容，会发生什么？",
+        "code": "open(\"data.txt\", \"w\")",
         "options": [
           "报错 FileExistsError",
           "在原内容后面追加",
@@ -636,7 +637,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "执行 line = \"90 85 77\" 后，[int(x) for x in line.split()] 的结果是：",
+        "prompt": "执行下面的代码后，表达式的结果是：",
+        "code": "line = \"90 85 77\"\n[int(x) for x in line.split()]",
         "options": [
           "['90', '85', '77']",
           "[90, 85, 77]",

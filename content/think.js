@@ -673,7 +673,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "已知 x = 1314，表达式 x // 10 % 10 的值是：",
+        "prompt": "已知变量 x 的值为 1314，下面表达式的结果是：",
+        "code": "x = 1314\nx // 10 % 10",
         "options": [
           "1",
           "3",
@@ -815,7 +816,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "表达式 chr(ord('a') + 2) 的结果是：",
+        "prompt": "下面表达式的结果是：",
+        "code": "chr(ord(\"a\") + 2)",
         "options": [
           "'b'",
           "'c'",
@@ -853,7 +855,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "用凯撒密码把大写字母向后移动 3 位（Z 之后回到 A），字符串 \"PYTHON\" 加密后的结果是：",
+        "prompt": "用凯撒密码把大写字母向后移动 3 位（Z 之后回到 A），对下面字符串加密的结果是：",
+        "code": "\"PYTHON\"",
         "options": [
           "SBWKRQ",
           "SBWKQR",

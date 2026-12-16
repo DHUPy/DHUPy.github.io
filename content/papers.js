@@ -21,7 +21,8 @@ window.PY_PAPERS = [
             explain: "按位权展开：16 + 8 + 0 + 2 + 0 = 26。从右往左权重依次是 1、2、4、8、16。",
           },
           {
-            q: "在 Python 中，表达式 \"东华\"[1] 的结果是：",
+            q: "在 Python 中，下面表达式的结果是：",
+            code: `"东华"[1]`,
             options: ["'东'", "'华'", "'东华'", "报错"],
             answer: 1,
             explain: "索引从 0 开始，[0] 是“东”，[1] 是“华”。Python 3 中汉字按字符索引，不受编码字节数影响。",
@@ -34,19 +35,27 @@ window.PY_PAPERS = [
               "3 == 3.0 比较的是数值，相等；is 比较对象身份，类型不同必然为 False；字符串与整数不能相等；列表与元组类型不同，永不相等。",
           },
           {
-            q: "执行 ls = [2, 1, 3]；ls.sort()；print(ls) 的输出是：",
+            q: "执行下面的代码，输出是：",
+            code: `ls = [2, 1, 3]
+ls.sort()
+print(ls)`,
             options: ["None", "[1, 2, 3]", "[3, 2, 1]", "报错"],
             answer: 1,
             explain: "sort() 原地排序并返回 None，但 ls 本身已被排好序，因此打印 ls 得到 [1, 2, 3]。",
           },
           {
-            q: "下列循环共执行多少次？i = 0；while i < 5: i += 2",
+            q: "下面的循环共执行多少次？",
+            code: `i = 0
+while i < 5:
+    i += 2`,
             options: ["2 次", "3 次", "5 次", "无限次"],
             answer: 1,
             explain: "i 依次为 0、2、4 时条件成立，共 3 轮；i 变为 6 时退出。步长是 2，不是 1。",
           },
           {
-            q: "对 d = {\"a\": 1, \"b\": 2}，表达式 \"c\" in d 的结果是：",
+            q: "已知字典 d，下面表达式的结果是：",
+            code: `d = {"a": 1, "b": 2}
+"c" in d`,
             options: ["True", "False", "报错 KeyError", "None"],
             answer: 1,
             explain: "in 判断的是键是否存在。c 不是键，返回 False，不会报错。",
@@ -64,7 +73,7 @@ window.PY_PAPERS = [
             explain: "readlines() 返回列表；read() 返回整个字符串；readline() 只读一行；write() 是写操作。",
           },
           {
-            q: "在 tkinter 中，让按钮点击时调用函数 show，正确的写法是：",
+            q: "在 tkinter 中，让按钮点击时调用指定的函数，正确的写法是：",
             options: ["command=show()", "command=show", "command=\"show\"", "onclick=show"],
             answer: 1,
             explain: "command 接收函数对象本身。加括号会在创建时立即执行，写成字符串则不会被调用。",
@@ -385,7 +394,8 @@ with open("report.txt", "w", encoding="utf-8") as out:
               "元组可以包含列表，例如 t = ([1, 2], 3) 合法，且 t[0].append(9) 能执行。不可变只针对元组自身的第一层结构。",
           },
           {
-            q: "运行代码 print(\"{:.2f}\".format(3.14159)) 的输出结果是：",
+            q: "运行下面的代码，输出结果是：",
+            code: `print("{:.2f}".format(3.14159))`,
             options: ["3.14159", "3.14", "3.15", "3.1"],
             answer: 1,
             explain: ".2f 表示保留两位小数（四舍五入），得到 3.14。若是 \".2\" 则得到 3.1（总有效位数 2 位）。",
@@ -743,38 +753,50 @@ print("总销售额：{:.1f} 元".format(total))`,
         score: 2,
         items: [
           {
-            q: "执行 s = \"Python\"；print(s[1:4]) 的输出是：",
+            q: "执行下面的代码，输出是：",
+            code: `s = "Python"
+print(s[1:4])`,
             options: ["Pyt", "yth", "ytho", "报错"],
             answer: 1,
             explain: "切片左闭右开，[1:4] 取下标 1、2、3，即 y、t、h；下标 0 和 4 不包含在内。",
           },
           {
-            q: "表达式 -7 // 2 的值是：",
+            q: "下面表达式的值是：",
+            code: `-7 // 2`,
             options: ["-3", "-4", "3", "-3.5"],
             answer: 1,
             explain: "// 是向下取整，-3.5 向下取到 -4。注意与 int(-3.5) 的“向零截断”不同，后者得 -3。",
           },
           {
-            q: "表达式 round(2.675, 2) 的结果可能是：",
+            q: "下面表达式的结果可能是：",
+            code: `round(2.675, 2)`,
             options: ["2.68", "2.67", "2.7", "3.0"],
             answer: 1,
             explain:
               "2.675 在二进制浮点中实际略小于 2.675，四舍五入后得到 2.67。这是浮点精度导致的反直觉结果，比“记忆 round 规则”更可靠的理解是：浮点数不精确。",
           },
           {
-            q: "设 A = {1, 2, 3}，B = {2, 3, 4}，则 A ^ B 的结果是：",
+            q: "已知集合 A 和 B，下面表达式的结果是：",
+            code: `A = {1, 2, 3}
+B = {2, 3, 4}
+A ^ B`,
             options: ["{2, 3}", "{1, 4}", "{1}", "{1, 2, 3, 4}"],
             answer: 1,
             explain: "^ 是对称差，取只在一个集合中出现的元素，即 1 和 4。& 才是交集 {2, 3}。",
           },
           {
-            q: "下列循环执行后，输出是什么？for i in range(3): if i == 1: break; print(i, end=\" \")",
+            q: "下面的循环执行后，输出是什么？",
+            code: `for i in range(3):
+    if i == 1:
+        break
+    print(i, end=" ")`,
             options: ["0 1 2 ", "0 ", "1 ", "0 1 "],
             answer: 1,
             explain: "i 为 0 时打印，i 为 1 时 break 立即结束整个循环，所以只输出 0。若是 continue，则输出 0 2。",
           },
           {
-            q: "关于元组解包 a, b = 3, 5，下列说法正确的是：",
+            q: "关于元组解包，下列说法正确的是：",
+            code: `a, b = 3, 5`,
             options: [
               "a 得到 3、b 得到 5，右侧先构成元组再解包",
               "a 得到 5、b 得到 3",
@@ -802,7 +824,7 @@ print("总销售额：{:.1f} 元".format(total))`,
             explain: "解码错误只与编码不匹配有关，指定正确编码即可。'rb' 模式读出来是字节串，仍需自行解码。",
           },
           {
-            q: "遍历字典 d 的键值对，正确的写法是：",
+            q: "遍历字典的键值对，正确的写法是：",
             options: ["for k in d:", "for v in d.values():", "for k, v in d.items():", "for k, v in d:"],
             answer: 2,
             explain: "items() 返回 (键, 值) 元组，可用 k, v 解包；直接遍历 d 只得到键，最后一个写法会因无法解包而报错。",
@@ -1102,39 +1124,51 @@ with open("absent.txt", "w", encoding="utf-8") as out:
             explain: "1×2⁻¹ + 0×2⁻² + 1×2⁻³ = 0.5 + 0 + 0.125 = 0.625。",
           },
           {
-            q: "已知 ord('a') = 97，则 chr(ord('a') + 3) 的结果是：",
+            q: "已知字符 a 的 Unicode 码点为 97，下面表达式的结果是：",
+            code: `chr(ord("a") + 3)`,
             options: ["'c'", "'d'", "100", "'A'"],
             answer: 1,
             explain: "97 + 3 = 100，chr(100) 是 'd'。大小写之差是 32，与这里的 3 无关。",
           },
           {
-            q: "表达式 len(\"{:>8.2f}\".format(3.14159)) 的值是：",
+            q: "下面表达式的值是：",
+            code: `len("{:>8.2f}".format(3.14159))`,
             options: ["5", "8", "6", "4"],
             answer: 1,
             explain:
               "格式规定宽度 8、保留两位小数，输出“    3.14”（3 个空格 + 4 个字符），总长度正好是 8。宽度指总字符数。",
           },
           {
-            q: "执行 ls = [1, 2]；ls.extend([3, 4])；print(len(ls)) 的结果是：",
+            q: "执行下面的代码，结果是：",
+            code: `ls = [1, 2]
+ls.extend([3, 4])
+print(len(ls))`,
             options: ["2", "3", "4", "报错"],
             answer: 2,
             explain: "extend 把另一个序列的元素逐个摊开加入，列表变成 [1, 2, 3, 4]，长度为 4。若是 append，则长度为 3。",
           },
           {
-            q: "下列代码输出什么？for i in range(2): for j in range(3): if j == 1: break; print(i, j)",
+            q: "下面的代码输出什么？",
+            code: `for i in range(2):
+    for j in range(3):
+        if j == 1:
+            break
+        print(i, j)`,
             options: ["0 0 与 1 0", "0 0 与 0 1 与 1 0 与 1 1", "0 0", "报错"],
             answer: 0,
             explain: "内层 j 为 0 时打印，j 为 1 时 break 跳出内层；外层继续，i=1 时同样只打印 (1, 0)。break 只影响内层循环。",
           },
           {
-            q: "在函数内部修改全局变量 total，必须使用的关键字是：",
+            q: "在函数内部修改全局变量，必须使用的关键字是：",
             options: ["global", "nonlocal", "public", "static"],
             answer: 0,
             explain:
               "global 声明该名字指向全局变量。nonlocal 用于嵌套函数中修改外层函数的变量；public 与 static 不是 Python 关键字。",
           },
           {
-            q: "使用 with open(...) as f 的主要好处是：",
+            q: "在 Python 中，使用下面的代码打开文件，主要好处是：",
+            code: `with open("data.txt", "r", encoding="utf-8") as f:
+    data = f.read()`,
             options: [
               "运行速度更快",
               "代码块结束时自动关闭文件，异常时也能关闭",
@@ -1157,10 +1191,15 @@ with open("absent.txt", "w", encoding="utf-8") as out:
             explain: "同组共享一个控制变量，各自 value 不同；选中某项时变量等于该项的 value。",
           },
           {
-            q: "希望模型稳定输出代码而不是自由发挥，temperature 应设置为：",
-            options: ["0 ~ 0.3", "0.7 ~ 1.0", "1.5 以上", "负数"],
+            q: "关于机器学习中的监督学习与无监督学习，下列说法正确的是：",
+            options: [
+              "监督学习使用带标签的数据，无监督学习使用无标签的数据",
+              "监督学习只能处理图像，无监督学习只能处理文本",
+              "无监督学习必须为每个样本人工标注类别",
+              "聚类是典型的监督学习任务",
+            ],
             answer: 0,
-            explain: "温度越低输出越确定。代码、事实类任务取 0~0.3；创意文案取 0.7~1.0。温度不能为负。",
+            explain: "监督学习依靠带标签的数据学习输入与输出的映射，如分类和回归；无监督学习面对无标签数据，自动发现结构，如聚类和降维。",
           },
         ],
       },

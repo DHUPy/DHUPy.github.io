@@ -96,7 +96,8 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "执行 print(\"A\", \"B\", sep=\"-\") 的输出是：",
+        "prompt": "执行下面的代码，输出是：",
+        "code": "print(\"A\", \"B\", sep=\"-\")",
         "options": [
           "AB",
           "A B",
@@ -233,7 +234,8 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "执行 x = input() 后，用户输入 123，则 type(x) 的结果是：",
+        "prompt": "执行下面的代码，当用户输入 123 时，type(x) 的结果是：",
+        "code": "x = input()",
         "options": [
           "<class 'int'>",
           "<class 'str'>",
@@ -245,7 +247,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "表达式 eval(\"10\" + \"20\") 的值是：",
+        "prompt": "下面表达式的值是：",
+        "code": "eval(\"10\" + \"20\")",
         "options": [
           "30",
           "\"1020\"",
@@ -278,7 +281,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "执行 int(\"3.5\") 的结果是：",
+        "prompt": "执行下面的代码，结果是：",
+        "code": "int(\"3.5\")",
         "options": [
           "3",
           "3.5",
@@ -376,7 +380,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "执行下列代码后，输出是：a = [1, 2]；b = a；b.append(3)；print(a)",
+        "prompt": "执行下面的代码，输出是：",
+        "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)",
         "options": [
           "[1, 2]",
           "[1, 2, 3]",
@@ -735,7 +740,8 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "表达式 \"{:*^10}\".format(\"DHU\") 的结果是：",
+        "prompt": "下面表达式的结果是：",
+        "code": "\"{:*^10}\".format(\"DHU\")",
         "options": [
           "DHU*******",
           "*******DHU",

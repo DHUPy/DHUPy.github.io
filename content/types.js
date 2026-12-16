@@ -343,7 +343,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "执行 lst = [1, 2, 3, 4]；result = shuffle(lst) 后，result 的值是：",
+        "prompt": "执行下面的代码后，result 的值是：",
+        "code": "from random import shuffle\n\nlst = [1, 2, 3, 4]\nresult = shuffle(lst)",
         "options": [
           "打乱后的列表",
           "原列表",
@@ -549,7 +550,8 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "s = \"Python\"，则 s[1:4] 与 s[::-1] 分别是：",
+        "prompt": "已知下面的字符串 s，两个表达式的结果分别是：",
+        "code": "s = \"Python\"\ns[1:4]\ns[::-1]",
         "options": [
           "'yth' 与 'nohtyP'",
           "'ytho' 与 'nohtyP'",
@@ -755,7 +757,8 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "表达式 \"-\".join([\"2026\", \"12\", \"15\"]) 的结果是：",
+        "prompt": "下面表达式的结果是：",
+        "code": "\"-\".join([\"2026\", \"12\", \"15\"])",
         "options": [
           "'2026-12-15'",
           "'2026 12 15'",
@@ -767,7 +770,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "表达式 \"abchibca\".strip(\"abc\") 的结果是：",
+        "prompt": "下面表达式的结果是：",
+        "code": "\"abchibca\".strip(\"abc\")",
         "options": [
           "'hi'",
           "'h'",
@@ -889,7 +893,8 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "执行 ls = [1, 2]；ls.append([3, 4])；print(len(ls)) 的结果是：",
+        "prompt": "执行下面的代码，结果是：",
+        "code": "ls = [1, 2]\nls.append([3, 4])\nprint(len(ls))",
         "options": [
           "2",
           "3",
@@ -901,7 +906,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "ls = [3, 1, 2]；result = ls.sort()；则 result 与 ls 分别是：",
+        "prompt": "执行下面的代码后，result 与 ls 分别是：",
+        "code": "ls = [3, 1, 2]\nresult = ls.sort()",
         "options": [
           "[1, 2, 3] 与 [1, 2, 3]",
           "None 与 [1, 2, 3]",
@@ -1192,7 +1198,8 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "设 A = {1, 2, 3}，B = {2, 3, 4}，则 A - B 与 A ^ B 分别是：",
+        "prompt": "已知集合 A 和 B，下面两个表达式的结果分别是：",
+        "code": "A = {1, 2, 3}\nB = {2, 3, 4}\nA - B\nA ^ B",
         "options": [
           "{1} 与 {1, 4}",
           "{4} 与 {1, 4}",
@@ -1356,7 +1363,8 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "对 d = {\"a\": 1} 执行 print(d.get(\"b\"))，输出是：",
+        "prompt": "执行下面的代码，输出是：",
+        "code": "d = {\"a\": 1}\nprint(d.get(\"b\"))",
         "options": [
           "报错 KeyError",
           "None",

@@ -240,7 +240,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "关于 def f(*args, **kwargs)，下列说法正确的是：",
+        "prompt": "关于下面的函数定义，下列说法正确的是：",
+        "code": "def f(*args, **kwargs):\n    pass",
         "options": [
           "args 是列表，kwargs 是字典",
           "args 是元组，kwargs 是字典",
@@ -340,7 +341,8 @@
     "exercises": [
       {
         "kind": "choice",
-        "prompt": "执行下列代码后，输出是：def f(): print(1)；r = f()；print(r)",
+        "prompt": "执行下面的代码后，输出是：",
+        "code": "def f():\n    print(1)\n\nr = f()\nprint(r)",
         "options": [
           "1 与 1",
           "1 与 None",
@@ -469,7 +471,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "执行 factorial(4)（factorial(n) = n * factorial(n-1)，fac(1)=1），返回值为：",
+        "prompt": "已知递归函数 factorial 的定义如下，factorial(4) 的返回值是：",
+        "code": "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nfactorial(4)",
         "options": [
           "12",
           "24",
@@ -477,7 +480,7 @@
           "4"
         ],
         "answer": 1,
-        "explain": "4 × 3 × 2 × 1 = 24。递归展开为 4*fac(3) = 4*3*fac(2) = 4*3*2*fac(1) = 24。"
+        "explain": "4 × 3 × 2 × 1 = 24。递归展开为 4*factorial(3) = 4*3*factorial(2) = 4*3*2*factorial(1) = 24。"
       },
       {
         "kind": "output",
@@ -682,7 +685,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "关于 if __name__ == \"__main__\":，下列说法正确的是：",
+        "prompt": "关于下面的代码，下列说法正确的是：",
+        "code": "if __name__ == \"__main__\":\n    print(\"run\")",
         "options": [
           "这段代码在文件被 import 时执行",
           "这段代码只在文件被直接运行时执行",

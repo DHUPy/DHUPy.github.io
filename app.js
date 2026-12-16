@@ -400,6 +400,7 @@
       if (exercise.kind === "choice") {
         const multi = Array.isArray(exercise.answer);
         return `
+          ${exercise.code ? codeBlock(exercise.code, "PYTHON") : ""}
           <div class="choice-grid">
             ${exercise.options
               .map(
