@@ -2919,6 +2919,11 @@
   },
   {
     "kind": "compile",
+    "name": "ai[5] 提示工程与 API 调用 练习4",
+    "code": "data = resp.json()\nprint(data[\"choices\"][0][\"message\"][\"content\"])"
+  },
+  {
+    "kind": "compile",
     "name": "试卷 A 选择2",
     "code": "print(\"东华\"[1])"
   },
