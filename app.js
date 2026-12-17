@@ -656,18 +656,15 @@
         </div>
         <div class="strategy-grid">
           <div class="strategy-card">
-            <span>01</span>
-            <h3>选择填空控制在 30 分钟</h3>
+            <div class="strategy-card-head"><span>01</span><h3>选择填空控制在 30 分钟</h3></div>
             <p>选择题 10 题不超过 10 分钟；填空 15 空平均每空 1 分钟。不会的先标记跳过，别在一道题上耗 5 分钟。</p>
           </div>
           <div class="strategy-card">
-            <span>02</span>
-            <h3>GUI 题先默写骨架</h3>
+            <div class="strategy-card-head"><span>02</span><h3>GUI 题先默写骨架</h3></div>
             <p>import、Tk()、title、geometry、控件、mainloop——六行写完就有了基本分，再补控件与回调。</p>
           </div>
           <div class="strategy-card">
-            <span>03</span>
-            <h3>文件题先想三步</h3>
+            <div class="strategy-card-head"><span>03</span><h3>文件题先想三步</h3></div>
             <p>open + readlines、strip 后 split、累加后格式化输出。三步写对，中间加什么统计都不慌。</p>
           </div>
         </div>
