@@ -291,7 +291,11 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
 .lesson-card-button { border: 0; background: transparent; width: 100%; text-align: left; cursor: pointer; }
 .lesson-card-button:hover h3 { color: var(--blue); }
 .lesson-card-button > span:last-child { display: block; }
-.goal-title { font-size: 15px !important; }
+.goal-title { font-size: 20px !important; }
+.goal-strip .card-kicker { font-size: 13px; }
+.goal-list > div { gap: 10px; font-size: 15px; }
+.goal-list span { flex-basis: 22px; width: 22px; height: 22px; font-size: 13px; }
+.goal-list p { margin-top: 0; line-height: 1.75; }
 
 .paper-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .paper-card { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .88); }
