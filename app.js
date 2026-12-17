@@ -505,8 +505,10 @@
       .map(
         (section) => `
         <button class="module-card" data-go="section" data-section-key="${section.key}">
-          <span class="module-card-icon">${section.no}</span>
-          <span class="module-card-title">${escapeHtml(section.title)}${section.note ? ` <em class="title-note">${escapeHtml(section.note)}</em>` : ""}</span>
+          <span class="module-card-head">
+            <span class="module-card-icon">${section.no}</span>
+            <span class="module-card-title">${escapeHtml(section.title)}${section.note ? ` <em class="title-note">${escapeHtml(section.note)}</em>` : ""}</span>
+          </span>
           <span class="module-card-copy">${escapeHtml(section.summary)}</span>
           <span class="module-card-link">${(C.topics[section.key] || []).length} 个小节 · 进入学习 →</span>
         </button>`
