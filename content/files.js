@@ -561,7 +561,7 @@
         "h": "三、跳过空行与表头",
         "p": [
           "文件末尾常有空行，直接 split 会得到 ['']，转 int 就报错。判断一下 if not line: continue 就能跳过。",
-          "带表头的文件（第一行是字段名），要么用 lines[1:] 从第二行开始，要么在循环里判断是不是表头。前者更简洁，但要求确实只有一行表头。"
+          "带表头的文件（第一行是字段名），要么用 lines[1:] 从第二行开始，要么在循环里判断是不是表头。前者更简洁，但前提是确实只有一行表头。"
         ],
         "code": "with open(\"campus_sales.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ntotal = 0\nfor line in lines[1:]:           # 跳过表头\n    line = line.strip()\n    if not line:\n        continue\n    name, num, price = line.split(\",\")\n    total += int(num) * float(price)\n\nprint(\"总销售额：{:.1f}\".format(total))",
         "files": {
@@ -827,7 +827,7 @@
         "h": "二、分组统计：用字典当计数器",
         "p": [
           "按班级统计人数、按等级统计分布，本质都是“用一个字典累计”。键是类别，值是计数。核心一句是 counts[key] = counts.get(key, 0) + 1。",
-          "统计完再遍历字典输出。如果要求按次数排序，用 sorted(d.items(), key=lambda x: x[1], reverse=True)。"
+          "统计完再遍历字典输出。如果需要按次数排序，用 sorted(d.items(), key=lambda x: x[1], reverse=True)。"
         ],
         "code": "with open(\"class_scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\ndist = {}\nfor line in lines:\n    line = line.strip()\n    if not line:\n        continue\n    cls, score = line.split(\",\")\n    score = int(score)\n    if score >= 90:\n        level = \"优秀\"\n    elif score >= 60:\n        level = \"及格\"\n    else:\n        level = \"不及格\"\n    key = cls + \"-\" + level\n    dist[key] = dist.get(key, 0) + 1\n\nfor k, v in sorted(dist.items()):\n    print(k, v)",
         "files": {
@@ -854,7 +854,7 @@
           "有没有跳过表头与空行？",
           "数值字段有没有 int / float 转换？",
           "空文件、除零有没有考虑？",
-          "平均分是否按要求保留两位小数？",
+          "平均分保留两位小数了吗？",
           "输出格式是否与题目一致（冒号、单位、换行）？",
           "变量名是否清楚，逻辑是否一眼能看懂（过程分）？"
         ]

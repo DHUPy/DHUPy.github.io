@@ -1,4 +1,4 @@
-/* 第 7 章：GUI 窗口程序：内容数据（由 tools/update-gui-ppt.js 生成，示例对齐课件第 6 节） */
+/* 第 7 章：GUI 窗口程序：内容数据（由 tools/update-gui-ppt.js 生成） */
 (function () {
   const C = window.PY_COURSE;
 
@@ -24,10 +24,10 @@
         "h": "二、六行骨架，必须背下来",
         "p": [
           "这六行是期末 GUI 题的“起手式”。写不出别的可以，这六行不能丢：它们决定了程序能不能跑起来。",
-          "课件第 63 页给的就是这段最小骨架：from tkinter import * 导入画图库；root = Tk() 创建根窗体（第 1 个 T 大写，第 2 个 k 小写）；root.title() 设标题；root.geometry(\"320x240\") 设大小（中间是小写字母 x 表示乘）；最后 root.mainloop() 进入主循环。"
+          "这段最小骨架就是：from tkinter import * 导入画图库；root = Tk() 创建根窗体（第 1 个 T 大写，第 2 个 k 小写）；root.title() 设标题；root.geometry(\"320x240\") 设大小（中间是小写字母 x 表示乘）；最后 root.mainloop() 进入主循环。"
         ],
         "code": "from tkinter import *      # 导入画图库\nroot = Tk()                # 创建一个根窗体，第1个T大写，第2个k小写\nroot.title(\"我的第一个Python窗体\")\nroot.geometry(\"320x240\")   # 注意中间是小写字母x表示乘\nroot.mainloop()",
-        "note": "课件一律用 from tkinter import *，后面直接写 Tk()、Label(...)、Button(...)；也可以改用 import tkinter as tk 的写法，两者等价，本讲义按课件的写法统一。顺序不能乱：控件必须在 mainloop 之前创建，写在 mainloop 之后的代码要等窗口关闭才执行。"
+        "note": "统一用 from tkinter import *，后面直接写 Tk()、Label(...)、Button(...)；也可以改用 import tkinter as tk 的写法，两者等价。顺序不能乱：控件必须在 mainloop 之前创建，写在 mainloop 之后的代码要等窗口关闭才执行。"
       },
       {
         "h": "三、根窗体：一切的父容器",
@@ -184,7 +184,7 @@
       {
         "h": "二、Label：显示文字或图片",
         "p": [
-          "Label 是最简单的控件，用来显示不可编辑的文字。课件第 65 页给的做法是：用控件实例的 configure() 方法改变属性 text 的值——lb.configure(text=s)。这是“结果标签”的标准做法。",
+          "Label 是最简单的控件，用来显示不可编辑的文字。常用做法是用控件实例的 configure() 方法改变属性 text 的值——lb.configure(text=s)。这是“结果标签”的标准做法。",
           "也可以一开始就用 textvariable 绑定一个 StringVar，之后改变量的值，标签自动更新。两种写法都对，configure 更直观。"
         ],
         "code": "lb = Label(root, text=\"请输入姓名\")\nlb.pack()\n\nlb.configure(text=\"已提交\")     # 运行时修改显示内容"
@@ -192,7 +192,7 @@
       {
         "h": "三、Entry 与 Text：单行与多行输入",
         "p": [
-          "Entry 是单行输入框：课件示例用 ent1.get() 取值、ent1.delete(0, END) 清空；Text 是多行文本框：课件示例用 txt.insert(END, s) 每次从文本框尾部（END）追加文本，取全部内容写 txt.get(\"1.0\", END)。",
+          "Entry 是单行输入框：常用 ent1.get() 取值、ent1.delete(0, END) 清空；Text 是多行文本框：常用 txt.insert(END, s) 每次从文本框尾部（END）追加文本，取全部内容写 txt.get(\"1.0\", END)。",
           "注意 Text 的索引是“行.列”的字符串格式，1.0 表示第 1 行第 0 列。这是它最容易记错的地方。"
         ],
         "table": {
@@ -365,37 +365,37 @@
   },
   {
     "title": "布局：pack 与 grid",
-    "lead": "界面好不好看，多半取决于布局。课件里直接用单选窗口和复选窗口两个完整例子演示了 pack：控件从上往下依次排队；grid 则是课件说的“网格排列，类似于 excel”。两种方法不能混用在同一个容器里——这是 GUI 题最常见的“界面出不来”原因。",
+    "lead": "界面好不好看，多半取决于布局。下面用单选窗口和复选窗口两个完整例子来演示 pack：控件从上往下依次排队；grid 则是“网格排列，类似于 excel”。两种方法不能混用在同一个容器里——这是 GUI 题最常见的“界面出不来”原因。",
     "goals": [
-      "能照着课件的单选、复选示例写出 pack 布局",
+      "能写出单选、复选窗口的 pack 布局",
       "掌握 pack 的 side、fill、padx、pady",
       "掌握 grid 的 row、column、sticky",
       "知道为什么不能混用布局，会先用 Frame 分区"
     ],
     "blocks": [
       {
-        "h": "一、pack：课件的单选窗口示例",
+        "h": "一、pack：单选窗口示例",
         "p": [
-          "pack() 是最简单的布局方法：谁先调用 pack()，谁就排在最上面，后面的控件依次往下排。课件第 68 页的“单选 GUI”就是标准示范——一个标签 lb、三个单选按钮 rd1~rd3，每个控件创建后紧跟一句 .pack()，窗口里就从上到下排成一列。",
-          "注意课件的书写顺序：先 from tkinter import *，再 root = Tk() 建根窗体、设标题和 200x200 尺寸；然后创建 lb、var、rd1~rd3，每个控件创建后立刻调用 pack()；最后 root.mainloop()。Mysel 里用 lb.configure(text = s) 把选中的结果显示到标签上。"
+          "pack() 是最简单的布局方法：谁先调用 pack()，谁就排在最上面，后面的控件依次往下排。经典的单选窗口就是标准示范——一个标签 lb、三个单选按钮 rd1~rd3，每个控件创建后紧跟一句 .pack()，窗口里就从上到下排成一列。",
+          "注意书写顺序：先 from tkinter import *，再 root = Tk() 建根窗体、设标题和 200x200 尺寸；然后创建 lb、var、rd1~rd3，每个控件创建后立刻调用 pack()；最后 root.mainloop()。Mysel 里用 lb.configure(text = s) 把选中的结果显示到标签上。"
         ],
         "code": "from tkinter import *\n\ndef Mysel():\n    choice = var.get()\n    choice_dict = {0: '甲', 1: '乙', 2: '丙'}\n    s = \"您选了{}项\".format(choice_dict[choice])\n    lb.configure(text = s)\n\nroot = Tk()\nroot.title(\"单选GUI\")\nroot.geometry(\"200x200\")\n\nlb = Label(root)\nlb.pack()\n\nvar = IntVar()\n\nrd1 = Radiobutton(root, text=\"甲\", variable=var, value=0, command = Mysel)\nrd1.pack()\n\nrd2 = Radiobutton(root, text=\"乙\", variable=var, value=1, command = Mysel)\nrd2.pack()\n\nrd3 = Radiobutton(root, text=\"丙\", variable=var, value=2, command = Mysel)\nrd3.pack()\n\nroot.mainloop()",
-        "note": "课件这一页的关键写法：每个控件单独一行创建，下一行紧跟“控件实例名.pack()”；command 只写函数名 Mysel，不加括号；用 lb.configure(text = s) 更新标签文字。"
+        "note": "关键写法：每个控件单独一行创建，下一行紧跟“控件实例名.pack()”；command 只写函数名 Mysel，不加括号；用 lb.configure(text = s) 更新标签文字。"
       },
       {
-        "h": "二、pack：课件的复选窗口示例",
+        "h": "二、pack：复选窗口示例",
         "p": [
-          "同一个 pack 套路，换成复选按钮 Checkbutton 同样适用。课件第 70 页的“复选 GUI”里，标题标签 lb、四个复选按钮 ch1~ch4、确认按钮 btn、结果标签 lb2 依次 .pack()，全部自上而下排好。",
+          "同一个 pack 套路，换成复选按钮 Checkbutton 同样适用。复选窗口里，标题标签 lb、四个复选按钮 ch1~ch4、确认按钮 btn、结果标签 lb2 依次 .pack()，全部自上而下排好。",
           "四个复选按钮各用各的变量 CheckVar1~CheckVar4（IntVar()），onvalue = 1、offvalue = 0；点击 OK 调用 run1，逐个判断 CheckVar.get() 是否为 1，把勾选项拼成字符串后用 lb2.configure(text = s) 显示。"
         ],
         "code": "from tkinter import *\n\ndef run1():\n    if CheckVar1.get() == 0 and CheckVar2.get() == 0 and CheckVar3.get() == 0 and CheckVar4.get() == 0:\n        s = \"您没有选择任何爱好项目\"\n    else:\n        s1 = s2 = s3 = s4 = \"\"\n        if CheckVar1.get() == 1:\n            s1 = '足球'\n        if CheckVar2.get() == 1:\n            s2 = '篮球'\n        if CheckVar3.get() == 1:\n            s3 = '游泳'\n        if CheckVar4.get() == 1:\n            s4 = '田径'\n        s = '您选择了{}{}{}{}'.format(s1, s2, s3, s4)\n    lb2.configure(text = s)\n\nroot = Tk()\nroot.title(\"复选GUI\")\n\nlb = Label(root, text = \"请选择您的爱好项目：\")\nlb.pack()\n\nCheckVar1 = IntVar()\nCheckVar2 = IntVar()\nCheckVar3 = IntVar()\nCheckVar4 = IntVar()\n\nch1 = Checkbutton(root, text = \"足球\", variable = CheckVar1, onvalue = 1, offvalue = 0)\nch1.pack()\n\nch2 = Checkbutton(root, text = \"篮球\", variable = CheckVar2, onvalue = 1, offvalue = 0)\nch2.pack()\n\nch3 = Checkbutton(root, text = \"游泳\", variable = CheckVar3, onvalue = 1, offvalue = 0)\nch3.pack()\n\nch4 = Checkbutton(root, text = \"田径\", variable = CheckVar4, onvalue = 1, offvalue = 0)\nch4.pack()\n\nbtn = Button(root, text = \"OK\", command = run1)\nbtn.pack()\n\nlb2 = Label(root, text = \"\")\nlb2.pack()\n\nroot.mainloop()",
         "note": "“您没有选择任何爱好项目”和“您选择了____”两个分支最后都要落到 lb2.configure(text = s)，所以代码把显示语句放在 if/else 之后统一执行。"
       },
       {
-        "h": "三、grid：课件的网格排列，类似 Excel",
+        "h": "三、grid：网格排列，类似 Excel",
         "p": [
-          "课件对 grid 的原话是“网格排列，类似于 excel”：窗口像表格一样被分成一行一行的格子，用 row（第几行）和 column（第几列）指定控件放哪一格，行号、列号都从 0 开始。",
-          "课件没有给 grid 的完整程序，下面按课件的控件命名习惯（lb、ent1、btn）和同样的 from tkinter import * 写法补一个两行表单：第 0 行放“姓名”标签和输入框，第 1 行放“年龄”标签和输入框，第 2 行放按钮并用 columnspan=2 横跨两列。"
+          "grid 采用“网格排列，类似于 excel”的方式：窗口像表格一样被分成一行一行的格子，用 row（第几行）和 column（第几列）指定控件放哪一格，行号、列号都从 0 开始。",
+          "下面用常见的控件命名（lb、ent1、btn）和同样的 from tkinter import * 写法，给出一个两行表单：第 0 行放“姓名”标签和输入框，第 1 行放“年龄”标签和输入框，第 2 行放按钮并用 columnspan=2 横跨两列。"
         ],
         "code": "from tkinter import *\n\nroot = Tk()\nroot.title(\"grid 表单\")\nroot.geometry(\"260x160\")\n\nlb1 = Label(root, text=\"姓名：\")\nlb1.grid(row=0, column=0, sticky=\"e\", padx=6, pady=4)\n\nent1 = Entry(root)\nent1.grid(row=0, column=1, padx=6, pady=4)\n\nlb2 = Label(root, text=\"年龄：\")\nlb2.grid(row=1, column=0, sticky=\"e\", padx=6, pady=4)\n\nent2 = Entry(root)\nent2.grid(row=1, column=1, padx=6, pady=4)\n\nbtn = Button(root, text=\"提交\")\nbtn.grid(row=2, column=0, columnspan=2, pady=8)\n\nroot.mainloop()",
         "note": "sticky=\"e\" 让标签靠格子右侧（东面）对齐，后面的输入框自然就排成一列；columnspan=2 让按钮跨两列，这是表单底部按钮的常用写法。"
@@ -419,7 +419,7 @@
       {
         "h": "六、pack 与 grid 怎么选",
         "p": [
-          "一句话：从上往下一列排，用 pack（课件的单选、复选窗口都是这样）；要左右对齐成表格，用 grid。简单题里 pack 足够，需要“标签 + 输入框 + 按钮”对齐时 grid 更整齐。",
+          "一句话：从上往下一列排，用 pack；要左右对齐成表格，用 grid。简单题里 pack 足够，需要“标签 + 输入框 + 按钮”对齐时 grid 更整齐。",
           "同一个父容器里只能选一种，混用会卡死。但不同容器可以各用各的：外层 pack 分块，块内用 grid 排表。"
         ],
         "table": {
@@ -432,7 +432,7 @@
             [
               "标题 + 若干控件竖排",
               "pack",
-              "一行一个，代码最短，和课件单选/复选示例一致"
+              "一行一个，代码最短，与单选、复选示例一致"
             ],
             [
               "标签与输入框左右对齐",
@@ -688,7 +688,7 @@
       {
         "h": "一、Radiobutton：一组里只能选一个",
         "p": [
-          "单选按钮的关键是“同组共享一个变量”。课件第 68 页的单选示例里，rd1、rd2、rd3 三个 Radiobutton 绑定同一个 var = IntVar()，各自的 value 是 0、1、2，command 都写 Mysel；Mysel 里用 var.get() 取到被选中项的 value，再查表显示。",
+          "单选按钮的关键是“同组共享一个变量”。单选示例里，rd1、rd2、rd3 三个 Radiobutton 绑定同一个 var = IntVar()，各自的 value 是 0、1、2，command 都写 Mysel；Mysel 里用 var.get() 取到被选中项的 value，再查表显示。",
           "读取时用 var.get()，得到的是被选中那个按钮的 value。所以 value 既是标识，也是数据——如果 value 直接设成票价，读取后就能直接参与计算。"
         ],
         "code": "var = IntVar()\nvar.set(1)\n\nRadiobutton(root, text=\"成人票 100 元\", variable=var, value=100).pack()\nRadiobutton(root, text=\"学生票 50 元\", variable=var, value=50).pack()\n\ndef show():\n    print(\"单价：\", var.get())"
@@ -696,7 +696,7 @@
       {
         "h": "二、Checkbutton：可以多选",
         "p": [
-          "复选按钮每个都要独立变量（通常是 IntVar），onvalue 表示勾选时变量的值，offvalue 表示未勾选时的值。课件第 69 页的标准写法是 ch1 = Checkbutton(root, text = \"足球\", variable = CheckVar1, onvalue = 1, offvalue = 0)，第 70 页再把 ch1~ch4 逐个 pack() 排成一列。",
+          "复选按钮每个都要独立变量（通常是 IntVar），onvalue 表示勾选时变量的值，offvalue 表示未勾选时的值。标准写法是 ch1 = Checkbutton(root, text = \"足球\", variable = CheckVar1, onvalue = 1, offvalue = 0)，再把 ch1~ch4 逐个 pack() 排成一列。",
           "常见错误是多个 Checkbutton 共用一个变量，结果勾一个全部联动。每个选项必须有自己的一对变量与 onvalue/offvalue。"
         ],
         "code": "vip = IntVar()\nins = IntVar()\n\nCheckbutton(root, text=\"快速通道 +40\", variable=vip,\n              onvalue=40, offvalue=0).pack()\nCheckbutton(root, text=\"购买保险 +5\", variable=ins,\n              onvalue=5, offvalue=0).pack()\n\ndef show():\n    print(\"附加费：\", vip.get() + ins.get())"

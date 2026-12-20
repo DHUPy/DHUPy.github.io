@@ -2,7 +2,7 @@ window.PY_DATA = {
   meta: {
     title: "计算思维与人工智能（Python语言程序与设计）",
     semester: "2026 秋季学期",
-    sourceNote: "题型与分值口径以复习讲义为准；PPT 中的程序填空题量存在差异，因此不在本站推算卷面总分。",
+    sourceNote: "题型与分值按课程复习范围整理；不同试卷的程序填空题量存在差异，因此不在本站推算卷面总分。",
   },
   sections: {
     io: {
@@ -100,7 +100,7 @@ out.close()`,
       tags: ["tkinter", "Tk()", "Entry", "Button", "Label"],
       keyPoints: [
         ["根窗体", "导入 tkinter，创建 root = Tk()，设置 title 和 geometry，最后 mainloop()。"],
-        ["控件", "常用 Button、Entry、Label、Text、Radiobutton、Checkbutton；题目无特别要求时可使用 pack。"],
+        ["控件", "常用 Button、Entry、Label、Text、Radiobutton、Checkbutton；没有特殊布局限制时可使用 pack。"],
         ["交互", "Entry 用 get() 读取、delete() 清空；Button 用 command=函数名 绑定事件。"],
       ],
       syntax: `import tkinter as tk
@@ -308,7 +308,7 @@ out.close()
 print("缺勤人数：", len(absent))
 print("缺勤名单：", absent)`,
       checklist: ["open() 指定正确路径、模式和 encoding", "readlines() 读取文本行", "strip() 去掉行尾换行并用 split(',') 拆分字段", "使用列表保存缺勤姓名", "写入完成后调用 close()"],
-      explanation: "文件题按讲义中的“打开文件—处理文件—关闭文件”组织：读取后清洗、拆分、筛选，再写入并显式关闭文件。",
+      explanation: "文件题按“打开文件—处理文件—关闭文件”的流程组织：读取后清洗、拆分、筛选，再写入并显式关闭文件。",
     },
     {
       id: "mc-09",
@@ -369,7 +369,7 @@ print(second)`,
       id: "mc-14",
       type: "choice",
       category: "文件",
-      prompt: "按讲义中“打开—处理—关闭”的文件流程，处理完成后应使用哪个方法？",
+      prompt: "按“打开—处理—关闭”的文件流程，处理完成后应使用哪个方法？",
       options: ["read()", "write()", "close()", "split()"],
       answer: 2,
       explanation: "文件完成读取或写入后应调用 close() 关闭文件；这样也能保证写入内容正确保存。",

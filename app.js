@@ -521,7 +521,7 @@
           <div class="eyebrow"><span class="eyebrow-dot"></span>2026 秋季学期 · 期末复习站</div>
           <h1>把 0 和 1，<br /><em>读成</em>你的分数。</h1>
           <p class="hero-lead">
-            这是一份为《计算思维与人工智能（Python 语言程序与设计）》准备的复习讲义。八个板块按课件顺序展开，
+            这是一份为《计算思维与人工智能（Python 语言程序与设计）》准备的期末复习站。八个板块按知识脉络展开，
             每个知识点都从“为什么”讲到“怎么写”，配可直接运行的示例、可下载的示例文件与逐题详解的练习。
             最后用四套整卷模拟检验成果。
           </p>
@@ -548,7 +548,7 @@
       </section>
 
       <div class="stat-strip">
-        <div class="stat-item"><span class="stat-number">${C.sections.length}<span>&nbsp;章</span></span><span class="stat-label">覆盖课件全部内容</span></div>
+        <div class="stat-item"><span class="stat-number">${C.sections.length}<span>&nbsp;章</span></span><span class="stat-label">覆盖课程核心内容</span></div>
         <div class="stat-divider"></div>
         <div class="stat-item"><span class="stat-number">${totalTopics()}<span>&nbsp;节</span></span><span class="stat-label">知识点逐条拆解</span></div>
         <div class="stat-divider"></div>
@@ -561,14 +561,14 @@
       <section class="section-block">
         <div class="section-heading">
           <div><div class="eyebrow"><span class="eyebrow-dot"></span>COURSE MAP</div><h2>八个板块，一条主线</h2></div>
-          <p>从计算思维讲到 GUI 与大模型，顺序与课件一致。每节都有“为什么—怎么写—容易错在哪”三层。</p>
+          <p>从计算思维讲到 GUI 与大模型，按由浅入深的学习顺序展开。每节都有“为什么—怎么写—容易错在哪”三层。</p>
         </div>
         <div class="module-grid">${sectionCards}</div>
       </section>
 
       <section class="section-block">
         <div class="section-heading">
-          <div><div class="eyebrow"><span class="eyebrow-dot"></span>HOW TO USE</div><h2>怎么用这份讲义</h2></div>
+          <div><div class="eyebrow"><span class="eyebrow-dot"></span>HOW TO USE</div><h2>怎么用这个复习站</h2></div>
         </div>
         <div class="bottom-grid">
           <div class="feature-card feature-card-green">

@@ -847,7 +847,7 @@
           "字符串乘法比内层循环更简洁",
           "倒三角用 range 反向递减"
         ],
-        "explain": "字符串乘法是最省事的写法。如果题目要求必须用内层循环，就把 print(\"*\" * i) 换成 for j in range(i): print(\"*\", end=\"\") 再补一个 print()。"
+        "explain": "字符串乘法是最省事的写法。如果题目限定必须用内层循环，就把 print(\"*\" * i) 换成 for j in range(i): print(\"*\", end=\"\") 再补一个 print()。"
       }
     ]
   },
@@ -920,7 +920,7 @@
           "else 在 try 没有出错时执行，finally 无论是否出错都会执行（常用来关闭文件）。这四个块组合起来，就是完整的异常处理结构。"
         ],
         "code": "try:\n    n = eval(input(\"请输入一个整数：\"))\n    print(100 / n)\nexcept ZeroDivisionError:\n    print(\"除数不能为 0\")\nexcept (ValueError, NameError):\n    print(\"输入的不是数字\")\nexcept Exception as e:\n    print(\"其他错误：\", e)\nelse:\n    print(\"计算完成\")\nfinally:\n    print(\"程序结束\")",
-        "note": "考试写题时，如果题目没要求处理异常，不要主动加 try，会让代码变长且容易出错。异常处理是“需要时才用”的工具。"
+        "note": "考试写题时，如果题目没有明确要求处理异常，不要主动加 try，会让代码变长且容易出错。异常处理是“需要时才用”的工具。"
       },
       {
         "h": "三、四步调试法",
