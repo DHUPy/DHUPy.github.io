@@ -33,15 +33,15 @@
         "h": "三、根窗体：一切的父容器",
         "p": [
           "root = Tk() 创建的是根窗体（也叫主窗口），它是整个程序的根容器，所有控件都直接或间接放在它里面。它是 tkinter 底层控件的实例。",
-          "常用设置：title() 设标题，geometry(\"宽x高\") 设初始尺寸，resizable(False, False) 禁止缩放，configure(bg=\"#f0f0f0\") 设背景色。"
+          "常用设置：title() 设标题，geometry(\"宽x高\") 设初始尺寸，configure(bg=\"#f0f0f0\") 设背景色。"
         ],
-        "code": "from tkinter import *\n\nroot = Tk()\nroot.title(\"体温筛查\")\nroot.geometry(\"360x240\")\nroot.configure(bg=\"#eef7fb\")\nroot.resizable(False, False)\n\nroot.mainloop()",
-        "note": "geometry() 还能写 \"400x300+200+100\" 把窗口放到指定位置；中间一定是小写字母 x，写成 * 或大写 X 会报 TclError。这几行是 GUI 题的门面分。"
+        "code": "from tkinter import *\n\nroot = Tk()\nroot.title(\"体温筛查\")\nroot.geometry(\"360x240\")\nroot.configure(bg=\"#eef7fb\")\n\nroot.mainloop()",
+        "note": "geometry() 中间一定是小写字母 x，写成 * 或大写 X 会报 TclError。这几行是 GUI 题的门面分。"
       },
       {
         "h": "四、控件与容器的关系",
         "p": [
-          "每个控件创建时都要指定“父容器”：Label(root, ...) 表示这个标签放在 root 里。如果用 Frame 分块，父子关系就变成 Frame 在前、控件挂在 Frame 上。",
+          "每个控件创建时都要指定“父容器”：Label(root, ...) 表示这个标签放在 root 里。第一个参数写 root，控件就属于这个根窗体。",
           "布局方法有两种主流写法：pack() 按顺序自上而下（或左右）排列，简单但不精确；grid(row=, column=) 按网格排列，像 Excel 一样定位，适合表单式界面。两者不要混用在同一个容器里。"
         ],
         "table": {
@@ -85,12 +85,12 @@
         }
       },
       {
-        "h": "五、控件树：谁装在谁里面",
+        "h": "五、控件树：父容器别写错",
         "p": [
-          "tkinter 的界面是一棵树：Tk() 是根，Frame 是中间的分组容器，Label、Button 这些是叶子。创建控件时第一个参数写父容器，写错就会出现“控件跑到另一个窗口里”的怪现象。",
-          "平时可以不建 Frame，所有控件直接挂在 root 上，简单题够用。界面复杂时加一层 Frame 分块，布局会好控制得多。"
+          "tkinter 的界面是一棵树：Tk() 是根，Label、Button 这些控件直接挂在 root 上。创建控件时第一个参数写父容器，写错就会出现“控件跑到另一个窗口里”的怪现象。",
+          "本课程里的界面控件都直接挂在 root 上，创建后立刻调用 pack() 或 grid() 布局，结构简单清楚。"
         ],
-        "code": "from tkinter import *\n\nroot = Tk()\nroot.title(\"控件树\")\n\ntop = Frame(root)          # 上区\ntop.pack()\nLabel(top, text=\"上区标题\").pack()\n\nbottom = Frame(root)       # 下区\nbottom.pack()\nLabel(bottom, text=\"下区标题\").pack()\n\nroot.mainloop()"
+        "code": "from tkinter import *\n\nroot = Tk()\nroot.title(\"控件树\")\n\nLabel(root, text=\"第一行标题\").pack()\nLabel(root, text=\"第二行标题\").pack()\n\nroot.mainloop()"
       }
     ],
     "pitfalls": [
@@ -107,11 +107,11 @@
         "options": [
           "root = Window()",
           "root = Tk()",
-          "root = Frame()",
+          "root = Label()",
           "root = Root()"
         ],
         "answer": 1,
-        "explain": "Tk() 创建根窗体；Frame 是容器控件，要放在某个父容器里；Window 与 Root 都不是 tkinter 的类。"
+        "explain": "Tk() 创建根窗体；Label 是控件类；Window 与 Root 都不是 tkinter 的类。"
       },
       {
         "kind": "choice",
@@ -156,7 +156,7 @@
           "root.geometry(\"400*300\")",
           "root.geometry(\"400x300\")",
           "root.size(400, 300)",
-          "root.config(width=400, height=300)"
+          "root.geometry(400, 300)"
         ],
         "answer": 1,
         "explain": "geometry 的参数是字符串，格式为“宽x高”，中间是小写字母 x。config 改的是控件自身属性，不能改整个窗口大小。"
@@ -185,7 +185,7 @@
         "h": "二、Label：显示文字或图片",
         "p": [
           "Label 是最简单的控件，用来显示不可编辑的文字。常用做法是用控件实例的 configure() 方法改变属性 text 的值——lb.configure(text=s)。这是“结果标签”的标准做法。",
-          "也可以一开始就用 textvariable 绑定一个 StringVar，之后改变量的值，标签自动更新。两种写法都对，configure 更直观。"
+          "也可以一开始就用 textvariable 绑定一个 StringVar，之后在输入框打字，标签自动更新。两种写法都对，configure 更直观。"
         ],
         "code": "lb = Label(root, text=\"请输入姓名\")\nlb.pack()\n\nlb.configure(text=\"已提交\")     # 运行时修改显示内容"
       },
@@ -223,7 +223,7 @@
             ],
             [
               "Listbox",
-              "lbx.get(active/curselection)",
+              "lbx.get(0)",
               "lbx.insert(END, s)",
               "lbx.delete(0, END)"
             ]
@@ -234,7 +234,7 @@
         "h": "四、Button：绑定一个函数",
         "p": [
           "Button 的属性里最重要的是 command，参数表达式为 command=函数名，注意函数名后面不能加括号。加了括号会在创建时就执行，而不是点击时执行。",
-          "如果确实需要传参数，用 lambda：command=lambda: show(1)。这是 tkinter 里最常见的进阶写法。"
+          "回调函数不需要参数时，直接写函数名。多个按钮需要不同动作时，分别定义不同的无参函数，再各自绑定 command=函数名。"
         ],
         "code": "def on_click():\n    print(\"被点击了\")\n\nbtn = Button(root, text=\"确定\", command=on_click)\nbtn.pack()",
         "note": "把这句记住：command=函数名，不加括号。考试里写成 command=on_click() 是典型失分点。"
@@ -283,7 +283,7 @@
             ]
           ]
         },
-        "note": "改属性有两个入口：创建时当参数传，或用控件.config(...) / 控件.configure(...) 事后改。界面上要刷新文字，只能走 configure。"
+        "note": "改属性有两个入口：创建时当参数传，或用控件.configure(...) 事后改。界面上要刷新文字，只能走 configure。"
       },
       {
         "h": "六、取值代码对照：别把两个 get 写混",
@@ -324,7 +324,7 @@
           "ent.read()"
         ],
         "answer": 1,
-        "explain": "Entry 用 get() 取值，返回字符串。Text 要用 get(\"1.0\", END)；Label 用 configure 设置、用 cget 读取。"
+        "explain": "Entry 用 get() 取值，返回字符串。Text 要用 get(\"1.0\", END)；Label 用 configure(text=...) 设置显示内容。"
       },
       {
         "kind": "fill",
@@ -370,7 +370,7 @@
       "能写出单选、复选窗口的 pack 布局",
       "掌握 pack 的 side、fill、padx、pady",
       "掌握 grid 的 row、column、sticky",
-      "知道为什么不能混用布局，会先用 Frame 分区"
+      "知道为什么不能混用布局"
     ],
     "blocks": [
       {
@@ -404,9 +404,8 @@
         "h": "四、不要混用：这是硬规则",
         "p": [
           "同一个父容器里，要么全用 pack，要么全用 grid。混用会让 tkinter 反复计算布局，界面可能卡死或完全不显示。",
-          "如果确实想“上面一排按钮用 pack、下面表单用 grid”，就把它们放进不同的 Frame：root 里 pack 两个 Frame，每个 Frame 内部各用一种布局。这是标准解法。"
-        ],
-        "code": "from tkinter import *\n\nroot = Tk()\n\ntop = Frame(root)\ntop.pack(fill=\"x\")\n\nButton(top, text=\"A\").pack(side=\"left\")\nButton(top, text=\"B\").pack(side=\"left\")\n\nform = Frame(root)\nform.pack(pady=10)\n\nLabel(form, text=\"姓名：\").grid(row=0, column=0)\nent1 = Entry(form)\nent1.grid(row=0, column=1)\n\nroot.mainloop()"
+          "如果界面既要上下排又要左右对齐，考试里建议统一改成 grid 表格布局，或者统一用 pack 分几行摆好，不要在同一个父容器里混搭。"
+        ]
       },
       {
         "h": "五、grid 的四个参数：定位、跨格、对齐、间距",
@@ -420,7 +419,7 @@
         "h": "六、pack 与 grid 怎么选",
         "p": [
           "一句话：从上往下一列排，用 pack；要左右对齐成表格，用 grid。简单题里 pack 足够，需要“标签 + 输入框 + 按钮”对齐时 grid 更整齐。",
-          "同一个父容器里只能选一种，混用会卡死。但不同容器可以各用各的：外层 pack 分块，块内用 grid 排表。"
+          "同一个父容器里只能选一种，混用会卡死。简单题统一用同一种布局即可，不要在同一层窗口里混搭。"
         ],
         "table": {
           "head": [
@@ -459,7 +458,7 @@
       "忘了给控件调用布局方法，控件创建了但看不见。",
       "geometry 尺寸太小，控件被裁掉。"
     ],
-    "memory": "pack 排队，grid 定位；同一容器只用一种；要混用就先开 Frame。",
+    "memory": "pack 排队，grid 定位；同一容器只用一种，不要混用。",
     "exercises": [
       {
         "kind": "choice",
@@ -467,11 +466,11 @@
         "options": [
           "界面更美观",
           "程序报错或界面无法正常显示",
-          "自动切换为 place 布局",
+          "自动切换为纵向布局",
           "控件自动隐藏"
         ],
         "answer": 1,
-        "explain": "tkinter 要求同一容器内只用一种几何管理器，混用会导致布局冲突，界面卡死或不显示。要混用就先分成不同 Frame。"
+        "explain": "tkinter 要求同一容器内只用一种几何管理器，混用会导致布局冲突，界面卡死或不显示。所以一个窗口里只能选一种布局。"
       },
       {
         "kind": "choice",
@@ -515,10 +514,10 @@
           "同一个父容器里可以同时使用 pack 和 grid",
           "grid 的 row、column 从 1 开始编号",
           "同一个父容器里只能选一种布局方式",
-          "grid 必须配合 Frame 才能用"
+          "grid 不能单独使用"
         ],
         "answer": 2,
-        "explain": "混用会让窗口卡住不显示，这是 tkinter 的硬规则。grid 的行列从 0 开始，不需要 Frame 也能直接用。"
+        "explain": "混用会让窗口卡住不显示，这是 tkinter 的硬规则。grid 的行列从 0 开始，直接写在 root 上即可。"
       }
     ]
   },
@@ -526,17 +525,17 @@
     "title": "事件回调与控件取值",
     "lead": "GUI 的核心是“点击之后发生什么”。回调函数的写法、取值的时机、结果的显示，这三步决定了程序能不能用。这一节把完整的“计算器”流程走一遍。",
     "goals": [
-      "会写不带参数与带参数的回调函数",
+      "会写无参数的回调函数",
       "掌握 get / configure / delete 三件套",
       "会处理输入非法的情况",
-      "理解 lambda 在 command 中的作用"
+      "知道 command 为什么不能加括号"
     ],
     "blocks": [
       {
         "h": "一、回调函数：点击时被调用的函数",
         "p": [
           "回调函数就是普通函数，只是它由事件触发，而不是你主动调用。写法上要注意：函数定义必须在创建 Button 之前（或至少在点击前已经定义）。",
-          "回调函数不需要参数时，直接 command=函数名。需要传参时，用 lambda 包一层：command=lambda: calc(\"+\")。"
+          "回调函数不需要参数时，直接写 command=函数名。多个按钮需要不同动作时，各自定义独立的无参函数，再分别绑定。"
         ],
         "code": "def greet():\n    lb.configure(text=\"你好，欢迎使用\")\n\nbtn = Button(root, text=\"打招呼\", command=greet)"
       },
@@ -551,10 +550,10 @@
       {
         "h": "三、用 StringVar 做数据绑定",
         "p": [
-          "StringVar 是一个“会通知界面”的变量。控件设置 textvariable=var 后，改变量的值，界面自动更新；反之用户在输入框里打字，变量也会跟着变。",
-          "取值写 var.get()，赋值写 var.set(值)。它常见于单选按钮和复选按钮，因为那两种控件需要共享一个变量来表示“当前选中项”。"
+          "StringVar 是一个“会通知界面”的变量。控件设置 textvariable=var 后，用户在输入框里打字，变量值跟着变，标签也随之自动更新。",
+          "取值写 var.get()。它常见于单选按钮和复选按钮，因为那两种控件需要共享一个变量来表示“当前选中项”。"
         ],
-        "code": "var = StringVar()\nvar.set(\"默认内容\")\n\nent = Entry(root, textvariable=var)\nent.pack()\n\nlb = Label(root, textvariable=var)\nlb.pack()\n\ndef change():\n    var.set(\"被修改了\")\n\nButton(root, text=\"修改\", command=change).pack()"
+        "code": "var = StringVar()\n\nent = Entry(root, textvariable=var)\nent.pack()\n\nlb = Label(root, textvariable=var)\nlb.pack()"
       },
       {
         "h": "四、一个能跑的加法器（完整代码）",
@@ -566,7 +565,7 @@
       {
         "h": "五、取值的三条通道：get、insert、configure",
         "p": [
-          "GUI 程序里数据只有三条路：从控件取出来（get）、把值放进控件（insert 或 set）、改控件的外观文字（configure）。任何一道题都是这三件事的组合。",
+          "GUI 程序里数据只有三条路：从控件取出来（get）、把值放进控件（insert）、改控件的外观文字（configure）。任何一道题都是这三件事的组合。",
           "记住分工：Entry/Text 用 get 与 insert/delete，Label 用 configure(text=...)，变量类控件（Radiobutton、Checkbutton）用 get() 取当前值。"
         ],
         "table": {
@@ -594,10 +593,11 @@
             [
               "Radiobutton / Checkbutton",
               "var.get()",
-              "var.set(值)"
+              "—（由用户点击改变）"
             ]
           ]
-        }
+        },
+        "note": "记住分工：Entry/Text 用 get 与 insert/delete，Label 用 configure(text=...)，变量类控件（Radiobutton、Checkbutton）用 get() 取当前值。"
       },
       {
         "h": "六、输入不是数字怎么办",
@@ -623,23 +623,23 @@
         "options": [
           "lb.text = \"结果\"",
           "lb.configure(text=\"结果\")",
-          "lb.set(\"结果\")",
+          "lb.result = \"结果\"",
           "print(lb, \"结果\")"
         ],
         "answer": 1,
-        "explain": "Label 用 configure(text=...) 修改显示内容。lb.set 是 StringVar 的方法；直接给 lb.text 赋值不会刷新界面。"
+        "explain": "Label 用 configure(text=...) 修改显示内容；直接给 lb.text 赋值不会刷新界面。"
       },
       {
         "kind": "choice",
-        "prompt": "需要给回调函数传参数时，正确的写法是：",
+        "prompt": "要让按钮被点击时调用函数 calc，正确的写法是：",
         "options": [
-          "command=calc(1)",
-          "command=lambda: calc(1)",
-          "command=calc 1",
-          "command=(calc, 1)"
+          "Button(root, text=\"计算\", command=calc())",
+          "Button(root, text=\"计算\", command=calc)",
+          "Button(root, text=\"计算\", command=\"calc\")",
+          "Button(root, text=\"计算\", onclick=calc)"
         ],
         "answer": 1,
-        "explain": "command 需要函数对象。calc(1) 会立即执行并把返回值（可能是 None）交给 command；lambda 则创建了一个无参函数，点击时才调用 calc(1)。"
+        "explain": "command 需要函数对象本身。calc() 会立即执行并把返回值交给 command；写 calc 才是把函数交给按钮，等点击时再调用。"
       },
       {
         "kind": "output",
@@ -691,7 +691,7 @@
           "单选按钮的关键是“同组共享一个变量”。单选示例里，rd1、rd2、rd3 三个 Radiobutton 绑定同一个 var = IntVar()，各自的 value 是 0、1、2，command 都写 Mysel；Mysel 里用 var.get() 取到被选中项的 value，再查表显示。",
           "读取时用 var.get()，得到的是被选中那个按钮的 value。所以 value 既是标识，也是数据——如果 value 直接设成票价，读取后就能直接参与计算。"
         ],
-        "code": "var = IntVar()\nvar.set(1)\n\nRadiobutton(root, text=\"成人票 100 元\", variable=var, value=100).pack()\nRadiobutton(root, text=\"学生票 50 元\", variable=var, value=50).pack()\n\ndef show():\n    print(\"单价：\", var.get())"
+        "code": "var = IntVar()\n\nRadiobutton(root, text=\"成人票 100 元\", variable=var, value=100).pack()\nRadiobutton(root, text=\"学生票 50 元\", variable=var, value=50).pack()\n\ndef show():\n    print(\"单价：\", var.get())"
       },
       {
         "h": "二、Checkbutton：可以多选",
@@ -704,10 +704,10 @@
       {
         "h": "三、综合项目：游乐园售票系统",
         "p": [
-          "这是模拟卷的原题，也是期末 GUI 题的标准形态。需求是：单选门票类型、复选附加服务、输入购票数量、点击计算后在标签显示类型、数量与总费用。",
+          "这是模拟卷的原题，也是期末 GUI 题的标准形态。需求是：单选门票类型、复选附加服务、输入购票数量、点击计算后在标签显示类型、数量与总费用。运行后先选择门票类型与服务，再点击计算。",
           "计算公式：总费用 = （门票单价 + 选中的附加服务费）× 数量。实现要点是把单价与服务费都放进 value / onvalue，读取后直接相加相乘，避免一大堆 if。"
         ],
-        "code": "from tkinter import *\nroot = Tk()\nroot.title(\"游乐园售票系统\")\nroot.geometry(\"330x420\")\n\nLabel(root, text=\"请选择门票类型：\").pack(pady=6)\n\nprice_var = IntVar()\nprice_var.set(100)\n\nRadiobutton(root, text=\"成人票（100 元）\", variable=price_var, value=100).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"学生票（50 元）\", variable=price_var, value=50).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"儿童票（30 元）\", variable=price_var, value=30).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"附加服务：\").pack(pady=6)\n\nvip_var = IntVar()\nins_var = IntVar()\n\nCheckbutton(root, text=\"快速通道（+40 元）\", variable=vip_var, onvalue=40, offvalue=0).pack(anchor=\"w\", padx=40)\nCheckbutton(root, text=\"购买保险（+5 元）\", variable=ins_var, onvalue=5, offvalue=0).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"购票数量：\").pack(pady=6)\nnum_ent = Entry(root, width=12)\nnum_ent.pack()\nnum_ent.insert(0, \"1\")\n\nresult = Label(root, text=\"\", fg=\"blue\")\nresult.pack(pady=12)\n\ndef calc():\n    try:\n        n = int(num_ent.get())\n    except ValueError:\n        result.configure(text=\"请输入整数数量\")\n        return\n\n    if n <= 0:\n        result.configure(text=\"数量必须大于 0\")\n        return\n\n    unit = price_var.get() + vip_var.get() + ins_var.get()\n    total = unit * n\n\n    names = {100: \"成人票\", 50: \"学生票\", 30: \"儿童票\"}\n    result.configure(\n        text=\"类型：{}\\n数量：{}张\\n总费用：{}元\".format(names.get(price_var.get(), \"未知\"), n, total)\n    )\n\nButton(root, text=\"计算费用\", command=calc).pack(pady=6)\n\nroot.mainloop()",
+        "code": "from tkinter import *\nroot = Tk()\nroot.title(\"游乐园售票系统\")\nroot.geometry(\"330x420\")\n\nLabel(root, text=\"请选择门票类型：\").pack(pady=6)\n\nprice_var = IntVar()\n\nRadiobutton(root, text=\"成人票（100 元）\", variable=price_var, value=100).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"学生票（50 元）\", variable=price_var, value=50).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"儿童票（30 元）\", variable=price_var, value=30).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"附加服务：\").pack(pady=6)\n\nvip_var = IntVar()\nins_var = IntVar()\n\nCheckbutton(root, text=\"快速通道（+40 元）\", variable=vip_var, onvalue=40, offvalue=0).pack(anchor=\"w\", padx=40)\nCheckbutton(root, text=\"购买保险（+5 元）\", variable=ins_var, onvalue=5, offvalue=0).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"购票数量：\").pack(pady=6)\nnum_ent = Entry(root, width=12)\nnum_ent.pack()\nnum_ent.insert(0, \"1\")\n\nresult = Label(root, text=\"\", fg=\"blue\")\nresult.pack(pady=12)\n\ndef calc():\n    try:\n        n = int(num_ent.get())\n    except ValueError:\n        result.configure(text=\"请输入整数数量\")\n        return\n\n    if n <= 0:\n        result.configure(text=\"数量必须大于 0\")\n        return\n\n    unit = price_var.get() + vip_var.get() + ins_var.get()\n    total = unit * n\n\n    names = {100: \"成人票\", 50: \"学生票\", 30: \"儿童票\"}\n    result.configure(\n        text=\"类型：{}\\n数量：{}张\\n总费用：{}元\".format(names.get(price_var.get(), \"未知\"), n, total)\n    )\n\nButton(root, text=\"计算费用\", command=calc).pack(pady=6)\n\nroot.mainloop()",
         "note": "注意两个细节：① 数量用 int() 转换，转换失败要提示而不是崩溃；② Label 里换行要用 \\n，tkinter 的原生 Label 支持多行文本。"
       },
       {
@@ -729,10 +729,10 @@
       {
         "h": "五、IntVar 与 StringVar：什么时候需要变量类",
         "p": [
-          "Radiobutton 与 Checkbutton 必须绑定一个变量（IntVar、StringVar、BooleanVar），因为“选中了哪个”这件事存在变量里，不在控件里。",
-          "变量要先创建再传进去。取值统一用 var.get()，设值用 var.set(...)。默认选中就是把变量的初值设成某个按钮的 value。"
+          "Radiobutton 与 Checkbutton 必须绑定一个变量（IntVar、StringVar），因为“选中了哪个”这件事存在变量里，不在控件里。",
+          "变量要先创建再传进去，取值统一用 var.get()。新建 IntVar 的默认值是 0；把某选项的 value 设为 0，它就会在窗口打开时默认选中。"
         ],
-        "code": "from tkinter import *\nroot = Tk()\nchoice = IntVar(value=1)      # 默认选中 value 为 1 的那一项\n\nRadiobutton(root, text=\"A\", variable=choice, value=1).pack()\nRadiobutton(root, text=\"B\", variable=choice, value=2).pack()\n\nprint(choice.get())              # 1\n\nroot.mainloop()",
+        "code": "from tkinter import *\nroot = Tk()\nchoice = IntVar()\n\nRadiobutton(root, text=\"A\", variable=choice, value=0).pack()\nRadiobutton(root, text=\"B\", variable=choice, value=1).pack()\n\nprint(choice.get())      # 0，默认对应 A\nroot.mainloop()",
         "note": "同一组单选按钮必须绑定同一个变量，否则会出现“两个都能选”的错误效果。这是评分点之一。"
       },
       {
@@ -765,7 +765,7 @@
           "给它们相同的 text",
           "给它们相同的 variable，不同的 value",
           "给它们不同的 variable，相同的 value",
-          "把它们放在同一个 Frame 里就行"
+          "把它们放在同一个窗口里就行"
         ],
         "answer": 1,
         "explain": "同组共享一个 variable，各自的 value 不同，选中某项时变量就等于该项的 value。variable 不同就会变成三组独立的选择。"
@@ -784,7 +784,7 @@
       },
       {
         "kind": "output",
-        "prompt": "若三个 Rebiobutton 分别 value=100/50/30，当前选中 50；两个 Checkbutton 的 onvalue 为 40 与 5，且都被勾选；数量输入 2。总费用是多少？",
+        "prompt": "若三个 Radiobutton 分别 value=100/50/30，当前选中 50；两个 Checkbutton 的 onvalue 为 40 与 5，且都被勾选；数量输入 2。总费用是多少？",
         "code": "price = 50      # Radiobutton 当前选中项的 value\nvip = 40        # 第一个 Checkbutton 勾选，onvalue=40\nins = 5         # 第二个 Checkbutton 勾选，onvalue=5\n\nunit = price + vip + ins\nprint(unit * 2)",
         "expected": "190",
         "explain": "单价 50 + 40 + 5 = 95，乘 2 得 190。这就是把金额直接放进 value / onvalue 的好处：不用写一堆 if 判断。"
@@ -793,7 +793,7 @@
         "kind": "coding",
         "prompt": "做一个自习室打印计费器：单选打印类型（黑白打印 1 元 / 彩色打印 3 元 / 照片打印 8 元），复选附加服务（装订 2 元、塑封 5 元），输入打印份数，点击后显示总价。",
         "code": "from tkinter import *\n# 单选打印类型 + 复选附加服务 + 数量输入 + 计算按钮 + 结果标签\n",
-        "reference": "from tkinter import *\nroot = Tk()\nroot.title(\"打印计费器\")\nroot.geometry(\"340x400\")\n\nLabel(root, text=\"选择打印类型：\").pack(pady=5)\n\nmain_var = IntVar()\nmain_var.set(1)\nRadiobutton(root, text=\"黑白打印 1 元\", variable=main_var, value=1).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"彩色打印 3 元\", variable=main_var, value=3).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"照片打印 8 元\", variable=main_var, value=8).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"附加服务：\").pack(pady=5)\n\nbind_var = IntVar()\nseal_var = IntVar()\nCheckbutton(root, text=\"装订 +2 元\", variable=bind_var, onvalue=2, offvalue=0).pack(anchor=\"w\", padx=40)\nCheckbutton(root, text=\"塑封 +5 元\", variable=seal_var, onvalue=5, offvalue=0).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"份数：\").pack(pady=5)\nnum = Entry(root, width=10)\nnum.pack()\nnum.insert(0, \"1\")\n\nresult = Label(root, text=\"\", fg=\"navy\")\nresult.pack(pady=10)\n\ndef calc():\n    try:\n        n = int(num.get())\n    except ValueError:\n        result.configure(text=\"请输入整数份数\")\n        return\n    if n <= 0:\n        result.configure(text=\"份数必须大于 0\")\n        return\n\n    unit = main_var.get() + bind_var.get() + seal_var.get()\n    result.configure(text=\"单价 {} 元\\n共 {} 份\\n合计 {} 元\".format(unit, n, unit * n))\n\nButton(root, text=\"计算\", command=calc).pack()\n\nroot.mainloop()",
+        "reference": "from tkinter import *\nroot = Tk()\nroot.title(\"打印计费器\")\nroot.geometry(\"340x400\")\n\nLabel(root, text=\"选择打印类型：\").pack(pady=5)\n\nmain_var = IntVar()\nRadiobutton(root, text=\"黑白打印 1 元\", variable=main_var, value=1).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"彩色打印 3 元\", variable=main_var, value=3).pack(anchor=\"w\", padx=40)\nRadiobutton(root, text=\"照片打印 8 元\", variable=main_var, value=8).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"附加服务：\").pack(pady=5)\n\nbind_var = IntVar()\nseal_var = IntVar()\nCheckbutton(root, text=\"装订 +2 元\", variable=bind_var, onvalue=2, offvalue=0).pack(anchor=\"w\", padx=40)\nCheckbutton(root, text=\"塑封 +5 元\", variable=seal_var, onvalue=5, offvalue=0).pack(anchor=\"w\", padx=40)\n\nLabel(root, text=\"份数：\").pack(pady=5)\nnum = Entry(root, width=10)\nnum.pack()\nnum.insert(0, \"1\")\n\nresult = Label(root, text=\"\", fg=\"navy\")\nresult.pack(pady=10)\n\ndef calc():\n    try:\n        n = int(num.get())\n    except ValueError:\n        result.configure(text=\"请输入整数份数\")\n        return\n    if n <= 0:\n        result.configure(text=\"份数必须大于 0\")\n        return\n\n    unit = main_var.get() + bind_var.get() + seal_var.get()\n    result.configure(text=\"单价 {} 元\\n共 {} 份\\n合计 {} 元\".format(unit, n, unit * n))\n\nButton(root, text=\"计算\", command=calc).pack()\n\nroot.mainloop()",
         "checklist": [
           "打印类型三个单选共享 main_var",
           "附加服务两个复选各自独立变量",
@@ -809,10 +809,10 @@
           "它们的 text 相同",
           "它们绑定同一个 variable，且 value 各不相同",
           "它们都用 pack 布局",
-          "它们都放在同一个 Frame 里"
+          "它们都用 grid 布局"
         ],
         "answer": 1,
-        "explain": "单选的分组靠 variable：同一个变量的多个按钮互斥，value 决定选中时变量的值。放在同一个 Frame 里只是视觉分组，不影响互斥。"
+        "explain": "单选的分组靠 variable：同一个变量的多个按钮互斥，value 决定选中时变量的值。文本相同或布局相同都不会影响互斥关系。"
       }
     ]
   }

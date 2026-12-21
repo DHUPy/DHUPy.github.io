@@ -171,7 +171,7 @@ print("最小值:", min(nums))`,
             explain: "累加器 total 初值写 0；n % 3 == 0 判断 3 的倍数；平均值等于总和除以个数；max() 和 min() 可直接求列表最值。",
           },
           {
-            q: "输入一句英文，把每个单词首字母大写后用空格拼接，同时找出最长的单词。",
+            q: "输入一句英文，把每个单词全部转为大写后用空格拼接，同时找出最长的单词。",
             code: `sentence = input("请输入一句英文：")
 words = sentence.【1】()
 
@@ -187,7 +187,7 @@ print("单词数:", len(words))
 print("最长单词:", 【5】)`,
             blanks: [
               { answers: ["split"], display: "split", hint: "按空格切分" },
-              { answers: ["capitalize", "title"], display: "capitalize", hint: "首字母大写" },
+              { answers: ["upper"], display: "upper", hint: "转为大写" },
               { answers: ["len(w) > len(longest)", "len(w)>len(longest)"], display: "len(w) > len(longest)", hint: "比较单词长度" },
               { answers: ["result.strip()"], display: "result.strip()", hint: "去掉末尾多余空格" },
               { answers: ["longest"], display: "longest", hint: "最长单词变量" },
@@ -198,14 +198,14 @@ words = sentence.split()
 result = ""
 longest = words[0]
 for w in words:
-    result += w.capitalize() + " "
+    result += w.upper() + " "
     if len(w) > len(longest):
         longest = w
 
 print("处理后句子:", result.strip())
 print("单词数:", len(words))
 print("最长单词:", longest)`,
-            explain: "split() 按空白把句子切成单词列表；capitalize() 把单词首字母变成大写；用 len(w) > len(longest) 更新最长单词；拼接后可能多一个空格，用 strip() 去掉。",
+            explain: "split() 按空白把句子切成单词列表；upper() 把单词全部转为大写；用 len(w) > len(longest) 更新最长单词；拼接后可能多一个空格，用 strip() 去掉。",
           },
           {
             q: "定义函数计算梯形面积，在主程序中输入上底、下底和高，调用函数并输出结果。",
@@ -426,8 +426,8 @@ print(add_item(items, 3), items)`,
             explain: "列表是可变对象，传入函数后在末尾添加了 3，items 变为 [1, 2, 3]；len(lst) 返回 3。",
           },
           {
-            q: "要在命令行安装第三方库 requests，正确的命令是：",
-            options: ["import requests", "pip install requests", "python install requests", "requests install"],
+            q: "要在命令行安装第三方库 jieba，正确的命令是：",
+            options: ["import jieba", "pip install jieba", "python install jieba", "jieba install"],
             answer: 1,
             explain: "pip 是 Python 包管理工具，安装第三方库常用 pip install 库名；import 用于在代码中导入已经安装的库。",
           },
@@ -462,7 +462,7 @@ print(add_item(items, 3), items)`,
         score: 3,
         items: [
           {
-            q: "随机生成 12 个 [20, 80] 之间的整数存入列表，筛选出其中能被 5 整除的数，并输出这些数的个数与总和。",
+            q: "随机生成 12 个 [20, 80] 之间的整数存入列表，筛选出其中能被 5 整除的数，并输出这些数的个数与最大值。",
             code: `import random
 
 nums = []
@@ -477,13 +477,13 @@ for n in nums:
 print("原列表:", nums)
 print("能被5整除的数:", selected)
 print("个数:", 【4】)
-print("它们的和:", 【5】)`,
+print("最大值:", 【5】)`,
             blanks: [
               { answers: ["random.randint(20, 80)", "random.randint(20,80)"], display: "random.randint(20, 80)", hint: "生成指定范围整数" },
               { answers: ["[]"], display: "[]", hint: "创建空列表" },
               { answers: ["n % 5 == 0", "n%5==0"], display: "n % 5 == 0", hint: "能被 5 整除" },
               { answers: ["len(selected)"], display: "len(selected)", hint: "列表元素个数" },
-              { answers: ["sum(selected)"], display: "sum(selected)", hint: "列表元素总和" },
+              { answers: ["max(selected)"], display: "max(selected)", hint: "列表元素最大值" },
             ],
             full: `import random
 
@@ -499,8 +499,8 @@ for n in nums:
 print("原列表:", nums)
 print("能被5整除的数:", selected)
 print("个数:", len(selected))
-print("它们的和:", sum(selected))`,
-            explain: "randint(20, 80) 两端都包含；空列表用 []；n % 5 == 0 判断能否被 5 整除；len() 统计个数，sum() 求和。",
+print("最大值:", max(selected))`,
+            explain: "randint(20, 80) 两端都包含；空列表用 []；n % 5 == 0 判断能否被 5 整除；len() 统计个数，max() 求最大值。",
           },
           {
             q: "输入一句英文，把每个单词及其长度存入字典，并输出长度大于 4 的单词。",
@@ -806,7 +806,9 @@ print(f(2), f(2, 5))`,
             q: "随机生成 8 个 [10, 99] 之间的整数存入列表，输出升序、降序、最大值、最小值和极差。",
             code: `import random
 
-nums = [random.randint(10, 99) for i in range(8)]
+nums = []
+for i in range(8):
+    nums.append(random.randint(10, 99))
 print("原列表:", nums)
 nums_sorted = 【1】(nums)
 print("升序:", nums_sorted)
@@ -823,7 +825,9 @@ print("极差:", 【5】)`,
             ],
             full: `import random
 
-nums = [random.randint(10, 99) for i in range(8)]
+nums = []
+for i in range(8):
+    nums.append(random.randint(10, 99))
 print("原列表:", nums)
 nums_sorted = sorted(nums)
 print("升序:", nums_sorted)
@@ -867,11 +871,9 @@ print("去空格后长度:", len(clean))`,
             explain: "replace(\" \", \"\") 删除所有空格并返回新字符串；[::-1] 反转字符串；回文判断就是比较正序和反转是否相同；len() 计算长度。",
           },
           {
-            q: "使用 math 库编写函数计算直角三角形的斜边长度，并判断斜边是否为整数。",
-            code: `import math
-
-def hypotenuse(a, b):
-    c = math.sqrt(【1】)
+            q: "编写函数计算直角三角形的斜边长度（用 ** 0.5 开平方），并判断斜边是否为整数。",
+            code: `def hypotenuse(a, b):
+    c = (【1】) ** 0.5
     return c
 
 x = float(input("请输入直角边a："))
@@ -890,10 +892,8 @@ print("输入的较大值：", 【5】)`,
               { answers: ["\"斜边不是整数\"", "'斜边不是整数'"], display: "\"斜边不是整数\"", hint: "否则输出文字" },
               { answers: ["max(x, y)"], display: "max(x, y)", hint: "取两个数较大值" },
             ],
-            full: `import math
-
-def hypotenuse(a, b):
-    c = math.sqrt(a ** 2 + b ** 2)
+            full: `def hypotenuse(a, b):
+    c = (a ** 2 + b ** 2) ** 0.5
     return c
 
 x = float(input("请输入直角边a："))
@@ -905,7 +905,7 @@ if hz == int(hz):
 else:
     print("斜边不是整数")
 print("输入的较大值：", max(x, y))`,
-            explain: "勾股定理 c = √(a² + b²)，用 math.sqrt() 开平方；函数返回 c 后保存到 hz；hz == int(hz) 可判断浮点数是否为整数值；max(x, y) 取较大值。",
+            explain: "勾股定理 c = √(a² + b²)，用 (a ** 2 + b ** 2) ** 0.5 开平方；函数返回 c 后保存到 hz；hz == int(hz) 可判断浮点数是否为整数值；max(x, y) 取较大值。",
           },
         ],
       },
@@ -1043,11 +1043,14 @@ print("班级总数: {}".format(count))`,
           {
             q: "执行下面代码，输出结果是：",
             code: `nums = [1, 2, 3, 4]
-result = [x * 2 for x in nums if x % 2 == 0]
+result = []
+for x in nums:
+    if x % 2 == 0:
+        result.append(x * 2)
 print(result)`,
             options: ["[2, 4, 6, 8]", "[4, 8]", "[2, 4]", "[8]"],
             answer: 1,
-            explain: "列表推导式先筛选偶数 2、4，再把它们乘以 2，得到 [4, 8]。",
+            explain: "循环逐个检查，筛选出偶数 2、4，再分别乘以 2 追加到 result，得到 [4, 8]。",
           },
           {
             q: "执行下面代码，输出结果是：",

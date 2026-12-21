@@ -185,7 +185,7 @@
           "在条件判断里，以下值都被视为假：False、None、0、0.0、空字符串 \"\"、空列表 []、空元组 ()、空字典 {}、空集合 set()。其余都算真。",
           "这条规则让代码可以写得很短：if lst: 等价于 if len(lst) > 0；if name: 等价于 if name != \"\"。写程序填空时看到 if not answer，就要想到“用户什么都没输入”。"
         ],
-        "code": "values = [0, \"\", [], {}, None, False, \"0\", [0]]\nfor v in values:\n    print(repr(v), \"→\", bool(v))",
+        "code": "values = [0, \"\", [], {}, None, False, \"0\", [0]]\nfor v in values:\n    print(v, \"→\", bool(v))",
         "note": "注意 \"0\" 和 [0] 都是真，因为它们不是空对象。这一点经常被拿来设陷阱。"
       },
       {
@@ -212,7 +212,7 @@
       "用 == 比较两个浮点数。",
       "把 \"0\"、[0] 当成假值。"
     ],
-    "memory": "比较六个符号，=== 才是判断；and 全真才真，or 一真就真；零、空、None 都是假，短路之后不执行。",
+    "memory": "比较六个符号，== 才是判断；and 全真才真，or 一真就真；零、空、None 都是假，短路之后不执行。",
     "exercises": [
       {
         "kind": "choice",
@@ -267,7 +267,7 @@
       "掌握三种分支的语法形式",
       "理解 elif 的“互斥”含义与执行顺序",
       "会写成绩等级这种多段判断",
-      "知道三元表达式与条件赋值的写法"
+      "会用 if / elif / else 完成多段判断"
     ],
     "blocks": [
       {
@@ -329,21 +329,13 @@
             ]
           ]
         }
-      },
-      {
-        "h": "五、三元表达式：一行的 if-else",
-        "p": [
-          "当分支里只有一句赋值时，可以写成 A if 条件 else B，读作“条件成立取 A，否则取 B”。它是表达式，能直接放在 print 或赋值右边。",
-          "三元表达式不能带 elif，也不能执行多条语句。复杂逻辑还是老老实实写 if，别为了短牺牲可读性。"
-        ],
-        "code": "score = 58\n\nresult = \"及格\" if score >= 60 else \"不及格\"\nprint(result)\n\nprint(\"偶数\" if score % 2 == 0 else \"奇数\")\n\n# 等价于\nif score >= 60:\n    result = \"及格\"\nelse:\n    result = \"不及格\""
       }
     ],
     "pitfalls": [
       "多分支条件顺序写反，导致后面的分支永远不执行。",
       "在 else 后面又写条件，比如 else score < 60:，语法错误。",
       "忘记冒号或缩进。",
-      "把 = 写进条件，或在三元表达式里漏掉 else。"
+      "把 = 写进条件，或在 if / else 后面漏写冒号。"
     ],
     "memory": "单分支一条路，二分支两条路，多分支按顺序筛；范围从严到宽，else 兜底不加条件。",
     "exercises": [
@@ -362,8 +354,8 @@
       },
       {
         "kind": "choice",
-        "prompt": "下面表达式的值是：",
-        "code": "\"及格\" if 75 >= 60 else \"不及格\"",
+        "prompt": "下面代码执行后，result 的值是：",
+        "code": "score = 75\nif score >= 60:\n    result = \"及格\"\nelse:\n    result = \"不及格\"",
         "options": [
           "'及格'",
           "'不及格'",
@@ -371,7 +363,7 @@
           "报错"
         ],
         "answer": 0,
-        "explain": "三元表达式的形式是“值1 if 条件 else 值2”，条件为真取前面的值。这里 75 >= 60 为真，所以结果是 '及格'。"
+        "explain": "75 >= 60 为真，执行 if 分支，result 被赋值为 \"及格\"。"
       },
       {
         "kind": "output",
@@ -453,7 +445,7 @@
             ]
           ]
         },
-        "note": "range 返回的是一个“范围对象”，不是列表。想看内容要 list(range(5))，想算和直接用 sum(range(5))。"
+        "note": "range 返回的是一个“范围对象”，不是列表。想看内容要 list(range(5))；求和可以用循环把元素逐个累加。"
       },
       {
         "h": "三、下标遍历 vs 元素遍历",
@@ -916,10 +908,10 @@
       {
         "h": "二、try/except：给程序留一条退路",
         "p": [
-          "把可能出错的语句放进 try，出错时跳到 except 处理，程序不会崩。except 后面可以指定异常类型，只捕获这一类；也可以写 except Exception 捕获所有。",
-          "else 在 try 没有出错时执行，finally 无论是否出错都会执行（常用来关闭文件）。这四个块组合起来，就是完整的异常处理结构。"
+          "把可能出错的语句放进 try，出错时跳到 except 处理，程序不会崩。except 后面可以指定异常类型，只捕获这一类。",
+          "else 在 try 没有出错时执行，finally 无论是否出错都会执行（常用来关闭文件）。这几个块组合起来，就是完整的异常处理结构。"
         ],
-        "code": "try:\n    n = eval(input(\"请输入一个整数：\"))\n    print(100 / n)\nexcept ZeroDivisionError:\n    print(\"除数不能为 0\")\nexcept (ValueError, NameError):\n    print(\"输入的不是数字\")\nexcept Exception as e:\n    print(\"其他错误：\", e)\nelse:\n    print(\"计算完成\")\nfinally:\n    print(\"程序结束\")",
+        "code": "try:\n    n = eval(input(\"请输入一个整数：\"))\n    print(100 / n)\nexcept ZeroDivisionError:\n    print(\"除数不能为 0\")\nexcept ValueError:\n    print(\"输入的不是数字\")\nexcept NameError:\n    print(\"输入的不是数字\")\nelse:\n    print(\"计算完成\")\nfinally:\n    print(\"程序结束\")",
         "note": "考试写题时，如果题目没有明确要求处理异常，不要主动加 try，会让代码变长且容易出错。异常处理是“需要时才用”的工具。"
       },
       {
@@ -930,12 +922,12 @@
         ]
       },
       {
-        "h": "四、assert 与主动抛错",
+        "h": "四、函数里先检查前提",
         "p": [
-          "assert 条件, 提示 用于断言：条件为假时抛 AssertionError。它适合在开发阶段检查前提，比如“列表不能为空”。",
-          "主动抛错用 raise。写函数时如果参数不合法，raise ValueError(\"参数必须为正\") 比默默返回错误结果更清晰。这两样在课程里出现不多，但读别人的代码时会遇到。"
+          "函数接收到不合法参数时，可以用 if 提前判断并给出提示，避免后面计算出错。",
+          "例如求平均值前先检查列表是否为空；如果长度为 0，就打印提示并返回 0。"
         ],
-        "code": "def average(nums):\n    assert len(nums) > 0, \"列表不能为空\"\n    return sum(nums) / len(nums)\n\nprint(average([1, 2, 3]))\n# print(average([]))   # AssertionError: 列表不能为空"
+        "code": "def average(nums):\n    if len(nums) == 0:\n        print(\"列表不能为空\")\n        return 0\n    total = 0\n    for x in nums:\n        total += x\n    return total / len(nums)\n\nprint(average([1, 2, 3]))\nprint(average([]))"
       },
       {
         "h": "五、异常类型对照表：报错信息就是答案",
@@ -1004,7 +996,7 @@
           "try 后面除了 except，还可以跟 else 和 finally。else 在“没出异常”时执行，finally 无论出不出异常都会执行——常用于关闭文件。",
           "考试里以 try/except 为主，但读懂 else/finally 能帮你判断输出顺序题。"
         ],
-        "code": "try:\n    n = int(\"12\")\nexcept ValueError:\n    print(\"转换失败\")\nelse:\n    print(\"转换成功\", n)      # 会执行\nfinally:\n    print(\"无论如何都执行\")    # 一定执行\n\ntry:\n    n = int(\"abc\")\nexcept ValueError as error:\n    print(\"出错：\", error)",
+        "code": "try:\n    n = int(\"12\")\nexcept ValueError:\n    print(\"转换失败\")\nelse:\n    print(\"转换成功\", n)      # 会执行\nfinally:\n    print(\"无论如何都执行\")    # 一定执行\n\ntry:\n    n = int(\"abc\")\nexcept ValueError:\n    print(\"出错\")",
         "note": "except 后面不写异常类型会捕获所有异常（包括键盘中断），调试时方便，正式代码里要写具体类型。"
       }
     ],

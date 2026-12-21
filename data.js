@@ -257,9 +257,9 @@ for value in [36.8, 37.3, 38.0]:
 def check_temperature():
     temperature = float(entry.get())
     if temperature < 37.3:
-        result.config(text="体温正常，可以通行")
+        result.configure(text="体温正常，可以通行")
     else:
-        result.config(text="体温异常，请进行二次复核")
+        result.configure(text="体温异常，请进行二次复核")
 
 root = tk.Tk()
 root.title("体温筛查")
@@ -338,12 +338,12 @@ print(text.strip().split(","))`,
       code: `first = [1, 2]
 first.append([3, 4])
 second = [1, 2]
-second.extend([3, 4])
+second += [3, 4]
 print(first)
 print(second)`,
       options: ["[1, 2, [3, 4]] 和 [1, 2, 3, 4]", "[1, 2, 3, 4] 和 [1, 2, [3, 4]]", "[3, 4] 和 [3, 4]", "两个空列表"],
       answer: 0,
-      explanation: "append([3, 4]) 把整个列表作为一个元素加入；extend([3, 4]) 则将两个元素分别追加。",
+      explanation: "append([3, 4]) 把整个列表作为一个元素加入；+= [3, 4] 则把 3、4 两个元素分别追加。",
     },
     {
       id: "mc-12",

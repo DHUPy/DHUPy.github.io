@@ -56,7 +56,7 @@ a, b = b, a
 print(a, b)`],
     },
     {
-      choice: ["print 的 sep 参数控制什么？", ["输出结尾字符", "多个输出对象之间的分隔符", "字符串小数位数", "变量的数据类型"], 1, `print("东华", "大学", sep="-")`],
+      choice: ["print 用逗号分隔多个输出对象时，默认会怎样？", ["输出逗号", "自动加一个空格", "自动换行且不加空格", "直接报错"], 1, `print("东华", "大学")`],
       fill: ["字符串模板中用于插入 name 变量的格式标记是：", `name = "小林"
 print("你好，______".format(name))`, "{}"],
       output: ["程序会输出什么？", `name = "小林"
@@ -70,11 +70,11 @@ print("姓名：{}，成绩：{:.1f}分".format(name, score))`, "小林\n92.46"]
     },
     {
       choice: ["print(..., end='') 中的 end 参数用来设置什么？", ["每个对象的类型", "输出结尾的内容", "列表排序方式", "字符串索引"], 1],
-      fill: ["将“秋季”和“学期”之间的分隔符改为斜线，sep 应填：", `print("秋季", "学期", sep=______)`, `"/"`],
+      fill: ["补全代码，使输出结果为“秋季/学期”：", `print("秋季{}学期".format("______"))`, `"/"`],
       output: ["两次 print 的内容如何显示？", `print("A", end="-")
 print("B")`, "A-B"],
-      coding: ["使用一次 print 输出 red 和 blue，中间以逗号分隔，并让下一次输出接在同一行的井号后。", `# 使用 sep 和 end 参数输出
-# 下一次输出字符串 "#"`, `print("red", "blue", sep=",", end="")
+      coding: ["使用一次 print 输出 red 和 blue，中间以逗号分隔，并让下一次输出接在同一行的井号后。", `# 一次性输出 red,blue 并让下一次输出接在同一行
+# 下一次输出字符串 "#"`, `print("red" + "," + "blue", end="")
 print("#")`, ""],
     },
   ],
@@ -105,7 +105,7 @@ print(word[0])
 print(len(word))`],
     },
     {
-      choice: ["关于 append() 与 extend()，哪项描述正确？", ["append 会自动排序", "extend 把给定列表作为一个嵌套元素加入", "append 加一个对象，extend 逐项加入对象中的元素", "二者都创建新列表"], 2],
+      choice: ["关于 append() 与 insert()，哪项描述正确？", ["append 会自动排序", "insert 只能把元素加到列表末尾", "append 把元素加到末尾，insert 在指定位置插入元素", "二者都创建新列表"], 2],
       fill: ["将数值 4 追加到列表末尾，使用列表方法：", `values = [1, 2, 3]
 values.______(4)`, "append"],
       output: ["执行追加和切片后依次输出什么？", `values = [2, 4, 6]
@@ -372,18 +372,20 @@ print(add_tax(price))
 print(price)`],
     },
     {
-      choice: ["导入 math 模块后，下面的程序计算结果是什么？", ["3.0", "9.0", "sqrt(9)", "程序无法运行"], 0, `import math
-print(math.sqrt(9))`],
-      fill: ["导入一个模块的关键字是：", `______ math
-print(math.sqrt(16))`, "import"],
-      output: ["导入后，math.sqrt(16) 的结果是？", `import math
-print(math.sqrt(16))`, "4.0"],
-      coding: ["使用 math 模块计算直角边为 3 和 4 的直角三角形斜边并输出。", `import math
-# 使用 sqrt() 计算平方和的平方根`, `import math
-side_a = 3
-side_b = 4
-hypotenuse = math.sqrt(side_a * side_a + side_b * side_b)
-print(hypotenuse)`],
+      choice: ["导入 random 模块后，要随机生成 1 到 6 的整数，正确写法是？", ["randint(1, 6)", "random.randint(1, 6)", "random.choice(1, 6)", "random.random(1, 6)"], 1, `import random
+print(random.randint(1, 6))`],
+      fill: ["导入一个模块的关键字是：", `______ random
+print(random.randint(1, 6))`, "import"],
+      output: ["运行下面的程序，输出结果是什么？", `import random
+nums = [3, 1, 2]
+random.shuffle(nums)
+nums.sort()
+print(nums)`, "[1, 2, 3]"],
+      coding: ["使用 random 模块随机生成两个 1~6 的点数并输出它们的和。", `import random
+# 生成两个 1~6 的随机整数并输出和`, `import random
+a = random.randint(1, 6)
+b = random.randint(1, 6)
+print(a, b, a + b)`],
     },
     {
       choice: ["把一项计算封装成函数，最重要的是明确什么？", ["函数的输入参数与输出结果", "屏幕颜色", "循环次数必须为 10", "文件必须使用追加模式"], 0],
@@ -617,7 +619,7 @@ button.pack()
 root.mainloop()`],
     },
     {
-      choice: ["点击 GUI 按钮后读取输入并更新文字，哪项操作组合正确？", ["Entry.get() 读取，Label.config(text=...) 更新", "Entry.close() 读取，Label.open() 更新", "Button.get() 读取，root.read() 更新", "Label.input() 读取，Entry.print() 更新"], 0],
+      choice: ["点击 GUI 按钮后读取输入并更新文字，哪项操作组合正确？", ["Entry.get() 读取，Label.configure(text=...) 更新", "Entry.close() 读取，Label.open() 更新", "Button.get() 读取，root.read() 更新", "Label.input() 读取，Entry.print() 更新"], 0],
       fill: ["读取 Entry 中当前输入文字的方法是：", `value = entry.______()`, "get"],
       output: ["低于 37.3℃ 时 check 的返回结果是什么？", `def check(value):
     if value < 37.3:

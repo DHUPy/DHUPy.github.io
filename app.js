@@ -100,6 +100,42 @@
     updateProgressBars();
   }
 
+  /* ---------------- 双主题切换 ---------------- */
+
+  const THEME_KEY = "py-learn-dhu-theme";
+
+  function getTheme() {
+    return document.documentElement.dataset.theme === "projection" ? "projection" : "paper";
+  }
+
+  function applyTheme(theme, shouldPersist) {
+    const next = theme === "projection" ? "projection" : "paper";
+    const isProjection = next === "projection";
+    document.documentElement.dataset.theme = next;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", isProjection ? "#f4f8fd" : "#f2ede3");
+    const button = document.getElementById("themeToggle");
+    const label = document.getElementById("themeToggleLabel");
+    const icon = document.getElementById("themeToggleIcon");
+    if (button) {
+      button.setAttribute("aria-pressed", isProjection ? "true" : "false");
+      button.setAttribute(
+        "title",
+        isProjection ? "当前教室投影模式 · 点击切换回暖纸模式" : "当前暖纸模式 · 点击切换到教室投影模式"
+      );
+      button.setAttribute("aria-label", isProjection ? "切换到暖纸模式" : "切换到教室投影模式");
+    }
+    if (label) label.textContent = isProjection ? "暖纸模式" : "投影模式";
+    if (icon) icon.textContent = isProjection ? "◑" : "◐";
+    if (shouldPersist) {
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (_) {
+        /* 隐私模式忽略 */
+      }
+    }
+  }
+
   /* ---------------- 代码运行器 ---------------- */
 
   function defaultStdinFor(code) {
@@ -1367,6 +1403,12 @@
   });
   document.getElementById("sidebarClose").addEventListener("click", () => {
     document.getElementById("sidebar").classList.remove("open");
+  });
+  applyTheme(getTheme(), false);
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    const next = getTheme() === "projection" ? "paper" : "projection";
+    applyTheme(next, true);
+    showToast(next === "projection" ? "已切换到教室投影模式" : "已切换回暖纸模式");
   });
   document.getElementById("resetProgress").addEventListener("click", () => {
     state.progress = { done: new Set(), papers: {} };

@@ -833,7 +833,7 @@
           "计算机不认识字，只认识数字。第一步是把词映射成向量（词嵌入），语义相近的词向量距离也近。“国王 − 男人 + 女人 ≈ 女王”这个著名例子说明向量能承载语义关系。",
           "第二步是解决“上下文”问题。同一个词在不同句子里意思不同，模型必须知道该关注句子里哪些位置。Transformer 的核心就是自注意力机制：为每个词计算它与其他所有词的相关性权重，再按权重加权求和，得到这个词在当前语境下的表示。"
         ],
-        "code": "# 自注意力的极简示意：每个词对所有词算权重再加权\n# 真实实现用矩阵运算，这里只表达思想\nweights = [0.1, 0.6, 0.2, 0.1]      # 注意力权重，和为 1\nvectors = [[1, 0], [0, 1], [2, 2], [3, 1]]\noutput = [sum(w * v[i] for w, v in zip(weights, vectors)) for i in range(2)]\nprint(output)",
+        "code": "# 自注意力的极简示意：每个词对所有词算权重再加权\n# 真实实现用矩阵运算，这里只表达思想\nweights = [0.1, 0.6, 0.2, 0.1]      # 注意力权重，和为 1\nvectors = [[1, 0], [0, 1], [2, 2], [3, 1]]\n\noutput = []\nfor i in range(2):\n    total = 0\n    for j in range(len(weights)):\n        total += weights[j] * vectors[j][i]\n    output.append(total)\nprint(output)",
         "note": "为什么 Transformer 取代了 RNN？因为它可以并行计算（RNN 必须一个词一个词地算），而且任意两个词之间的距离都是 1，长距离依赖不再衰减。"
       },
       {
@@ -854,8 +854,7 @@
         "p": [
           "只会预测下一个词的模型并不好用，它可能接着你的问题继续编问题。所以要经过指令微调（用“问题—答案”数据教它按指令回答）与人类反馈强化学习（RLHF，用人的偏好打分教它说什么更合适）。",
           "这一阶段决定模型的“性格”：是否有礼貌、是否拒答有害请求、是否爱啰嗦。所以同一个基座模型，经过不同对齐，表现可以差很多。"
-        ],
-        "code": "# 调用大模型 API 的典型结构（示意，需替换为真实密钥）\nimport requests\n\nurl = \"https://api.example.com/v1/chat/completions\"\npayload = {\n    \"model\": \"chat-model\",\n    \"messages\": [\n        {\"role\": \"system\", \"content\": \"你是一位严谨的 Python 助教。\"},\n        {\"role\": \"user\", \"content\": \"解释一下列表和元组的区别\"},\n    ],\n}\n# resp = requests.post(url, json=payload, headers={\"Authorization\": \"Bearer 你的密钥\"})\n# print(resp.json()[\"choices\"][0][\"message\"][\"content\"])"
+        ]
       },
       {
         "h": "四、大模型的局限：必须知道的三条",
@@ -1012,7 +1011,7 @@
           "① 少样本示例（Few-shot）：给两三个“输入—输出”范例，模型会照着格式做。② 分步思考（Chain of Thought）：要求“先分析再给结论”，能显著提升推理类任务的正确率。③ 让模型自查：生成后追问“上面的代码有什么边界情况没考虑”，常能发现遗漏。",
           "反过来，模糊的指代（“它”“那个”）和一次塞进十个任务，是最常见的两个坑。"
         ],
-        "code": "# 少样本 + 分步思考的提示词模板\nprompt = \"\"\"你是 Python 代码审查员。\n\n请按以下步骤处理我给的代码：\n1) 先用一句话说明代码意图；\n2) 指出可能的错误（若无则写“无”）；\n3) 给出修改后的完整代码。\n\n示例输入：\nfor i in range(5)\n    print(i)\n\n示例输出：\n意图：打印 0 到 4。\n错误：for 语句末尾缺少冒号。\n修改后：\nfor i in range(5):\n    print(i)\n\n待审查代码：\nscores = [90, 85, 77]\nprint(sum(scores) / len(scores)\n\"\"\""
+        "code": "# 少样本 + 分步思考的提示词模板\nprompt = \"\"\"你是 Python 代码审查员。\n\n请按以下步骤处理我给的代码：\n1) 先用一句话说明代码意图；\n2) 指出可能的错误（若无则写“无”）；\n3) 给出修改后的完整代码。\n\n示例输入：\nfor i in range(5)\n    print(i)\n\n示例输出：\n意图：打印 0 到 4。\n错误：for 语句末尾缺少冒号。\n修改后：\nfor i in range(5):\n    print(i)\n\n待审查代码：\nscores = [90, 85, 77]\nprint(len(scores) / 3\n\"\"\""
       },
       {
         "h": "三、参数：温度与最大长度",
@@ -1053,11 +1052,11 @@
       {
         "h": "四、一次 API 调用的结构",
         "p": [
-          "几乎所有大模型 API 都是同一套形状：POST 一个 JSON，里面带 model 与 messages，messages 是角色化对话列表（system 定规则、user 提问题、assistant 是历史回答）。返回的 JSON 里，正文在 choices[0].message.content。",
-          "密钥不要写进代码提交到仓库，用环境变量读取。这是工程习惯，也是安全底线。"
+          "课程里用智谱 SDK 调用大模型：from zhipuai import ZhipuAI 导入客户端，把密钥传给 ZhipuAI(api_key=\"你的密钥\")，再用 client.chat.completions.create(...) 发出对话请求。messages 是角色化对话列表（system 定规则、user 提问题、assistant 是历史回答）。",
+          "返回结果中，正文在 response.choices[0].message.content。密钥不要写进代码提交到仓库，实验时替换成自己的密钥。"
         ],
-        "code": "import os\nimport requests\n\napi_key = os.environ.get(\"API_KEY\")\nurl = \"https://api.example.com/v1/chat/completions\"\n\nmessages = [\n    {\"role\": \"system\", \"content\": \"你是一位严谨的 Python 助教，回答控制在 150 字内。\"},\n    {\"role\": \"user\", \"content\": \"列表和元组最大的区别是什么？\"},\n]\n\nresp = requests.post(\n    url,\n    headers={\"Authorization\": \"Bearer \" + api_key},\n    json={\"model\": \"chat-model\", \"messages\": messages, \"temperature\": 0.2},\n    timeout=30,\n)\nprint(resp.json()[\"choices\"][0][\"message\"][\"content\"])",
-        "note": "如果要做“用大模型 API 做一个问答程序”的课程作业，最小实现就是：读入问题 → 组装 messages → 发请求 → 打印返回内容。加上 while 循环就能做成连续对话。"
+        "code": "from zhipuai import ZhipuAI\n\nclient = ZhipuAI(api_key=\"你的密钥\")\n\nmessages = [\n    {\"role\": \"system\", \"content\": \"你是一位严谨的 Python 助教，回答控制在 150 字内。\"},\n    {\"role\": \"user\", \"content\": \"列表和元组最大的区别是什么？\"},\n]\n\nresponse = client.chat.completions.create(\n    model=\"glm-4-plus\",\n    messages=messages,\n)\nprint(response.choices[0].message.content)",
+        "note": "如果要做“用大模型 API 做一个问答程序”的课程作业，最小实现就是：读入问题 → 组装 messages → 调用 create → 打印返回内容。加上 while 循环就能做成连续对话。"
       },
       {
         "h": "五、提示词模板：把要素写成固定结构",
@@ -1072,10 +1071,10 @@
         "h": "六、一次 API 调用的完整流程",
         "p": [
           "调用大模型 API 的流程是固定的：准备密钥 → 组装消息（system 定角色、user 提任务）→ 发请求 → 取回文本。任何语言、任何厂商都是这四步。",
-          "要处理的三类问题：网络超时、额度或密钥错误、返回内容为空。生产代码里必须加重试与兜底，不能假定一次就成功。"
+          "要处理的三类问题：网络超时、额度或密钥错误、返回内容为空。实际写程序时要给用户明确提示，不能假定一次就成功。"
         ],
-        "code": "# 伪代码：结构与真实 SDK 一致\nclient = Client(api_key=\"你的密钥\")\n\nresp = client.chat(\n    model=\"模型名\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"你是一位严谨的 Python 助教\"},\n        {\"role\": \"user\", \"content\": \"解释一下列表推导式\"},\n    ],\n    temperature=0.3,\n    max_tokens=500,\n)\n\nprint(resp.text)",
-        "note": "密钥绝不写进代码仓库。用环境变量或配置文件读取，提交前检查一遍——这条在实验报告里也常被扣分。"
+        "code": "from zhipuai import ZhipuAI\n\nclient = ZhipuAI(api_key=\"你的密钥\")\n\nresponse = client.chat.completions.create(\n    model=\"glm-4-plus\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"你是一位严谨的 Python 助教\"},\n        {\"role\": \"user\", \"content\": \"解释一下列表和元组的区别\"},\n    ],\n    temperature=0.3,\n    max_tokens=500,\n)\nprint(response.choices[0].message.content)",
+        "note": "密钥不要写进公开仓库；实验时替换成自己的密钥，提交前检查一遍——这条在实验报告里也常被扣分。"
       }
     ],
     "pitfalls": [
@@ -1125,15 +1124,15 @@
       {
         "kind": "choice",
         "prompt": "下面这段代码的作用是：",
-        "code": "data = resp.json()\nprint(data[\"choices\"][0][\"message\"][\"content\"])",
+        "code": "print(response.choices[0].message.content)",
         "options": [
-          "从 API 返回的 JSON 中取出模型回答的正文",
+          "从 API 返回结果中取出模型回答的正文",
           "把用户输入发送给大模型",
           "创建一条新的模型训练记录",
           "统计 API 调用的 Token 费用"
         ],
         "answer": 0,
-        "explain": "大模型接口返回的 JSON 中，choices 是候选回复列表，第一项的 message 里有 role 与 content，content 就是模型回答的正文。"
+        "explain": "response 是 API 返回的结果对象，choices 是候选回复列表，第一项的 message 里有 role 与 content，content 就是模型回答的正文。"
       },
       {
         "kind": "choice",
@@ -1145,7 +1144,7 @@
           "调用 API 不需要发送提示词"
         ],
         "answer": 0,
-        "explain": "API Key 相当于账户凭证，泄露后可能被他人盗用，应该通过环境变量或配置文件安全管理；接口返回通常是 JSON 结构，需要解析后取出正文。"
+        "explain": "API Key 相当于账户凭证，泄露后可能被他人盗用，应该妥善保管并在提交前检查；接口返回的是结构化结果，需要按字段取出正文。"
       }
     ]
   }

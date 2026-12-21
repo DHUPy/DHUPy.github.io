@@ -199,7 +199,7 @@
           "为什么默认参数必须放最后？因为位置传参按顺序填，如果默认参数在前面，后面的参数就没法只传一部分。Python 直接把这个规定写进了语法：非默认参数不能跟在默认参数后面。",
           "还有一个陷阱：默认值只在定义时计算一次。如果默认值是列表，多次调用会共用同一个列表，导致结果累积。正确做法是用 None 占位，在函数里再创建。"
         ],
-        "code": "def greet(name, msg=\"你好\"):\n    print(msg + \"，\" + name)\n\ngreet(\"小林\")\ngreet(\"小林\", \"早上好\")\n\ndef bad(item, box=[]):        # 不要这么写\n    box.append(item)\n    return box\n\nprint(bad(1), bad(2))          # [1, 2] [1, 2]，共用同一个列表\n\ndef good(item, box=None):\n    if box is None:\n        box = []\n    box.append(item)\n    return box\n\nprint(good(1), good(2))        # [1] [2]"
+        "code": "def greet(name, msg=\"你好\"):\n    print(msg + \"，\" + name)\n\ngreet(\"小林\")\ngreet(\"小林\", \"早上好\")\n\ndef bad(item, box=[]):        # 不要这么写\n    box.append(item)\n    return box\n\nprint(bad(1), bad(2))          # [1, 2] [1, 2]，共用同一个列表\n\ndef good(item, box=None):\n    if box == None:\n        box = []\n    box.append(item)\n    return box\n\nprint(good(1), good(2))        # [1] [2]"
       },
       {
         "h": "四、可变长参数：*args 与 **kwargs",
@@ -207,7 +207,7 @@
           "参数名前加一个星号，表示它可以接收任意多个位置参数，函数内部把它当成元组。加两个星号，表示接收任意多个关键字参数，函数内部当成字典。",
           "规则只有一条：带星号的参数必须放在参数列表最后（*args 在 **kwargs 之前）。调用时，多余的位置参数进 args，多余的关键字参数进 kwargs。"
         ],
-        "code": "def total(*args):\n    print(\"收到：\", args)\n    return sum(args)\n\nprint(total(1, 2, 3))\nprint(total())\n\ndef show(**kwargs):\n    for k, v in kwargs.items():\n        print(k, \"=\", v)\n\nshow(name=\"小林\", age=20)\n\ndef mixed(a, *args, **kwargs):\n    print(a, args, kwargs)\n\nmixed(1, 2, 3, x=10, y=20)",
+        "code": "def total(*args):\n    print(\"收到：\", args)\n    s = 0\n    for x in args:\n        s += x\n    return s\n\nprint(total(1, 2, 3))\nprint(total())\n\ndef show(**kwargs):\n    for k, v in kwargs.items():\n        print(k, \"=\", v)\n\nshow(name=\"小林\", age=20)\n\ndef mixed(a, *args, **kwargs):\n    print(a, args, kwargs)\n\nmixed(1, 2, 3, x=10, y=20)",
         "note": "期末题里出现过 pr_series(1,2,3,4,5,6,x=10,y=20,z=30) 这种调用，考的就是“位置参数进 args、关键字参数进 kwargs”。"
       },
       {
@@ -264,7 +264,7 @@
         "kind": "coding",
         "prompt": "定义一个函数 stats(*nums)，返回这组数的个数、总和、平均值（保留两位小数）；没有传参时返回 0, 0, 0。",
         "code": "def stats(*nums):\n    pass\n\nprint(stats(1, 2, 3, 4))\nprint(stats())",
-        "reference": "def stats(*nums):\n    if len(nums) == 0:\n        return 0, 0, 0\n    total = sum(nums)\n    return len(nums), total, round(total / len(nums), 2)\n\nprint(stats(1, 2, 3, 4))\nprint(stats())",
+        "reference": "def stats(*nums):\n    if len(nums) == 0:\n        return 0, 0, 0\n    total = 0\n    for x in nums:\n        total += x\n    return len(nums), total, round(total / len(nums), 2)\n\nprint(stats(1, 2, 3, 4))\nprint(stats())",
         "checklist": [
           "用 *nums 接收任意个位置参数",
           "先处理空的情况，避免除以 0",
@@ -424,7 +424,7 @@
           "斐波那契数列：第 1、2 项为 1，之后每项等于前两项之和。递归写法直观，但重复计算严重，n 稍大就慢得离谱。",
           "汉诺塔：把 n 个盘子从 A 移到 C，借助 B。思路是“先把上面 n-1 个移到 B，把最大的移到 C，再把 n-1 个从 B 移到 C”。递归代码只有几行，却是算法课的经典。"
         ],
-        "code": "def fib(n):\n    if n <= 2:\n        return 1\n    return fib(n - 1) + fib(n - 2)\n\nprint([fib(i) for i in range(1, 9)])\n\ndef hanoi(n, a, b, c):\n    if n == 1:\n        print(a, \"->\", c)\n        return\n    hanoi(n - 1, a, c, b)\n    print(a, \"->\", c)\n    hanoi(n - 1, b, a, c)\n\nhanoi(3, \"A\", \"B\", \"C\")"
+        "code": "def fib(n):\n    if n <= 2:\n        return 1\n    return fib(n - 1) + fib(n - 2)\n\nfor i in range(1, 9):\n    print(fib(i), end=\" \")\nprint()\n\ndef hanoi(n, a, b, c):\n    if n == 1:\n        print(a, \"->\", c)\n        return\n    hanoi(n - 1, a, c, b)\n    print(a, \"->\", c)\n    hanoi(n - 1, b, a, c)\n\nhanoi(3, \"A\", \"B\", \"C\")"
       },
       {
         "h": "四、递归的代价：什么时候别用",
@@ -447,7 +447,7 @@
           "Python 默认限制递归深度约 1000 层，超过就抛 RecursionError。所以“求第 100 项斐波那契”这种题，递归不但慢，还可能直接崩。",
           "两个必查的点：有没有终止条件（base case）；每次递归规模有没有真的变小。少任何一个都会栈溢出。"
         ],
-        "code": "import sys\nprint(sys.getrecursionlimit())    # 通常是 1000\n\ndef down(n):\n    if n == 0:\n        return\n    down(n - 1)\n\ndown(500)     # 正常\n# down(5000)  # RecursionError: maximum recursion depth exceeded",
+        "code": "def down(n):\n    if n == 0:\n        return\n    down(n - 1)\n\ndown(500)     # 正常\n# down(5000)  # RecursionError: maximum recursion depth exceeded",
         "note": "斐波那契的朴素递归复杂度是指数级，n 到 35 就明显卡；改用循环或加缓存才能算大数。"
       }
     ],
@@ -526,18 +526,18 @@
       {
         "h": "一、四种导入写法",
         "p": [
-          "① import math：导入整个模块，用时写 math.sqrt；调用时必须带模块名。",
-          "② from math import sqrt：只导入一个函数，直接写 sqrt；但不能再写 math.sqrt，否则会报 NameError。",
-          "③ from math import *：导入全部名字，写起来最省事，但容易和自己的函数重名，最不推荐。",
-          "④ import math as m：起别名，常用于名字很长的库，比如 import numpy as np、import random as rd。"
+          "① import random：导入整个模块，用时写 random.randint(1, 6)；调用时必须带模块名。",
+          "② from random import randint：只导入一个函数，直接写 randint(1, 6)；但不能再写 random.randint，否则会报 NameError。",
+          "③ from random import *：导入全部名字，写起来最省事，但容易和自己的函数重名，最不推荐。",
+          "④ import random as rd：起别名，调用时写 rd.randint(1, 6)。"
         ],
-        "code": "import math\nprint(math.sqrt(9))\n\nfrom math import sqrt\nprint(sqrt(9))\n\nimport random as rd\nprint(rd.randint(1, 6))"
+        "code": "import random\nprint(random.randint(1, 6))\n\nfrom random import randint\nprint(randint(1, 6))\n\nimport random as rd\nprint(rd.randint(1, 6))"
       },
       {
         "h": "二、标准库、第三方库、自建模块",
         "p": [
-          "标准库随 Python 一起安装，直接 import 就能用：math、random、time、datetime、csv、json、os、tkinter。",
-          "第三方库要单独安装，用 pip：pip install pandas。装好后同样 import。常用第三方库：numpy 数值计算、pandas 表格处理、matplotlib 绘图、scikit-learn 机器学习、jieba 中文分词、wordcloud 词云。",
+          "标准库随 Python 一起安装，直接 import 就能用：random、tkinter、sys 等。",
+          "第三方库要单独安装，用 pip：pip install pandas。装好后同样 import。常用第三方库：pandas 表格处理、numpy 数值计算、scikit-learn 机器学习、jieba 中文分词、wordcloud 词云。",
           "自建模块就是自己写的 .py 文件。同目录下有一个 tools.py，程序里就能写 import tools，然后调用 tools.函数名。"
         ],
         "table": {
@@ -548,19 +548,14 @@
           ],
           "rows": [
             [
-              "math / random",
+              "random",
               "标准库",
-              "数学函数、随机数"
+              "随机数"
             ],
             [
               "tkinter",
               "标准库",
               "图形界面"
-            ],
-            [
-              "csv / json",
-              "标准库",
-              "读写表格与结构化数据"
             ],
             [
               "pandas",
@@ -581,6 +576,11 @@
               "jieba / wordcloud",
               "第三方",
               "中文分词、词云图"
+            ],
+            [
+              "zhipuai",
+              "第三方",
+              "大模型 API 调用"
             ]
           ]
         }
@@ -602,9 +602,9 @@
         "code": "def main():\n    print(\"程序开始运行\")\n\nif __name__ == \"__main__\":\n    main()"
       },
       {
-        "h": "五、常用标准库速查",
+        "h": "五、常用库速查",
         "p": [
-          "标准库是装好 Python 就有的库，不用 pip。考试里出现频率最高的是下面这几个，知道它们各自负责什么就够。"
+          "考试里出现的库各有分工，知道它们负责什么、哪些成员最常用就够。"
         ],
         "table": {
           "head": [
@@ -614,47 +614,42 @@
           ],
           "rows": [
             [
-              "math",
-              "sqrt、pi、ceil、floor",
-              "数学计算"
-            ],
-            [
               "random",
-              "randint、choice、shuffle、seed",
+              "random、randint、choice、shuffle、sample",
               "随机数"
             ],
             [
-              "datetime",
-              "datetime.now()、strftime",
-              "日期与时间"
-            ],
-            [
-              "os",
-              "os.path.exists、os.listdir",
-              "路径与目录"
-            ],
-            [
-              "csv",
-              "csv.reader、csv.writer",
-              "读写 CSV"
-            ],
-            [
-              "json",
-              "json.loads、json.dumps",
-              "JSON 解析"
+              "tkinter",
+              "Tk、Label、Entry、Button、Text、Radiobutton、Checkbutton",
+              "图形界面"
             ],
             [
               "jieba",
               "jieba.lcut",
-              "中文分词（第三方）"
+              "中文分词"
+            ],
+            [
+              "pandas",
+              "read_csv、DataFrame",
+              "表格数据处理"
+            ],
+            [
+              "scikit-learn",
+              "train_test_split、模型 fit 与 predict",
+              "机器学习"
+            ],
+            [
+              "zhipuai",
+              "ZhipuAI、chat.completions.create",
+              "大模型 API 调用"
             ]
           ]
         },
-        "note": "os、csv、json 是标准库；jieba、pandas、requests 是第三方库，必须先 pip install。这一条经常考。"
+        "note": "random、tkinter 是标准库；jieba、pandas、scikit-learn、zhipuai 是第三方库，必须先 pip install。"
       }
     ],
     "pitfalls": [
-      "from math import sqrt 之后又写 math.sqrt，NameError。",
+      "from random import randint 之后又写 random.randint，NameError。",
       "在 Python 交互环境里敲 pip install，报语法错误——pip 要在命令行用。",
       "自己写的文件名叫 random.py，导致 import random 导入的是自己，标准库失效。",
       "把 import 写在函数内部，虽然合法但不符合习惯（除非为了解决循环导入）。"
@@ -677,13 +672,13 @@
         "kind": "choice",
         "prompt": "下列导入方式与调用配对正确的是：",
         "options": [
-          "from math import sqrt 之后写 math.sqrt(9)",
-          "import math 之后写 sqrt(9)",
-          "import math as m 之后写 m.sqrt(9)",
-          "from math import * 之后写 math.sqrt(9)"
+          "from random import randint 之后写 random.randint(1, 6)",
+          "import random 之后写 randint(1, 6)",
+          "import random as rd 之后写 rd.randint(1, 6)",
+          "from random import * 之后写 random.randint(1, 6)"
         ],
         "answer": 2,
-        "explain": "起别名后要用别名调用。A 会 NameError（没有导入 math 这个名字）；B 缺少模块前缀；D 也是同样的问题。"
+        "explain": "起别名后要用别名调用。A 会 NameError（没有导入 random 这个名字）；B 缺少模块前缀；D 也是同样的问题。"
       },
       {
         "kind": "choice",
@@ -710,15 +705,15 @@
       },
       {
         "kind": "choice",
-        "prompt": "执行 from math import sqrt 之后，正确的调用写法是：",
+        "prompt": "执行 from random import randint 之后，正确的调用写法是：",
         "options": [
-          "math.sqrt(9)",
-          "sqrt(9)",
-          "math(9).sqrt",
-          "import sqrt(9)"
+          "random.randint(1, 6)",
+          "randint(1, 6)",
+          "random(1).randint",
+          "import randint(1, 6)"
         ],
         "answer": 1,
-        "explain": "from ... import ... 把 sqrt 直接搬进当前命名空间，所以直接写 sqrt(9)。如果只写 import math，就必须用 math.sqrt(9)。"
+        "explain": "from ... import ... 把 randint 直接搬进当前命名空间，所以直接写 randint(1, 6)。如果只写 import random，就必须用 random.randint(1, 6)。"
       }
     ]
   }

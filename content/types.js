@@ -96,7 +96,7 @@
         "h": "四、复合赋值与自增",
         "p": [
           "a += 1 等价于 a = a + 1，其余 -= *= /= //= %= **= 同理。注意 Python 没有 a++ 这种写法，写出来是语法错误。",
-          "复合赋值对可变对象有微妙差别：列表用 += 是原地扩展（等价 extend），用 = a + b 则生成新列表。这个细节在“两个名字指向同一列表”的题目里会用到。"
+          "复合赋值对可变对象有微妙差别：列表用 += 是原地扩展，用 = a + b 则生成新列表。这个细节在“两个名字指向同一列表”的题目里会用到。"
         ],
         "code": "count = 0\ncount += 1\ncount *= 5\nprint(count)      # 5\n\nnums = [1, 2]\nalias = nums\nnums += [3]       # 原地扩展，alias 也变\nprint(alias)      # [1, 2, 3]"
       },
@@ -169,33 +169,24 @@
     ]
   },
   {
-    "title": "数值函数、math 与 random",
-    "lead": "内置函数解决常用计算，math 处理精确的数学运算，random 负责随机。三个库的分工要分清，尤其 random 的几个函数常被拿来考“范围含不含端点”。",
+    "title": "数值函数与 random",
+    "lead": "内置数值函数解决常用计算，random 负责随机；尤其要分清 random 各函数的取值范围。",
     "goals": [
-      "熟记 abs、pow、round、max、min、divmod 的作用",
-      "知道 math 库常用函数与常量",
+      "熟记 abs、pow、round、max、min 的作用",
       "准确说出 random 五个函数的取值范围",
-      "会写抽奖、验证码这类随机程序"
+      "会写抽签、掷骰子这类随机程序"
     ],
     "blocks": [
       {
         "h": "一、内置数值函数",
         "p": [
-          "abs(x) 取绝对值；pow(x, y) 等价于 x**y，第三个参数可做取模；round(x, n) 四舍五入保留 n 位，不写 n 就取整；max() 与 min() 可以接收多个参数，也可以接收一个序列；divmod(a, b) 一次返回商和余数组成的元组。",
+          "abs(x) 取绝对值；pow(x, y) 等价于 x**y；round(x, n) 四舍五入保留 n 位，不写 n 就取整；max() 与 min() 可以接收多个参数，也可以接收一个序列。",
           "round 有一个反直觉的地方：它采用“银行家舍入”，遇到 .5 会向偶数靠拢。round(0.5) 是 0，round(1.5) 是 2，round(2.5) 是 2。考试里如果出现 .5 的情形，要按这个规则算。"
         ],
-        "code": "print(abs(-3.5), pow(2, 5), pow(2, 5, 7))\nprint(round(3.14159, 2), round(3.6))\nprint(max(3, 9, 2), min([3, 9, 2]))\nprint(divmod(17, 5))       # (3, 2)"
+        "code": "print(abs(-3.5), pow(2, 5))\nprint(round(3.14159, 2), round(3.6))\nprint(max(3, 9, 2), min([3, 9, 2]))"
       },
       {
-        "h": "二、math 库：精确的数学工具",
-        "p": [
-          "用之前先 import math。常用函数有 sqrt 开方、fabs 绝对值（返回浮点）、ceil 向上取整、floor 向下取整、trunc 向零截断；三角函数 sin/cos/tan 接收弧度；常量 pi 与 e。",
-          "注意 ceil 与 floor 返回的是整数，sqrt 返回浮点数。开方也可以用 ** 0.5 实现，两种写法等价。"
-        ],
-        "code": "import math\n\nprint(math.sqrt(16), 16 ** 0.5)\nprint(math.ceil(2.1), math.floor(2.9), math.trunc(-2.9))\nprint(round(math.pi, 4), round(math.e, 4))"
-      },
-      {
-        "h": "三、random 库：五个函数的范围",
+        "h": "二、random 库：五个函数的范围",
         "p": [
           "random 是考试出题率最高的库之一，因为“范围含不含端点”特别好设陷阱。先 from random import *，再调用。"
         ],
@@ -217,11 +208,6 @@
               "[a, b] 两端都含"
             ],
             [
-              "randrange(a, b)",
-              "随机整数",
-              "[a, b) 含左不含右"
-            ],
-            [
               "choice(seq)",
               "从序列随机取一个元素",
               "序列中的某个元素"
@@ -238,87 +224,22 @@
             ]
           ]
         },
-        "note": "最容易错的两点：randint 含右端点，randrange 不含右端点；shuffle 原地修改且返回 None，所以不能写 lst = shuffle(lst)。"
+        "note": "最容易错的一点：randint 含右端点；shuffle 原地修改且返回 None，所以不能写 lst = shuffle(lst)。"
       },
       {
-        "h": "四、两个典型用法",
+        "h": "三、两个典型用法",
         "p": [
           "验证码的本质是“从候选字符里随机抽 4 个再拼起来”，抽不重复用 sample，可重复就循环 choice。抽奖的本质是 randint 定一个号码区间，再和结果比对。"
         ],
-        "code": "from random import *\n\nprint(randint(1, 6))                    # 掷骰子，可能是 6\nprint(randrange(1, 6))                  # 可能是 5，不会是 6\nprint(choice([\"红\", \"黄\", \"蓝\"]))\n\nchars = \"ABCDEFGHJKLMNPQRSTUVWXYZ23456789\"\ncode = \"\".join(sample(chars, 4))\nprint(\"验证码：\", code)"
+        "code": "from random import *\n\nprint(randint(1, 6))                    # 掷骰子，可能是 6\nprint(choice([\"红\", \"黄\", \"蓝\"]))\n\nchars = \"ABCDEFGHJKLMNPQRSTUVWXYZ23456789\"\ncode = \"\".join(sample(chars, 4))\nprint(\"验证码：\", code)"
       },
       {
-        "h": "五、random 的可复现性：seed 与四种常用组合",
+        "h": "四、使用 random 的三个注意点",
         "p": [
-          "random 生成的是伪随机数：给同一个种子，序列完全一样。调试时先 random.seed(1) 固定种子，程序每次跑的结果就一致，出题和验算都靠它。",
-          "四个最常用的函数各有边界差异：randint(a, b) 两头都包含；randrange(a, b) 左闭右开；choice(seq) 从序列里挑一个；shuffle(seq) 原地打乱、返回 None。"
-        ],
-        "code": "import random\n\nrandom.seed(1)                  # 固定种子，结果可复现\nprint(random.randint(1, 6))     # 1~6 都可能\nprint(random.randrange(1, 6))   # 1~5，不含 6\nprint(random.choice([\"石头\", \"剪刀\", \"布\"]))\n\ncards = [1, 2, 3, 4, 5]\nrandom.shuffle(cards)           # 原地打乱\nprint(cards)",
-        "note": "shuffle 返回 None，写成 cards = random.shuffle(cards) 会把列表弄丢——这是填空题的高频坑。"
-      },
-      {
-        "h": "六、内置函数与 math 的分工",
-        "p": [
-          "同样是“算数”，内置函数直接可用，math 要先 import。哪些归谁，看下面这张对照表就够应付选择题。"
-        ],
-        "table": {
-          "head": [
-            "需求",
-            "写法",
-            "要不要 import",
-            "备注"
-          ],
-          "rows": [
-            [
-              "绝对值",
-              "abs(-3)",
-              "不要",
-              "内置，任意数值类型"
-            ],
-            [
-              "四舍五入",
-              "round(3.14159, 2)",
-              "不要",
-              "内置，返回 float 或 int"
-            ],
-            [
-              "最大最小值",
-              "max(1, 5)、min([3, 2])",
-              "不要",
-              "可传多个参数或一个序列"
-            ],
-            [
-              "求和",
-              "sum([1, 2, 3])",
-              "不要",
-              "只对数值序列"
-            ],
-            [
-              "平方根",
-              "math.sqrt(9)",
-              "要",
-              "结果是 float，3.0"
-            ],
-            [
-              "向上 / 向下取整",
-              "math.ceil(3.2)、math.floor(3.8)",
-              "要",
-              "返回 int"
-            ],
-            [
-              "幂与对数",
-              "math.pow(2, 10)、math.log(100, 10)",
-              "要",
-              "log 默认以 e 为底"
-            ],
-            [
-              "圆周率",
-              "math.pi",
-              "要",
-              "3.141592653589793"
-            ]
-          ]
-        }
+          "第一，先导入再使用：可以写 from random import *，也可以写 import random 后用 random.randint(...) 调用。",
+          "第二，randint(a, b) 两端都包含；choice(seq) 从序列里挑一个；sample(seq, k) 返回不重复的新列表。",
+          "第三，shuffle(seq) 原地打乱且返回 None，不要写 cards = shuffle(cards)。"
+        ]
       }
     ],
     "pitfalls": [
@@ -327,19 +248,19 @@
       "round(2.5) 期望得 3，实际得 2（银行家舍入）。",
       "忘记 import random 就直接调用 randint，报 NameError。"
     ],
-    "memory": "randint 两头都含，randrange 不含右；shuffle 原地改、返回 None；round 遇 .5 靠偶数。",
+    "memory": "randint 两头都含；choice 抽一个；sample 抽多个不重复；shuffle 原地改、返回 None；round 遇 .5 靠偶数。",
     "exercises": [
       {
         "kind": "choice",
         "prompt": "要随机生成一个 1 到 100（含两端）的整数，正确的写法是：",
         "options": [
-          "randrange(1, 100)",
+          "choice(range(1, 100))",
           "randint(1, 100)",
           "random() * 100",
-          "choice(range(1, 100))"
+          "randint(1, 101)"
         ],
         "answer": 1,
-        "explain": "randint(a, b) 两端都包含。randrange(1, 100) 与 choice(range(1, 100)) 都取不到 100，random()*100 得到的是浮点数。"
+        "explain": "randint(a, b) 两端都包含，所以 randint(1, 100) 正好覆盖 1 到 100。choice(range(1, 100)) 取不到 100，random()*100 得到浮点数，randint(1, 101) 还可能取到 101。"
       },
       {
         "kind": "choice",
@@ -357,9 +278,9 @@
       {
         "kind": "output",
         "prompt": "运行下面的程序，输出什么？",
-        "code": "import math\n\nprint(math.floor(-2.5), math.ceil(-2.5), math.trunc(-2.5))\nprint(round(2.5), round(3.5))\nprint(divmod(23, 6))",
-        "expected": "-3 -2 -2\n2 4\n(3, 5)",
-        "explain": "floor 向下取整得 -3，ceil 向上得 -2，trunc 向零截断得 -2；round 遇 .5 向偶数靠拢，2.5→2、3.5→4；divmod 返回 (商, 余数)。"
+        "code": "print(abs(-3), pow(2, 5))\nprint(round(2.5), round(3.5))\nprint(max(3, 9, 2), min(3, 9, 2))",
+        "expected": "3 32\n2 4\n9 2",
+        "explain": "abs 取绝对值，pow 做幂运算；round 遇 .5 向偶数靠拢，2.5→2、3.5→4；max 与 min 返回最大值和最小值。"
       },
       {
         "kind": "coding",
@@ -384,7 +305,7 @@
           "返回值是浮点数"
         ],
         "answer": 1,
-        "explain": "randint 是闭区间，1 和 6 都能取到；想左闭右开要用 randrange(1, 7) 或 randrange(1, 6)。返回值是整数。"
+        "explain": "randint 是闭区间，1 和 6 都能取到；返回值是整数。若只想要 1 到 5，可以先用 choice 从 range(1, 6) 中取，或调整区间为 randint(1, 5)。"
       }
     ]
   },
@@ -596,9 +517,9 @@
     "title": "字符串处理方法",
     "lead": "字符串方法有几十个，但考试和编程题常用的只有十个左右：大小写、查找、拆分、替换、去空白、拼接。做题时最常卡住的其实是 split 和 join 的配合。",
     "goals": [
-      "熟记 len、upper、lower、find、count 的返回值",
+      "熟记 len、upper、lower、replace、strip 的用法",
       "掌握 split 与 join 的互逆关系",
-      "理解 strip 去掉的是“字符集合”而不是“固定子串”",
+      "理解 strip、lstrip、rstrip 去掉的是两端空白",
       "会做简单的文本清洗"
     ],
     "blocks": [
@@ -611,9 +532,9 @@
         "code": "print(len(\"Python\"), len(\"\"))\nprint(len([1, 2, 3]), len({\"a\": 1}))\nprint(str(3.14) + \" 分\")"
       },
       {
-        "h": "二、五个高频方法",
+        "h": "二、常用字符串方法",
         "p": [
-          "这五个方法覆盖了大多数场景，注意它们都返回新值，原字符串不变。"
+          "下面几个方法覆盖了大多数场景，注意它们都返回新值，原字符串不变。"
         ],
         "table": {
           "head": [
@@ -634,24 +555,6 @@
               "全部转大写",
               "\"PyThon\".upper()",
               "'PYTHON'"
-            ],
-            [
-              "find(sub)",
-              "返回首次出现下标",
-              "\"Python\".find(\"th\")",
-              "2"
-            ],
-            [
-              "find(sub)",
-              "找不到时",
-              "\"Python\".find(\"z\")",
-              "-1"
-            ],
-            [
-              "count(sub)",
-              "统计出现次数",
-              "\"banana\".count(\"na\")",
-              "2"
             ],
             [
               "replace(a, b)",
@@ -677,65 +580,22 @@
         "code": "line = \"  苹果,香蕉,  梨  \"\nprint(line.strip().split(\",\"))     # ['苹果', '香蕉', '  梨']\nprint(\"  a b   c \".split())        # ['a', 'b', 'c']\n\nwords = [\"2026\", \"12\", \"15\"]\nprint(\"-\".join(words))             # 2026-12-15\nprint(\"\".join([\"a\", \"b\", \"c\"]))    # abc"
       },
       {
-        "h": "四、strip 的真相：去掉的是字符集合",
+        "h": "四、strip、lstrip 与 rstrip：去掉两端空白",
         "p": [
-          "strip() 不带参数时去掉两端所有空白字符（空格、\\n、\\r、\\t）。带参数时，strip(\"ab\") 去掉的是两端所有出现的 a 或 b，而不是“ab”这个子串。这是一个高频陷阱。",
-          "lstrip 只去左边，rstrip 只去右边。读文件时最常用的就是 line.strip()，用来去掉行末的换行符。"
+          "strip() 不带参数时去掉两端所有空白字符（空格、\\n、\\r、\\t）；lstrip 只去左边，rstrip 只去右边。",
+          "读文件时最常用的就是 line.strip()，用来去掉行末的换行符。这三个方法不会改动字符串中间的内容。"
         ],
-        "code": "print(\"  hi  \".strip() + \"|\")\nprint(\"xxhixx\".strip(\"x\"))        # hi\nprint(\"abchibca\".strip(\"abc\"))    # hi，两端所有 a/b/c 都被削掉\nprint(\"line\\n\".rstrip())"
+        "code": "print(\"  hi  \".strip() + \"|\")\nprint(\"  hi  \".lstrip() + \"|\")\nprint(\"  hi  \".rstrip() + \"|\")\nprint(\"line\\n\".rstrip())",
+        "note": "strip 不带参数时只处理空白字符；原字符串不会被修改，返回值才是处理后的新字符串。"
       },
       {
-        "h": "五、判断类方法：返回值全是布尔",
+        "h": "五、大小写转换：upper 与 lower",
         "p": [
-          "字符串还有一组“问句”方法，回答永远是 True 或 False。它们常出现在条件判断里，用来校验输入格式。"
+          "upper() 把字符串中的字母全部转成大写，lower() 全部转成小写；它们都返回新字符串，原字符串不变。",
+          "忽略大小写比较时，可以先把两边都转成小写：s.lower() == t.lower()。"
         ],
-        "table": {
-          "head": [
-            "方法",
-            "回答的问题",
-            "示例",
-            "结果"
-          ],
-          "rows": [
-            [
-              "startswith(p)",
-              "是不是以 p 开头",
-              "'abc'.startswith('ab')",
-              "True"
-            ],
-            [
-              "endswith(p)",
-              "是不是以 p 结尾",
-              "'a.txt'.endswith('.txt')",
-              "True"
-            ],
-            [
-              "isalpha()",
-              "是不是全是字母",
-              "'abc'.isalpha()",
-              "True"
-            ],
-            [
-              "isdigit()",
-              "是不是全是数字字符",
-              "'123'.isdigit()",
-              "True"
-            ],
-            [
-              "isupper()",
-              "是不是全大写",
-              "'AB'.isupper()",
-              "True"
-            ],
-            [
-              "islower()",
-              "是不是全小写",
-              "'Ab'.islower()",
-              "False"
-            ]
-          ]
-        },
-        "note": "isdigit() 只认 0~9 这类数字字符，\"3.5\" 因为含小数点会返回 False；要判断“能不能转成数字”，用 try/except 最稳。"
+        "code": "s = \"Hello Python\"\nprint(s.upper())\nprint(s.lower())\nprint(s.lower() == \"hello python\")",
+        "note": "upper 与 lower 不会改动原字符串，必须把返回值接住或直接输出。"
       },
       {
         "h": "六、链式调用：一行洗完一条数据",
@@ -749,11 +609,11 @@
     ],
     "pitfalls": [
       "把 \"-\".join(lst) 写成 lst.join(\"-\")，直接报错。",
-      "以为 strip(\"ab\") 去掉的是子串 ab，实际是去掉两端的 a 和 b。",
-      "用 find 的结果直接当下标用，忘了找不到时是 -1。",
-      "以为 upper() 改动了原字符串；字符串不可变，必须接收返回值。"
+      "把 split(\",\") 的结果直接转 int，忘了先 strip 去掉空白。",
+      "误以为 upper()/lower() 改动了原字符串；字符串不可变，必须接收返回值。",
+      "把 strip 当成“删除中间某个子串”，它只处理两端空白。"
     ],
-    "memory": "len 数字符，find 找下标（找不到 -1），split 切列表，join 拼字符串（分隔符在前），strip 削两端。",
+    "memory": "len 数字符，split 切列表，join 拼字符串（分隔符在前），strip 削两端空白。",
     "exercises": [
       {
         "kind": "choice",
@@ -771,26 +631,26 @@
       {
         "kind": "choice",
         "prompt": "下面表达式的结果是：",
-        "code": "\"abchibca\".strip(\"abc\")",
+        "code": "\"  hello  \".strip()",
         "options": [
-          "'hi'",
-          "'h'",
-          "'h i'",
-          "'abchibca'"
+          "'hello'",
+          "'  hello  '",
+          "'hello  '",
+          "报错"
         ],
         "answer": 0,
-        "explain": "strip 的参数被当作字符集合，从两端不断删除 a、b、c，直到遇到 h 和 i 为止，剩下 hi。它不是删除子串 abc。"
+        "explain": "strip() 不带参数时去掉两端空白字符，得到 hello。"
       },
       {
         "kind": "output",
         "prompt": "运行下面的程序，输出什么？",
-        "code": "s = \" Hello, Python World \"\nprint(s.strip())\nprint(s.strip().split(\", \")[1].upper())\nprint(\"banana\".count(\"na\"), \"banana\".find(\"na\"))",
-        "expected": "Hello, Python World\nPYTHON WORLD\n2 2",
-        "explain": "strip 去掉两端空格；split(\", \") 得到 ['Hello', 'Python World']，取下标 1 再转大写；count 数出 2 次，find 返回首次出现的下标 2。"
+        "code": "s = \" Hello, Python World \"\nprint(s.strip())\nprint(s.strip().split(\", \")[1].lower())\nprint(\"banana\".upper())",
+        "expected": "Hello, Python World\npython world\nBANANA",
+        "explain": "strip 去掉两端空格；split(\", \") 得到 ['Hello', 'Python World']，取下标 1 再转小写；upper() 把 banana 全部转成大写。"
       },
       {
         "kind": "coding",
-        "prompt": "输入一句英文，输出其中单词的个数，并把每个单词首字母大写后用空格连接（可用 title 方法之外的写法）。",
+        "prompt": "输入一句英文，输出其中单词的个数，并把每个单词首字母大写后用空格连接。",
         "code": "sentence = input(\"请输入一句英文：\")\n# 统计单词数，并把每个单词首字母大写后重新拼接\n",
         "stdin": "hello python world",
         "reference": "sentence = input(\"请输入一句英文：\")\n\nwords = sentence.split()\nprint(\"单词个数：\", len(words))\n\ncapitalized = []\nfor w in words:\n    capitalized.append(w[0].upper() + w[1:])\n\nprint(\" \".join(capitalized))",
@@ -800,7 +660,7 @@
           "首字母大写用 w[0].upper() + w[1:]",
           "最后用空格 join 回去"
         ],
-        "explain": "输入 hello python world 时输出 3 和 Hello Python World。字符串本身有 title()，但常考手写实现，逻辑就是“首字符转大写再拼上剩余部分”。"
+        "explain": "输入 hello python world 时输出 3 和 Hello Python World。首字母大写用 w[0].upper() + w[1:]，再用空格 join 回去。"
       }
     ]
   },
@@ -808,7 +668,7 @@
     "title": "列表：增删改查与排序",
     "lead": "列表是课程里最重要的容器：有序、可变、什么都能装。增删改查四类操作要分清“改原列表”和“返回新列表”，这是选择题和编程题共同的高频考点。",
     "goals": [
-      "掌握 append、insert、extend 的区别",
+      "掌握 append、insert 与 += 的区别",
       "分清 del、pop、remove 三种删除",
       "理解 sort 原地排序与 sorted 返回新列表",
       "会用下标、切片和遍历操作列表"
@@ -823,12 +683,12 @@
         "code": "scores = [88, 92, 75]\nprint(scores[0], scores[-1])\nprint(scores[0:2])\nscores[0] = 90\nscores[1:3] = [93, 80]     # 切片赋值，长度可变\nprint(scores)"
       },
       {
-        "h": "二、增加元素：append、insert、extend",
+        "h": "二、增加元素：append、insert 与 +=",
         "p": [
-          "append(x) 把 x 作为一个整体追加到末尾；insert(i, x) 在下标 i 处插入，原位置及之后的元素后移；extend(seq) 把另一个序列的每个元素逐个追加进来。",
-          "最典型的区别：ls.append([4, 5]) 之后列表长度加 1，最后一个元素是列表；ls.extend([4, 5]) 之后长度加 2，多出 4 和 5 两个元素。也可以用 += 实现 extend 的效果。"
+          "append(x) 把 x 作为一个整体追加到末尾；insert(i, x) 在下标 i 处插入，原位置及之后的元素后移。",
+          "如果想一次加入多个元素，可以用 += 拼接另一个列表：nums += [4, 5]。最典型的区别是 ls.append([4, 5]) 只让长度加 1，而 ls += [4, 5] 让长度加 2，多出 4 和 5 两个元素。"
         ],
-        "code": "nums = [1, 2, 3]\nnums.append([4, 5])\nprint(nums)          # [1, 2, 3, [4, 5]]\n\nnums = [1, 2, 3]\nnums.extend([4, 5])\nprint(nums)          # [1, 2, 3, 4, 5]\n\nnums.insert(1, 99)\nprint(nums)          # [1, 99, 2, 3, 4, 5]"
+        "code": "nums = [1, 2, 3]\nnums.append([4, 5])\nprint(nums)          # [1, 2, 3, [4, 5]]\n\nnums = [1, 2, 3]\nnums += [4, 5]\nprint(nums)          # [1, 2, 3, 4, 5]\n\nnums.insert(1, 99)\nprint(nums)          # [1, 99, 2, 3, 4, 5]"
       },
       {
         "h": "三、删除元素：三种写法各有分工",
@@ -866,30 +726,30 @@
         }
       },
       {
-        "h": "四、排序与查找",
+        "h": "四、排序与反转",
         "p": [
-          "ls.sort() 原地排序，返回 None；sorted(ls) 返回排好序的新列表，原列表不变。两者都支持 reverse=True 实现降序，支持 key 指定排序依据。",
-          "还有三个顺手的方法：reverse() 原地反转，index(x) 返回首次出现的下标（找不到报 ValueError），count(x) 统计次数。"
+          "ls.sort() 原地排序，返回 None；sorted(ls) 返回排好序的新列表，原列表不变。两者都支持 reverse=True 实现降序。",
+          "reverse() 原地反转列表，不过它不返回新列表。"
         ],
-        "code": "nums = [3, 1, 4, 1, 5]\nnums.sort()\nprint(nums)                  # [1, 1, 3, 4, 5]\n\nnums.sort(reverse=True)\nprint(nums)                  # [5, 4, 3, 1, 1]\n\noriginal = [3, 1, 4]\nnew = sorted(original)\nprint(original, new)         # [3, 1, 4] [1, 3, 4]\n\nwords = [\"apple\", \"Pear\", \"banana\"]\nprint(sorted(words, key=str.lower))",
-        "note": "一个经典的错误：print(nums.sort()) 输出 None，因为 sort 原地排序、不返回列表。要打印排序结果，先排序再 print，或直接用 sorted。另外 key 传的是函数名，不是调用结果：key=len 对，key=len() 错。"
+        "code": "nums = [3, 1, 4, 1, 5]\nnums.sort()\nprint(nums)                  # [1, 1, 3, 4, 5]\n\nnums.sort(reverse=True)\nprint(nums)                  # [5, 4, 3, 1, 1]\n\noriginal = [3, 1, 4]\nnew = sorted(original)\nprint(original, new)         # [3, 1, 4] [1, 3, 4]\n\nnums.reverse()\nprint(nums)                  # [1, 1, 3, 4, 5]",
+        "note": "一个经典的错误：print(nums.sort()) 输出 None，因为 sort 原地排序、不返回列表。要打印排序结果，先排序再 print，或直接用 sorted。"
       },
       {
-        "h": "五、列表的复制：三种写法与深拷贝",
+        "h": "五、列表的复制：用切片得到新列表",
         "p": [
-          "b = a 不是复制，只是多一个名字。真正的复制有三种常见写法：a[:]、list(a)、a.copy()，它们都是“浅拷贝”——只复制最外层。",
-          "如果列表里还套着列表，浅拷贝会让内层列表仍然共享。要彻底独立，得用 copy.deepcopy()。考试一般不考 deepcopy，但会考“浅拷贝后改内层，原列表也变”这种输出题。"
+          "b = a 不是复制，只是多一个名字。真正的复制可以用切片 a[:] 或 list(a)，它们都会复制出最外层的新列表。",
+          "如果列表里还套着列表，切片复制会让内层列表仍然共享。改内层元素时原列表也会跟着变，这种题常出现在输出判断里。"
         ],
         "code": "a = [1, 2]\nb = a[:]\nb.append(3)\nprint(a, b)          # [1, 2] [1, 2, 3]\n\nnested = [[1, 2], [3, 4]]\nshallow = nested[:]\nshallow[0].append(99)\nprint(nested)        # [[1, 2, 99], [3, 4]]，内层仍共享"
       }
     ],
     "pitfalls": [
       "把 sort() 的返回值当列表用，打印出 None。",
-      "混淆 append 与 extend，嵌套出意料之外的结构。",
+      "混淆 append 与 +=：append([4, 5]) 只增加一个元素，+= [4, 5] 会增加两个元素。",
       "remove 删除的是第一个匹配项，不是所有。",
       "在遍历列表的同时删除元素，导致跳过元素。"
     ],
-    "memory": "append 加一个，extend 摊开加，insert 插进去；del 按位删，pop 删并给，remove 按值删；sort 原地无返回，sorted 给新表。",
+    "memory": "append 加一个，+= 摊开加，insert 插进去；del 按位删，pop 删并给，remove 按值删；sort 原地无返回，sorted 给新表。",
     "exercises": [
       {
         "kind": "choice",
@@ -902,7 +762,7 @@
           "报错"
         ],
         "answer": 1,
-        "explain": "append 把 [3, 4] 当成一个元素整体追加，列表变成 [1, 2, [3, 4]]，长度为 3。若要长度变 4，应使用 extend。"
+        "explain": "append 把 [3, 4] 当成一个元素整体追加，列表变成 [1, 2, [3, 4]]，长度为 3。若要长度变 4，可以改用 += [3, 4]。"
       },
       {
         "kind": "choice",
@@ -920,16 +780,16 @@
       {
         "kind": "output",
         "prompt": "运行下面的程序，输出什么？",
-        "code": "ls = [10, 20, 30, 20]\nls.remove(20)\nprint(ls)\nprint(ls.pop(), ls)\nprint(ls.index(30))",
-        "expected": "[10, 30, 20]\n20 [10, 30]\n1",
-        "explain": "remove(20) 只删第一个 20，剩 [10, 30, 20]；pop() 删末尾并返回 20，剩 [10, 30]；此时 30 的下标是 1。补充一个易错点：如果这里写 index(20)，因为列表中已无 20，会抛 ValueError。"
+        "code": "ls = [10, 20, 30, 20]\nls.remove(20)\nprint(ls)\nprint(ls.pop(), ls)\nprint(len(ls))",
+        "expected": "[10, 30, 20]\n20 [10, 30]\n2",
+        "explain": "remove(20) 只删第一个 20，剩 [10, 30, 20]；pop() 删末尾并返回 20，剩 [10, 30]；此时列表长度为 2。"
       },
       {
         "kind": "coding",
         "prompt": "输入一串整数（空格分隔），去掉重复项并保持原有顺序，然后按降序输出。",
-        "code": "nums = [int(x) for x in input(\"输入若干整数：\").split()]\n# 去重（保持顺序）后降序输出\n",
+        "code": "parts = input(\"输入若干整数：\").split()\nnums = []\nfor x in parts:\n    nums.append(int(x))\n# 去重（保持顺序）后降序输出\n",
         "stdin": "5 3 5 7 3 9",
-        "reference": "nums = [int(x) for x in input(\"输入若干整数：\").split()]\n\nunique = []\nfor n in nums:\n    if n not in unique:\n        unique.append(n)\n\nunique.sort(reverse=True)\nprint(unique)",
+        "reference": "parts = input(\"输入若干整数：\").split()\nnums = []\nfor x in parts:\n    nums.append(int(x))\n\nunique = []\nfor n in nums:\n    if n not in unique:\n        unique.append(n)\n\nunique.sort(reverse=True)\nprint(unique)",
         "checklist": [
           "用 in 判断是否已经收集过，保证顺序",
           "不要直接用 set，因为 set 会打乱顺序",
@@ -945,7 +805,7 @@
     "goals": [
       "掌握元组的定义方式与单元素元组的写法",
       "说清可变与不可变的实际影响",
-      "会用序列通用的 +、*、in、len、max、min、sum",
+      "会用序列通用的 +、*、in、len、max、min、count",
       "理解元组解包与函数返回多值的机制"
     ],
     "blocks": [
@@ -1012,11 +872,6 @@
               "max / min",
               "最大 / 最小",
               "max('abc') → 'c'"
-            ],
-            [
-              "sum(s)",
-              "求和（仅数值）",
-              "sum([1, 2, 3]) → 6"
             ]
           ]
         }
@@ -1042,7 +897,7 @@
       "写 (1) 当作单元素元组，实际是整数。",
       "以为元组完全不可改，忽略内部可变元素。",
       "试图对元组 append，元组没有这个方法。",
-      "sum() 用在字符串或含字符串的列表上，触发 TypeError。"
+      "通过下标修改元组元素，触发 TypeError。"
     ],
     "memory": "元组认逗号不认括号；单元素要写 (1,)；不可变到第一层，里面装列表照样能改；返回多值靠解包。",
     "exercises": [
@@ -1074,9 +929,9 @@
       {
         "kind": "output",
         "prompt": "运行下面的程序，输出什么？",
-        "code": "t = (3, 1, 4, 1, 5)\nprint(len(t), t.count(1), t.index(4))\nprint(max(t), min(t), sum(t))\nprint(t[1:4])",
-        "expected": "5 2 2\n5 1 14\n(1, 4, 1)",
-        "explain": "长度 5，1 出现 2 次，4 首次出现在下标 2；最大 5、最小 1、和 14；切片 1:4 取下标 1~3，返回的仍是元组。"
+        "code": "t = (3, 1, 4, 1, 5)\nprint(len(t), t[0])\nprint(max(t), min(t))\nprint(t[1:4])",
+        "expected": "5 3\n5 1\n(1, 4, 1)",
+        "explain": "长度 5，t[0] 取到第一个元素 3；最大 5、最小 1；切片 1:4 取下标 1~3，返回的仍是元组。"
       },
       {
         "kind": "fill",
@@ -1181,12 +1036,12 @@
         "note": "往集合里 add 列表会报 TypeError；集合元素必须是不可变类型，列表和字典都不行。"
       },
       {
-        "h": "五、去重但保留顺序：集合做不到的事",
+        "h": "五、去重但保留顺序：遍历 + in 判断",
         "p": [
-          "集合会自动去重，但它无序，用 set 去重后拿到的顺序不可控。遇到“去重并保持原顺序”时，标准写法是借助字典：list(dict.fromkeys(ls))。",
-          "原理很简单：字典的键唯一且保持插入顺序，把列表元素当键塞进去，再取出来就是去重保序的结果。"
+          "集合会自动去重，但它无序，用 set 去重后拿到的顺序不可控。遇到“去重并保持原顺序”时，用遍历配合 in 判断：新列表里没有出现过，才 append。",
+          "原理很简单：新列表只收没出现过的元素，遍历顺序就是原列表的顺序。"
         ],
-        "code": "ls = [3, 1, 3, 2, 1]\nprint(list(set(ls)))                 # 顺序不可控\nprint(list(dict.fromkeys(ls)))       # [3, 1, 2]，保序去重\n\ns = set(ls)\nprint(len(s), 3 in s)",
+        "code": "ls = [3, 1, 3, 2, 1]\nprint(list(set(ls)))                 # 顺序不可控\n\nunique = []\nfor x in ls:\n    if x not in unique:\n        unique.append(x)\nprint(unique)                        # [3, 1, 2]，保序去重\n\ns = set(ls)\nprint(len(s), 3 in s)",
         "note": "如果题目只需“输出去重后的元素个数”，用 set 最省事：len(set(ls))。"
       }
     ],
@@ -1289,14 +1144,14 @@
         "h": "三、三种遍历方式",
         "p": [
           "keys() 取所有键，values() 取所有值，items() 取所有键值对（每个元素是元组）。直接 for k in d 遍历的也是键。",
-          "需要同时拿到键和值时，用 items() 配解包最自然：for k, v in d.items()。需要按值排序时，用 sorted(d.items(), key=lambda x: x[1])，这一句在成绩排名题里很好用。"
+          "需要同时拿到键和值时，用 items() 配解包最自然：for k, v in d.items()。如果要把条目按值排序，可以先把 items() 的结果转成列表，再用循环按值比较交换（词频题里会用到）。"
         ],
-        "code": "score = {\"小林\": 92, \"小周\": 88, \"小吴\": 95}\n\nfor k in score:\n    print(k, end=\" \")\nprint()\n\nfor k, v in score.items():\n    print(k, v)\n\nprint(sorted(score.items(), key=lambda x: x[1], reverse=True))"
+        "code": "score = {\"小林\": 92, \"小周\": 88, \"小吴\": 95}\n\nfor k in score:\n    print(k, end=\" \")\nprint()\n\nfor k, v in score.items():\n    print(k, v)"
       },
       {
         "h": "四、字典的常用方法与嵌套",
         "p": [
-          "in 判断的是键而不是值；update() 合并另一个字典；clear() 清空；setdefault(k, v) 在键不存在时设默认值。",
+          "in 判断的是键而不是值；update() 合并另一个字典；clear() 清空。",
           "字典可以嵌套：班级 = {\"一班\": {\"人数\": 40, \"平均分\": 88}}。读取要一层层写，班级[\"一班\"][\"平均分\"]。JSON 数据、配置项都是这种结构。"
         ],
         "table": {
@@ -1351,7 +1206,7 @@
         "h": "六、计数套路：get 与“字典当计数器”",
         "p": [
           "统计词频、统计票数，标准写法是 d[k] = d.get(k, 0) + 1。get 的第二个参数是“键不存在时的默认值”，这样第一次遇到也能从 0 开始加。",
-          "另一种更省事的写法是 collections.Counter，但它要 import，课程作业里用 get 的写法最稳、最容易看懂。"
+          "先判断再计数也可以，但用 get 的写法最简洁，也不容易漏掉键不存在的情况。"
         ],
         "code": "text = \"苹果 香蕉 苹果 梨 苹果\"\ncount = {}\n\nfor word in text.split():\n    count[word] = count.get(word, 0) + 1\n\nprint(count)\nprint(count.get(\"西瓜\", 0))\n\nfor k, v in count.items():\n    print(k, v)",
         "note": "不要写 count[word] += 1 就直接上：键不存在时 KeyError。要么先用 get 兜底，要么先 count[word] = 0。"
@@ -1402,14 +1257,14 @@
         "prompt": "输入一句英文，统计每个单词出现的次数，按次数从高到低输出（次数相同按单词字母序）。",
         "code": "sentence = input(\"请输入一句英文：\")\n# 拆分单词、统计次数、排序输出\n",
         "stdin": "the cat and the dog and the bird",
-        "reference": "sentence = input(\"请输入一句英文：\")\n\ncounts = {}\nfor word in sentence.split():\n    counts[word] = counts.get(word, 0) + 1\n\nitems = sorted(counts.items(), key=lambda x: (-x[1], x[0]))\nfor word, n in items:\n    print(word, n)",
+        "reference": "sentence = input(\"请输入一句英文：\")\n\ncounts = {}\nfor word in sentence.split():\n    counts[word] = counts.get(word, 0) + 1\n\nitems = []\nfor item in counts.items():\n    items.append(item)\n\nfor i in range(len(items)):\n    for j in range(i + 1, len(items)):\n        if items[j][1] > items[i][1] or (items[j][1] == items[i][1] and items[j][0] < items[i][0]):\n            items[i], items[j] = items[j], items[i]\n\nfor word, n in items:\n    print(word, n)",
         "checklist": [
           "split() 拆分单词",
           "get(word, 0) + 1 完成计数",
-          "排序键写成 (-次数, 单词) 可同时满足“次数降序、字母升序”",
+          "用两层循环按“次数降序、单词升序”交换排序",
           "items() 配解包输出"
         ],
-        "explain": "输入 the cat and the dog and the bird 时，the 与 and 各 3 次，and 的字母序在前，所以先输出 and。这种“双重排序”是词频题的进阶考法，用元组作排序键最简洁。"
+        "explain": "输入 the cat and the dog and the bird 时，the 与 and 各 3 次，and 的字母序在前，所以先输出 and。两层循环比较时同时判断次数和单词字母序，就能得到稳定的顺序。"
       }
     ]
   }
