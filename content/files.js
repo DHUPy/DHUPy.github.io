@@ -253,6 +253,18 @@
         }
       },
       {
+        "h": "补充：with open ... as ... 自动关闭",
+        "p": [
+          "with open(...) as 变量: 会在进入代码块时打开文件，离开代码块时自动调用 close()；即使代码块中途抛出异常，文件也会被正确关闭。",
+          "语法是 with open(路径, 模式, encoding=编码) as f:，路径、模式和编码的写法和前面的 open 完全一样，只是把 f = open(...) 与 f.close() 合并成了一步。"
+        ],
+        "code": "with open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        print(line.strip())\n\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(len(f.readlines()))",
+        "files": {
+          "scores.txt": "小林,92\n小周,88\n小吴,95\n"
+        },
+        "note": "离开 with 块后文件已经关闭，不能再对 f 调用 read() 或 readlines()；块内的读写语句需要统一缩进。"
+      },
+      {
         "h": "四、最常见的三个打开错误",
         "p": [
           "① FileNotFoundError：路径写错，或文件不在“当前工作目录”。② PermissionError：文件被 Excel、Word 占用，关掉再跑。③ UnicodeDecodeError：编码不对，换 gbk 试。",

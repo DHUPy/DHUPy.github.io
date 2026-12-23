@@ -92,6 +92,15 @@
         "note": "greet 是函数对象，greet() 是调用。写 command=greet 是交对象，写 command=greet() 是交返回值，后者通常在点击前就执行完了。"
       },
       {
+        "h": "补充：lambda 匿名函数",
+        "p": [
+          "lambda 用来临时写一个没有名字的小函数，语法是 lambda 参数: 表达式。它和 def 一样会产生函数对象，可以赋给变量，也可以直接作为参数传给别的函数。",
+          "lambda 冒号后面只能写一个表达式，不能放多行语句；适合只有一行的简单处理，逻辑稍复杂时用 def 定义普通函数会更清楚。"
+        ],
+        "code": "square = lambda x: x * x\nprint(square(5))                 # 25\n\ndef apply(func, value):\n    return func(value)\n\nprint(apply(lambda x: x + 10, 3))  # 13\n\nnums = [1, 3, 2]\nnums.sort(key=lambda x: -x)      # 按从大到小排序\nprint(nums)                      # [3, 2, 1]",
+        "note": "看到 lambda 时，把它理解成“写在表达式里的小函数”即可；自己写代码时优先用 def，可读性更好。"
+      },
+      {
         "h": "六、文档字符串：写在 def 下面的第一行",
         "p": [
           "函数体第一行的三引号字符串叫文档字符串（docstring），它不参与执行，但会被保存下来，用 help() 就能看到。",
