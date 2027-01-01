@@ -173,15 +173,47 @@
       </div>`;
   }
 
+  const PYODIDE_CDNS = [
+    "https://cdn.jsdelivr.net/pyodide/v0.25.1/full/",
+    "https://fastly.jsdelivr.net/pyodide/v0.25.1/full/",
+    "https://unpkg.com/pyodide@0.25.1/",
+    "https://gcore.jsdelivr.net/pyodide/v0.25.1/full/",
+  ];
+  const PYTHON_LOAD_TIMEOUT = 90000;
+  const PYTHON_RUN_TIMEOUT = 15000;
+
   function workerSource() {
     return `
-      importScripts("https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js");
+      const PYODIDE_CDNS = ${JSON.stringify(PYODIDE_CDNS)};
       let pyodidePromise;
-      const getPyodide = () => pyodidePromise || (pyodidePromise = loadPyodide());
+      const getPyodide = () => {
+        if (pyodidePromise) return pyodidePromise;
+        pyodidePromise = (async () => {
+          let lastError;
+          for (const base of PYODIDE_CDNS) {
+            try {
+              importScripts(base + "pyodide.js");
+              return await loadPyodide({ indexURL: base });
+            } catch (error) {
+              lastError = error;
+            }
+          }
+          pyodidePromise = null;
+          throw new Error("Python 运行环境加载失败，请检查网络后重试。" + (lastError ? "（" + (lastError.message || lastError) + "）" : ""));
+        })();
+        return pyodidePromise;
+      };
       self.onmessage = async (event) => {
         const { id, code, stdin, files } = event.data;
+        let py;
         try {
-          const py = await getPyodide();
+          py = await getPyodide();
+        } catch (error) {
+          self.postMessage({ id, ok: false, fatal: true, stdout: "", stderr: String(error && (error.message || error) || "Python 运行环境加载失败") });
+          return;
+        }
+        self.postMessage({ id, stage: "ready" });
+        try {
           let stdout = "", stderr = "";
           const stdoutDecoder = new TextDecoder("utf-8");
           const stderrDecoder = new TextDecoder("utf-8");
@@ -201,58 +233,109 @@
     `;
   }
 
-  function ensurePythonWorker() {
-    if (pythonWorker) return Promise.resolve(pythonWorker);
-    if (!window.Worker || !window.Blob || !window.URL) return Promise.reject(new Error("当前浏览器不支持安全的代码运行器"));
-    pythonWorkerUrl = URL.createObjectURL(new Blob([workerSource()], { type: "text/javascript" }));
-    pythonWorker = new Worker(pythonWorkerUrl);
-    pythonWorker.pending = new Map();
-    pythonWorker.onmessage = (event) => {
-      const pending = pythonWorker.pending.get(event.data.id);
-      if (!pending) return;
-      pythonWorker.pending.delete(event.data.id);
-      pending.resolve(event.data);
-    };
-    pythonWorker.onerror = (event) => {
-      pythonWorker.pending?.forEach((pending) => pending.reject(new Error(event.message || "Python 环境加载失败")));
-      pythonWorker.pending?.clear();
-    };
-    return Promise.resolve(pythonWorker);
+  function resetPythonWorker() {
+    if (pythonWorker) {
+      try {
+        pythonWorker.terminate();
+      } catch (_) {
+        /* 已终止 */
+      }
+      pythonWorker = null;
+    }
+    if (pythonWorkerUrl) {
+      try {
+        URL.revokeObjectURL(pythonWorkerUrl);
+      } catch (_) {
+        /* 忽略释放失败 */
+      }
+      pythonWorkerUrl = null;
+    }
   }
 
-  function runPython(code, stdin = "", files = {}) {
+  function ensurePythonWorker() {
+    if (pythonWorker) return pythonWorker;
+    if (!window.Worker || !window.Blob || !window.URL) throw new Error("当前浏览器不支持安全的代码运行器");
+    pythonWorkerUrl = URL.createObjectURL(new Blob([workerSource()], { type: "text/javascript" }));
+    let worker;
+    try {
+      worker = new Worker(pythonWorkerUrl);
+    } catch (error) {
+      resetPythonWorker();
+      throw new Error("无法启动 Python 运行环境：" + (error.message || error));
+    }
+    worker.pending = new Map();
+    worker.onmessage = (event) => {
+      const pending = worker.pending.get(event.data.id);
+      if (!pending) return;
+      if (event.data.stage === "ready") {
+        pending.markReady();
+        return;
+      }
+      worker.pending.delete(event.data.id);
+      pending.resolve(event.data);
+    };
+    worker.onerror = (event) => {
+      const error = new Error(event.message || "Python 运行环境加载失败");
+      worker.pending.forEach((pending) => pending.reject(error));
+      worker.pending.clear();
+      if (pythonWorker === worker) resetPythonWorker();
+    };
+    pythonWorker = worker;
+    return worker;
+  }
+
+  function runPython(code, stdin = "", files = {}, onReady) {
     if (runnerActive) return Promise.reject(new Error("已有代码正在运行，请稍候"));
     runnerActive = true;
-    return ensurePythonWorker()
-      .then(
-        (worker) =>
-          new Promise((resolve, reject) => {
-            const id = `run-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-            const timer = window.setTimeout(() => {
-              worker.terminate();
-              pythonWorker = null;
-              runnerActive = false;
-              reject(new Error("运行超时：请检查是否存在死循环。"));
-            }, 12000);
-            worker.pending.set(id, {
-              resolve: (result) => {
-                window.clearTimeout(timer);
-                runnerActive = false;
-                resolve(result);
-              },
-              reject: (error) => {
-                window.clearTimeout(timer);
-                runnerActive = false;
-                reject(error);
-              },
-            });
-            worker.postMessage({ id, code, stdin, files });
-          })
-      )
-      .catch((error) => {
+    let worker;
+    try {
+      worker = ensurePythonWorker();
+    } catch (error) {
+      runnerActive = false;
+      return Promise.reject(error);
+    }
+    return new Promise((resolve, reject) => {
+      const id = `run-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      let settled = false;
+      let loadTimer = null;
+      let runTimer = null;
+      const finish = (callback, shouldReset) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(loadTimer);
+        window.clearTimeout(runTimer);
+        worker.pending.delete(id);
         runnerActive = false;
-        throw error;
+        if (shouldReset) resetPythonWorker();
+        callback();
+      };
+      loadTimer = window.setTimeout(() => {
+        finish(
+          () => reject(new Error("Python 环境加载超时：网络较慢或 CDN 无法访问，请检查网络后重试。")),
+          true
+        );
+      }, PYTHON_LOAD_TIMEOUT);
+      worker.pending.set(id, {
+        markReady: () => {
+          if (settled) return;
+          window.clearTimeout(loadTimer);
+          if (typeof onReady === "function") onReady();
+          runTimer = window.setTimeout(() => {
+            finish(
+              () => reject(new Error("运行超时：请检查是否存在死循环。")),
+              true
+            );
+          }, PYTHON_RUN_TIMEOUT);
+        },
+        resolve: (result) => {
+          finish(() => resolve(result), Boolean(result && result.fatal));
+        },
+        reject: (error) => {
+          finish(() => reject(error), true);
+        },
       });
+      worker.postMessage({ id, code, stdin, files });
+    });
   }
 
   function hydrateEditors(root) {
@@ -302,9 +385,17 @@
     button.disabled = true;
     if (status) status.textContent = "正在加载 Python 环境…";
     output.className = "run-output is-running";
-    output.textContent = "首次运行会下载 Python 运行时，通常需要几秒钟。";
+    output.textContent = "首次运行需要下载 Python 运行时，网络较慢时请稍等一会儿。";
     try {
-      const result = await runPython(code, stdin, files);
+      const result = await runPython(code, stdin, files, () => {
+        if (status) status.textContent = "正在运行代码…";
+      });
+      if (result.fatal) {
+        output.className = "run-output is-error";
+        output.textContent = result.stderr || "Python 运行环境加载失败";
+        if (status) status.textContent = "无法运行";
+        return;
+      }
       const combined = [result.stdout, result.stderr ? `错误：${result.stderr}` : ""].filter(Boolean).join("\n");
       output.className = `run-output ${result.stderr ? "is-error" : "is-success"}`;
       output.textContent = combined || "程序运行结束，但没有输出。";
